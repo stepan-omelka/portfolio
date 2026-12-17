@@ -218,6 +218,26 @@ const featuredProjects: Project[] = [
     status: "live",
   },
   {
+    slug: "dovolena",
+    title: "Dovolená",
+    summary:
+      "Trip planner for two - a route from a mapy.com link, day stages, bookings, a shared budget and a packing list - that Claude can use too, through its own MCP connector.",
+    description: [
+      "A private trip planner for two people, in Czech and made for phones. Each trip is a project that switches on only the parts it needs: the route, day-by-day stages, bookings, notes, tasks, a shared budget, a packing list and links.",
+      "Paste a mapy.com link and the app decodes the route's points from it, following short links only on mapy.com's own hosts; notes on each point survive pasting a changed route. An optional GPX export adds the exact line on a Leaflet map, the distance to each stop and an elevation profile. Stages split the route into days with distance, walking time and climb, and the budget takes expenses in CZK, SEK and EUR and works out who owes whom.",
+      "Spring Boot 4 on Java 21, rendered on the server with Thymeleaf and no frontend build. Plain JDBC with Flyway migrations on PostgreSQL, and every query that changes a row is scoped to its trip. Forms work as ordinary posts; a small script sends them in the background and swaps in the updated page, and a service worker keeps the last pages you saw readable offline.",
+      "The app is also a remote MCP server, so Claude can read a trip and add tasks, notes, places, stages, bookings, expenses and packing items straight from a chat - 15 tools behind an OAuth 2.1 sign-in with PKCE, where only Claude's own callback addresses can register a client.",
+      "Tested with JUnit 5 and Testcontainers. One Docker image runs on Render's free tier, with the database on Neon. Built with Claude Code. The app and its source code are private, so there is no public link.",
+    ],
+    year: 2026,
+    role: "Full stack developer",
+    frontend: "Thymeleaf",
+    backend: "Spring Boot",
+    tags: ["Spring Boot", "Java", "Thymeleaf", "PostgreSQL", "MCP"],
+    links: [],
+    status: "live",
+  },
+  {
     slug: "cookie-clicker",
     title: "Cookie Clicker",
     summary:
