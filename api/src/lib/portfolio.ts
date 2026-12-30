@@ -228,14 +228,14 @@ const featuredProjects: Project[] = [
     description: [
       "A trip planner in Czech, made for phones. Each trip switches on only the parts it needs: a route from a mapy.com link, stages for each day, bookings, notes, tasks, a shared budget and a packing list.",
       "The app is also an MCP server, an API made for AI agents. After signing in, Claude can read a trip and add bookings, places or expenses straight from a chat.",
-      "Built with coding agents. The app is behind a sign-in and its source code is private, so there is no public link.",
+      "Built with coding agents. The app is behind a sign-in and its source code is private.",
     ],
     year: 2026,
     role: "Personal project, built with coding agents",
     frontend: "Thymeleaf",
     backend: "Spring Boot",
     tags: ["MCP", "Spring Boot", "PostgreSQL"],
-    links: [],
+    links: [{ label: "Live site", url: "https://dovolena.onrender.com" }],
     status: "live",
   },
   {
