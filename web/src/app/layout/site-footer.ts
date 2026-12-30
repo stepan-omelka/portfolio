@@ -13,7 +13,6 @@ import { PortfolioContent } from '../core/portfolio-content';
   styles: `
     :host {
       display: block;
-      margin-top: 6rem;
       border-top: 1px solid var(--border);
       background: linear-gradient(to bottom, transparent, var(--surface));
     }

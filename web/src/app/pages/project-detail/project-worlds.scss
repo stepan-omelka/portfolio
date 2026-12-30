@@ -1,0 +1,52 @@
+// Each project's page takes its colors from the project itself: the portfolio's color tokens
+// (styles.scss) with the project's values, plus `--scene-fg` for the link that lies over its scene.
+
+:host([data-world='pocmarano']) {
+  --bg: light-dark(#faf7f2, #1d1a17);
+  --fg: light-dark(#2c2825, #f5f0e8);
+  --muted: light-dark(#57534e, #bdb3a7);
+  --border: light-dark(#e8dfd2, #3a332d);
+  --ice: light-dark(#f0e4d6, #3a2f25);
+  --accent-text: light-dark(#7f5426, #e2b98c);
+  --scene-fg: #57534e;
+}
+
+:host([data-world='modrusa']) {
+  --bg: light-dark(#ffffff, #041434);
+  --fg: light-dark(#07296c, #f4f7fc);
+  --muted: light-dark(#2c58b4, #b5c8e8);
+  --border: light-dark(#d9e3f3, #17357a);
+  --ice: light-dark(#e6edf8, #0d2c6b);
+  --accent-text: light-dark(#093ca0, #b5c8e8);
+  --scene-fg: #093ca0;
+}
+
+:host([data-world='dovolena']) {
+  --bg: light-dark(#f5f2ea, #101d1a);
+  --fg: light-dark(#17211e, #f6f2e8);
+  --muted: light-dark(#55605b, #b9ccc4);
+  --border: light-dark(#e3ddd0, #2c5247);
+  --ice: light-dark(#dbe8ec, #24463d);
+  --accent-text: light-dark(#285670, #f0b65f);
+  --scene-fg: #d9e6df;
+}
+
+:host([data-world='tapwave']) {
+  --bg: light-dark(#f5f8fc, #05070f);
+  --fg: light-dark(#0b1226, #f1f5f9);
+  --muted: light-dark(#4a5870, #9aa8bd);
+  --border: light-dark(#d9e2ee, #222b42);
+  --ice: light-dark(#d5f5fa, #0e2c3b);
+  --accent-text: light-dark(#0b647c, #38e8ff);
+  --scene-fg: #c6d0e0;
+}
+
+:host([data-world='agedate']) {
+  --bg: light-dark(#ffffff, #1c0d17);
+  --fg: light-dark(#1e293b, #fdf2f8);
+  --muted: light-dark(#475569, #e0b8cf);
+  --border: light-dark(#fbcfe8, #4a2340);
+  --ice: light-dark(#fce7f3, #4a1d3a);
+  --accent-text: light-dark(#be185d, #f9a8d4);
+  --scene-fg: #ffffff;
+}

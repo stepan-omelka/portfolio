@@ -1,0 +1,30 @@
+// Leaves room above for the link back to the projects, which lies over the scene.
+@mixin scene {
+  display: block;
+  padding-block: 5.25rem 3.5rem;
+}
+
+@mixin split {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+
+  > * {
+    min-width: 0;
+  }
+
+  @media (min-width: 56rem) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 3rem;
+  }
+}
+
+@mixin action {
+  min-height: 2.75rem;
+  padding: 0.6rem 1.35rem;
+  border: 1px solid transparent;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+}

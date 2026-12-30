@@ -1,0 +1,62 @@
+@use 'layout';
+
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/latin-900.css';
+
+:host {
+  @include layout.scene;
+
+  --intro-title: 900 clamp(3rem, 9vw, 5.5rem) / 1.05 Inter, system-ui, sans-serif;
+  --intro-title-spacing: -0.04em;
+  --intro-title-fill: linear-gradient(to right, #db2777, #9333ea);
+  --intro-lead: #475569;
+  --intro-link-radius: 0.75rem;
+  --intro-link-border: #fbcfe8;
+  --intro-link-fill: #ffffff;
+  --intro-link: #be185d;
+  --intro-primary-fill: linear-gradient(to right, #db2777, #e11d48);
+  --intro-primary: #ffffff;
+
+  overflow: hidden;
+  background: linear-gradient(to bottom right, #ec4899, #fb7185);
+  font-family: Inter, system-ui, sans-serif;
+  font-weight: 500;
+}
+
+.card {
+  // The links lie on the card, not on the pink.
+  --scene-fg: #be185d;
+
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+  padding: clamp(1.5rem, 4vw, 3.5rem);
+  border-radius: 1.5rem;
+  background: rgb(255 255 255 / 0.96);
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.25);
+
+  @media (min-width: 48rem) {
+    grid-template-columns: minmax(0, 1fr) 17rem;
+    gap: 4rem;
+    margin-block: 1.5rem;
+    padding-block: 2.5rem;
+  }
+}
+
+img {
+  display: block;
+  width: min(100%, 14rem);
+  height: auto;
+  margin-inline: auto;
+  border: 0.375rem solid #ffffff;
+  border-radius: 1.5rem;
+  box-shadow: 0 18px 40px -12px rgb(76 5 60 / 0.45);
+  transform: rotate(4deg);
+
+  // Taller than the card, so it reads as something the app handed out.
+  @media (min-width: 48rem) {
+    width: 17rem;
+    margin-block: -4.5rem;
+  }
+}

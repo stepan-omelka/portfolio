@@ -1,77 +1,82 @@
+@use 'scenes/layout';
+
 :host {
+  position: relative;
   display: block;
-  max-width: 44rem;
-  padding-top: 3rem;
+  background: var(--bg);
+  color: var(--fg);
 }
 
+// Lies over the scene, aligned with the content of `.container`.
 .back {
-  display: inline-block;
+  position: absolute;
+  z-index: 3;
+  top: 1.75rem;
+  left: calc(max(0px, (100% - var(--max-width)) / 2) + var(--gutter));
+  padding-block: 0.4rem;
   font-size: 0.9375rem;
-  color: var(--muted);
+  color: var(--scene-fg, var(--muted));
   text-decoration: none;
 
   &:hover {
-    color: var(--accent-text);
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
   }
 }
 
-header {
-  margin-top: 3rem;
-
-  h1 {
-    margin-top: 0.75rem;
-    font-size: clamp(2rem, 6vw, 3.25rem);
-    letter-spacing: -0.035em;
-  }
+.plain-scene {
+  @include layout.scene;
 }
 
-.lead {
-  margin-top: 1rem;
-  font-size: 1.2rem;
-  color: var(--muted);
-}
-
-.facts {
+.details {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
-  gap: 1rem;
-  margin: 2.5rem 0;
-  padding: 1.25rem 1.5rem;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  background: linear-gradient(160deg, var(--surface), var(--card));
+  gap: 2.5rem;
+  padding-block: 3.5rem 6rem;
 
-  dt {
-    font-size: 0.6875rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--accent-text);
-  }
-
-  dd {
-    margin: 0.25rem 0 0;
+  @media (min-width: 56rem) {
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    gap: 4rem;
   }
 }
 
 .prose {
   display: grid;
-  gap: 1rem;
-  margin-bottom: 2rem;
+  align-content: start;
+  gap: 1.1rem;
+  max-width: 40rem;
   font-size: 1.0625rem;
+
+  .tags {
+    margin-top: 1rem;
+  }
 }
 
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.75rem;
-  margin: 2rem 0 0;
-  padding: 0;
-  list-style: none;
+.facts {
+  align-self: start;
+  margin: 0;
+  border-top: 1px solid var(--border);
+
+  div {
+    display: grid;
+    grid-template-columns: 6rem minmax(0, 1fr);
+    gap: 0.75rem;
+    padding-block: 0.7rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.9375rem;
+  }
+
+  dt {
+    font-weight: 700;
+    color: var(--accent-text);
+  }
+
+  dd {
+    margin: 0;
+  }
 }
 
 .state {
-  margin-top: 3rem;
+  padding-block: 7rem 6rem;
 
   h1 {
     font-size: 2rem;

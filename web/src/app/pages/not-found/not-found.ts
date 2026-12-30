@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-not-found',
   imports: [RouterLink],
+  host: { class: 'container' },
   template: `
     <p class="eyebrow">404</p>
     <h1>Page not found</h1>
@@ -13,7 +14,7 @@ import { RouterLink } from '@angular/router';
   styles: `
     :host {
       display: block;
-      padding-top: 6rem;
+      padding-block: 6rem;
     }
 
     h1 {

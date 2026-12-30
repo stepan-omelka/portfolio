@@ -4,12 +4,27 @@ import { Title } from '@angular/platform-browser';
 import { RouterLink } from '@angular/router';
 import { API_BASE_URL } from '../../core/api-base-url';
 import { Project, STATUS_LABELS } from '../../core/models';
+import { ProjectIntro } from './project-intro';
+import { AgedateScene } from './scenes/agedate-scene';
+import { DovolenaScene } from './scenes/dovolena-scene';
+import { ModrusaScene } from './scenes/modrusa-scene';
+import { PocmaranoScene } from './scenes/pocmarano-scene';
+import { TapwaveScene } from './scenes/tapwave-scene';
 
 @Component({
   selector: 'app-project-detail',
-  imports: [RouterLink],
+  imports: [
+    AgedateScene,
+    DovolenaScene,
+    ModrusaScene,
+    PocmaranoScene,
+    ProjectIntro,
+    RouterLink,
+    TapwaveScene,
+  ],
+  host: { '[attr.data-world]': 'slug()' },
   templateUrl: './project-detail.html',
-  styleUrl: './project-detail.scss',
+  styleUrls: ['./project-detail.scss', './project-worlds.scss'],
 })
 export class ProjectDetail {
   /** Bound from the `:slug` route param (withComponentInputBinding). */

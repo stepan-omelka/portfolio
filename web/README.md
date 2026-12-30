@@ -39,6 +39,12 @@ contact) and a detail page per project, and reads all of its content from the
   `localStorage`. [`ThemeService`](./src/app/core/theme.ts) applies it, and an inline script in
   [`index.html`](./src/index.html) applies the same logic before Angular boots, so the page never
   flashes the wrong theme - change the two together.
+- **Each project's page looks like the project.** It opens with a scene from
+  [`scenes/`](./src/app/pages/project-detail/scenes), in the project's own colours, typeface and
+  pictures, the same in both themes. The text below it uses the usual variables, which
+  [`project-worlds.scss`](./src/app/pages/project-detail/project-worlds.scss) sets to the
+  project's colours for the light and the dark theme. A project without a scene keeps the
+  portfolio's own look, so a new one works without either.
 - Component styles live in the component's `.scss` file, or inline for a small component.
 
 ## 💻 Development
