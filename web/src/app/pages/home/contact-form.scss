@@ -3,7 +3,7 @@
 }
 
 h3 {
-  font-size: 1.125rem;
+  font-size: 1.5rem;
 }
 
 .contact-form {
@@ -17,8 +17,7 @@ h3 {
 }
 
 label {
-  font-size: 0.875rem;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 input,
@@ -26,7 +25,7 @@ textarea {
   width: 100%;
   padding: 0.7rem 0.875rem;
   border: 1px solid var(--border-strong);
-  border-radius: calc(var(--radius) / 1.5);
+  border-radius: var(--radius);
   background: var(--card);
   color: var(--fg);
   font: inherit;
@@ -57,13 +56,13 @@ textarea {
 .field-error,
 .form-error {
   color: var(--danger);
-  font-size: 0.875rem;
+  font-size: 1.0625rem;
 }
 
 .form-error {
   padding: 0.75rem 1rem;
   border: 1px solid var(--danger);
-  border-radius: calc(var(--radius) / 1.5);
+  border-radius: var(--radius);
 }
 
 // Kept out of view and out of the tab order; bots that fill every field still see it.
@@ -87,7 +86,7 @@ textarea {
 }
 
 .note {
-  font-size: 0.8125rem;
+  font-size: 1rem;
 }
 
 .sent {
@@ -96,7 +95,6 @@ textarea {
   gap: 0.75rem;
   padding: 1.5rem;
   border: 1px solid var(--border);
-  border-top: 3px solid var(--accent);
   border-radius: var(--radius);
   background: var(--surface);
 

@@ -12,100 +12,97 @@
 
 <section class="hero" aria-labelledby="hero-title">
   @let p = profile();
+  <h1 id="hero-title"><app-dealt-name [name]="p?.name ?? 'Portfolio'" /></h1>
   @if (p) {
-    <p class="eyebrow">{{ p.role }} · {{ p.location }}</p>
+    <div class="lead">
+      <p class="role">{{ p.role }} in {{ p.location }}</p>
+      <p>{{ p.intro }}</p>
+    </div>
   }
-  <h1 id="hero-title">{{ p?.name ?? 'Portfolio' }}</h1>
-  @if (p) {
-    <p class="lead">{{ p.intro }}</p>
-  }
-  <div class="actions">
-    <a class="button primary" routerLink="/" fragment="work">View work</a>
-    <a class="button" routerLink="/" fragment="contact">Get in touch</a>
-  </div>
 </section>
 
-<div id="work" class="work">
-  @let work = profile()?.clientWork ?? [];
-  @if (work.length) {
-    <section class="section" aria-labelledby="professional-title">
-      <div class="section-head">
-        <h2 id="professional-title">Professional work</h2>
-        <p class="section-lead muted">
-          What I worked on as part of a team at FlowUp, part-time from 2023 to 2026. The client
-          products belong to the clients, so they stay unnamed here, without links or source.
-        </p>
-      </div>
-      <ol class="client-work">
-        @for (item of work; track item.title) {
-          <li class="client-project">
-            <div class="client-meta">
-              <p class="eyebrow">{{ item.period }}</p>
-              <h3>{{ item.title }}</h3>
-              <p class="role">{{ item.role }}</p>
-            </div>
-            <div class="client-body">
-              <p class="client-summary">{{ item.summary }}</p>
-              <p class="muted">{{ item.contribution }}</p>
-              @if (item.tags.length) {
-                <ul class="tags" aria-label="Tags">
-                  @for (tag of item.tags; track $index) {
-                    <li>{{ tag }}</li>
-                  }
-                </ul>
-              }
-            </div>
-          </li>
-        }
-      </ol>
-    </section>
+<section id="projects" class="projects" aria-labelledby="projects-title">
+  <div class="projects-head">
+    <h2 id="projects-title">Projects</h2>
+    <p class="muted">
+      Built with coding agents. Two are websites for real clients, where I handled the
+      communication, development and operations on my own.
+    </p>
+  </div>
+  @if (projects(); as list) {
+    <ul class="posters">
+      @for (project of list; track project.slug) {
+        <li><app-project-card [project]="project" /></li>
+      } @empty {
+        <li class="muted">No projects yet.</li>
+      }
+    </ul>
+  } @else if (content.isLoading()) {
+    <p class="muted" role="status">Loading projects…</p>
   }
+</section>
 
-  <section id="projects" class="section" aria-labelledby="projects-title">
+@let work = profile()?.clientWork ?? [];
+@if (work.length) {
+  <section id="work" class="section" aria-labelledby="professional-title">
     <div class="section-head">
-      <h2 id="projects-title">Projects</h2>
-      <p class="section-lead muted">
-        Built with coding agents. Two are websites for real clients, where I handled the
-        communication, development and operations on my own.
+      <h2 id="professional-title">Professional work</h2>
+      <p class="muted">
+        What I worked on as part of a team at FlowUp, part-time from 2023 to 2026. The client
+        products belong to the clients, so they stay unnamed here, without links or source.
       </p>
     </div>
-    @if (projects(); as list) {
-      <ul class="grid">
-        @for (project of list; track project.slug; let i = $index) {
-          <li><app-project-card [project]="project" [index]="i" /></li>
-        } @empty {
-          <li class="muted">No projects yet.</li>
-        }
-      </ul>
-    } @else if (content.isLoading()) {
-      <p class="muted" role="status">Loading projects…</p>
-    }
+    <ol class="client-work">
+      @for (item of work; track item.title) {
+        <li class="client-project">
+          <h3>{{ item.title }}</h3>
+          <p class="client-meta">{{ item.role }}, {{ item.period }}</p>
+          <p>{{ item.summary }}</p>
+          <p>{{ item.contribution }}</p>
+          @if (item.tags.length) {
+            <ul class="tags-inline muted" aria-label="Tags">
+              @for (tag of item.tags; track $index) {
+                <li>{{ tag }}</li>
+              }
+            </ul>
+          }
+        </li>
+      }
+    </ol>
   </section>
-</div>
+}
 
 <section id="about" class="section" aria-labelledby="about-title">
   <div class="section-head">
     <h2 id="about-title">About</h2>
   </div>
   @if (profile(); as p) {
-    <div class="prose">
-      @for (paragraph of p.about; track $index) {
-        <p>{{ paragraph }}</p>
-      }
-    </div>
-    @if (p.skills.length) {
-      <div class="stack">
-        @for (group of p.skills; track group.label) {
-          <div class="stack-group">
-            <h3 class="eyebrow">{{ group.label }}</h3>
-            <ul>
-              @for (item of group.items; track item) {
-                <li>{{ item }}</li>
-              }
-            </ul>
-          </div>
+    <div class="about">
+      <div class="prose">
+        @for (paragraph of p.about; track $index) {
+          <p>{{ paragraph }}</p>
         }
       </div>
+      <figure>
+        <img
+          src="/scenes/modrusa-band.webp"
+          width="1600"
+          height="1200"
+          loading="lazy"
+          alt="Seven musicians in folk costumes on a green field, with a double bass and a cimbalom"
+        />
+        <figcaption>Cimbálová muzika Modruša. I play the clarinet.</figcaption>
+      </figure>
+    </div>
+    @if (p.skills.length) {
+      <dl class="skills">
+        @for (group of p.skills; track group.label) {
+          <div>
+            <dt>{{ group.label }}</dt>
+            <dd>{{ group.items.join(', ') }}</dd>
+          </div>
+        }
+      </dl>
     }
   }
 </section>

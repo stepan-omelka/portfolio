@@ -1,0 +1,238 @@
+@import '@fontsource/fraunces/latin-700.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-800.css';
+@import '@fontsource/inter/latin-900.css';
+@import '@fontsource/marcellus/latin-400.css';
+@import '@fontsource/marcellus/latin-ext-400.css';
+@import '@fontsource/montserrat/latin-500.css';
+
+:host {
+  display: block;
+  height: 100%;
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  padding: 1.75rem;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--card);
+
+  &:hover,
+  &:focus-within {
+    --hovered: 1;
+  }
+
+  &:has(a:focus-visible) {
+    outline: 3px solid var(--accent-text);
+    outline-offset: 3px;
+  }
+}
+
+.text {
+  display: grid;
+  gap: 0.6rem;
+}
+
+h3 {
+  font-size: 2rem;
+}
+
+// Makes the whole card clickable while keeping a single link in the a11y tree.
+a {
+  text-decoration: none;
+  outline: none;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.tags-inline,
+.status {
+  color: var(--card-muted, var(--muted));
+}
+
+// ---------- The projects' own looks ----------
+
+:host([data-world='pocmarano']) {
+  --card-muted: #6b645d;
+
+  .card {
+    min-height: 21rem;
+    padding: 2.25rem;
+    border-radius: 2px;
+    background: #faf7f2;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 1.1875rem;
+    color: #2c2825;
+  }
+
+  .text {
+    max-width: 19rem;
+    margin-block: auto;
+  }
+
+  h3 {
+    font-size: clamp(2.75rem, 5vw, 4rem);
+    font-weight: 400;
+    letter-spacing: -0.03em;
+  }
+
+  app-project-art {
+    position: absolute;
+    z-index: -1;
+    right: 1rem;
+    bottom: 0.5rem;
+    width: min(50%, 19.5rem);
+  }
+
+  // Too narrow for the mouse to stand next to the text.
+  @media (max-width: 43.99rem) {
+    .card {
+      padding: 1.75rem 1.75rem 17.5rem;
+    }
+
+    app-project-art {
+      width: 15.5rem;
+    }
+  }
+}
+
+:host([data-world='modrusa']) {
+  --card-muted: #2c58b4;
+
+  .card {
+    justify-content: center;
+    min-height: 21rem;
+    border-radius: 0;
+    background: #ffffff;
+    font-family: Montserrat, system-ui, sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.55;
+    text-align: center;
+    color: #07296c;
+  }
+
+  h3 {
+    font:
+      400 clamp(2.25rem, 4vw, 3rem) / 1.1 Marcellus,
+      Georgia,
+      serif;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #093ca0;
+  }
+
+  app-project-art {
+    position: absolute;
+    z-index: -1;
+    inset: 1.25rem 0;
+    left: 50%;
+    translate: -42%;
+  }
+}
+
+:host([data-world='dovolena']) {
+  --card-muted: #b9ccc4;
+
+  .card {
+    padding-top: 12.5rem;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #1d3a34, #2c5247);
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: #f6f2e8;
+  }
+
+  h3 {
+    font:
+      700 2rem/1.1 Fraunces,
+      Georgia,
+      serif;
+  }
+
+  app-project-art {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: 13rem;
+  }
+}
+
+:host([data-world='tapwave']) {
+  --card-muted: #9aa8bd;
+
+  .card {
+    padding-top: 12.5rem;
+    border-radius: 14px;
+    background: radial-gradient(28rem 18rem at 0 0, rgb(56 232 255 / 0.16), transparent), #05070f;
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: #f1f5f9;
+  }
+
+  h3 {
+    font:
+      900 1.625rem/1.1 Inter,
+      system-ui,
+      sans-serif;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+  }
+
+  a {
+    background: linear-gradient(90deg, #38e8ff, #a78bfa);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+
+  app-project-art {
+    position: absolute;
+    z-index: -1;
+    inset: 0.75rem 1rem auto;
+    height: 11.5rem;
+  }
+}
+
+:host([data-world='agedate']) {
+  --card-muted: #ffffff;
+
+  .card {
+    padding-top: 12.5rem;
+    border-radius: 1.5rem;
+    background: linear-gradient(to bottom right, #db2777, #be185d);
+    font-family: Inter, system-ui, sans-serif;
+    font-size: 1rem;
+    line-height: 1.55;
+    color: #ffffff;
+  }
+
+  h3 {
+    font:
+      900 2rem/1.1 Inter,
+      system-ui,
+      sans-serif;
+    letter-spacing: -0.04em;
+  }
+
+  app-project-art {
+    position: absolute;
+    z-index: -1;
+    top: -6.5rem;
+    left: 50%;
+    width: 10rem;
+    translate: -50%;
+  }
+}

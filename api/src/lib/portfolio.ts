@@ -83,6 +83,7 @@ export const profile: Profile = {
     "I'm a recent graduate of the Faculty of Informatics, Masaryk University, with a Bachelor's degree in Programming and Application Development. I'm looking for a full-time junior role with room to grow into full stack.",
     "From 2023 to 2026 I worked part-time at FlowUp, a software house in Brno, adding features to client apps in TypeScript and Angular as part of a team. We worked in sprints with estimation, standups, retrospectives and PR reviews, given and received.",
     "I work with coding agents and I'm open about it: they wrote my own projects on this site. Now I'm learning backend: Java, Spring Boot and SQL.",
+    "Outside of work it's mostly music. I play the clarinet in Modruša, the cimbalom band whose website is above, and I compose songs of my own. The rest is the gym and chess.",
   ],
   skills: [
     {

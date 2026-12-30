@@ -1,0 +1,59 @@
+@import '@fontsource/fraunces/latin-700.css';
+@import '@fontsource/fraunces/latin-ext-700.css';
+@import '@fontsource/inter/latin-900.css';
+@import '@fontsource/inter/latin-ext-900.css';
+@import '@fontsource/marcellus/latin-400.css';
+@import '@fontsource/marcellus/latin-ext-400.css';
+
+.name {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.28em;
+  cursor: default;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.word {
+  display: flex;
+  align-items: baseline;
+  // The lettering differs in height; a fixed line keeps the page still when a letter changes.
+  height: 1.12em;
+  line-height: 1.12;
+  white-space: nowrap;
+}
+
+.pocmarano {
+  font-family: 'Times New Roman', Times, serif;
+  font-weight: 400;
+  font-size: 1.08em;
+  color: light-dark(#7f5426, #e2b98c);
+}
+
+.modrusa {
+  font-family: Marcellus, Georgia, serif;
+  font-weight: 400;
+  color: light-dark(#093ca0, #b5c8e8);
+}
+
+.dovolena {
+  font-family: Fraunces, Georgia, serif;
+  font-weight: 700;
+  color: light-dark(#1d3a34, #e9a23b);
+}
+
+.tapwave,
+.agedate {
+  font-family: Inter, system-ui, sans-serif;
+  font-weight: 900;
+  font-size: 0.94em;
+  letter-spacing: -0.02em;
+}
+
+.tapwave {
+  color: light-dark(#0b7d98, #38e8ff);
+}
+
+.agedate {
+  color: light-dark(#db2777, #f472b6);
+}

@@ -1,43 +1,28 @@
-// Arctic Frost design tokens (Theme Factory): ice blue, steel blue, silver and crisp white, set in
-// DejaVu Sans. Every color in the app comes from these variables. The dark set is a "polar night"
-// built from the same palette; `--danger` is for form errors only.
+// The portfolio's own look is quiet - clarinet black and silver, set in Yrsa - so that the projects
+// can bring theirs. Every color in the app comes from these variables; `--danger` is for forms only.
 
 @mixin light-tokens {
-  --bg: #fafafa;
+  --bg: #eff0f1;
   --card: #ffffff;
-  --fg: #142236;
-  --muted: #4b5a70;
-  --border: #dde5ef;
-  --border-strong: #9aabc2;
-  --surface: #eef4fb;
-  --ice: #d4e4f7;
-  --silver: #c0c0c0;
-  --accent: #4a6fa5;
-  --accent-hover: #3d5f92;
-  --accent-text: #3d5f92;
-  --on-accent: #fafafa;
-  --glow: rgb(212 228 247 / 0.9);
-  --shadow: rgb(74 111 165 / 0.14);
+  --fg: #1c191a;
+  --muted: #565254;
+  --border: #d3d4d7;
+  --border-strong: #8e8d92;
+  --surface: #e4e5e8;
+  --on-accent: #ffffff;
   --danger: #b91c1c;
   color-scheme: light;
 }
 
 @mixin dark-tokens {
-  --bg: #0d1626;
-  --card: #111d31;
-  --fg: #fafafa;
-  --muted: #a9b8cc;
-  --border: #22324a;
-  --border-strong: #3d5374;
-  --surface: #142139;
-  --ice: #1c2d4a;
-  --silver: #5b6b82;
-  --accent: #d4e4f7;
-  --accent-hover: #9dbbe6;
-  --accent-text: #9dbbe6;
-  --on-accent: #0d1626;
-  --glow: rgb(74 111 165 / 0.32);
-  --shadow: rgb(0 0 0 / 0.35);
+  --bg: #1c191a;
+  --card: #262223;
+  --fg: #f1f0f0;
+  --muted: #b8b3b5;
+  --border: #3b3638;
+  --border-strong: #7a7376;
+  --surface: #2d292a;
+  --on-accent: #1c191a;
   --danger: #f87171;
   color-scheme: dark;
 }
@@ -45,11 +30,33 @@
 :root {
   @include light-tokens;
 
-  --font-sans: 'DejaVu Sans', Verdana, ui-sans-serif, system-ui, sans-serif;
-  --radius: 0.875rem;
-  --max-width: 68rem;
+  --accent: light-dark(#093ca0, #b5c8e8);
+  --accent-text: var(--accent);
+  --accent-hover: color-mix(in srgb, var(--accent) 85%, var(--fg));
+  --ice: color-mix(in srgb, var(--accent) 14%, var(--bg));
+  --font: 'Yrsa Variable', Georgia, serif;
+  --radius: 0.375rem;
+  --max-width: 76rem;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --header-height: 4rem;
+}
+
+// The script in index.html deals one of these on every visit. Each is the project's own
+// `--accent-text` from project-worlds.scss, so it has the contrast for text in both themes.
+:root[data-accent='pocmarano'] {
+  --accent: light-dark(#7f5426, #e2b98c);
+}
+
+:root[data-accent='dovolena'] {
+  --accent: light-dark(#285670, #f0b65f);
+}
+
+:root[data-accent='tapwave'] {
+  --accent: light-dark(#0b647c, #38e8ff);
+}
+
+:root[data-accent='agedate'] {
+  --accent: light-dark(#be185d, #f9a8d4);
 }
 
 // No JS / before the theme script runs: follow the OS.
@@ -76,14 +83,12 @@ html {
 
 body {
   margin: 0;
-  background:
-    radial-gradient(60rem 36rem at 85% -12rem, var(--glow), transparent 70%) no-repeat,
-    radial-gradient(40rem 28rem at -10% 10rem, var(--surface), transparent 70%) no-repeat,
-    var(--bg);
+  background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-sans);
-  font-size: 1rem;
-  line-height: 1.65;
+  font-family: var(--font);
+  // Yrsa is drawn small: this is about the size of a 16px sans-serif.
+  font-size: 1.1875rem;
+  line-height: 1.45;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -91,9 +96,8 @@ h1,
 h2,
 h3 {
   margin: 0;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  font-weight: 700;
+  line-height: 1.1;
+  font-weight: 600;
 }
 
 p {
@@ -122,14 +126,6 @@ a {
   max-width: var(--max-width);
   margin-inline: auto;
   padding-inline: var(--gutter);
-}
-
-.eyebrow {
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--accent-text);
 }
 
 .muted {
@@ -169,11 +165,11 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.7rem 1.35rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.25rem;
   border: 1px solid var(--border-strong);
-  border-radius: 999px;
+  border-radius: var(--radius);
   font: inherit;
-  font-size: 0.9375rem;
   text-decoration: none;
   background: var(--card);
   color: var(--fg);
@@ -181,8 +177,7 @@ a {
   transition:
     background-color 0.15s ease,
     border-color 0.15s ease,
-    color 0.15s ease,
-    box-shadow 0.15s ease;
+    color 0.15s ease;
 
   &:hover {
     border-color: var(--accent);
@@ -193,8 +188,7 @@ a {
     border-color: var(--accent);
     background: var(--accent);
     color: var(--on-accent);
-    font-weight: 700;
-    box-shadow: 0 6px 18px -8px var(--accent);
+    font-weight: 600;
 
     &:hover {
       border-color: var(--accent-hover);
@@ -217,8 +211,23 @@ a {
     padding: 0.15rem 0.65rem;
     border-radius: 999px;
     background: var(--ice);
-    font-size: 0.75rem;
+    font-size: 0.9375rem;
     color: var(--accent-text);
+  }
+}
+
+// The same list as running text, for where it is a side note.
+.tags-inline {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: inline;
+
+    &:not(:last-child)::after {
+      content: ', ';
+    }
   }
 }
 

@@ -12,6 +12,13 @@
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" type="image/svg+xml" href="favicon.svg" />
     <script>
+      // Each visit borrows its accent color from another project; styles.scss has the colors.
+      (function () {
+        var projects = ['pocmarano', 'modrusa', 'dovolena', 'tapwave', 'agedate'];
+        var dealt = projects[Math.floor(Math.random() * projects.length)];
+        document.documentElement.dataset.accent = dealt;
+      })();
+
       // Apply the saved (or OS) theme before first paint. Mirrors ThemeService.
       (function () {
         try {
