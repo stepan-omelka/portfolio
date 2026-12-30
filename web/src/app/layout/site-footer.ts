@@ -7,7 +7,7 @@ import { PortfolioContent } from '../core/portfolio-content';
   template: `
     <div class="container bar">
       <p>© {{ year }} {{ name() }}</p>
-      <p>Built with Angular &amp; NestJS</p>
+      <p>Built with Angular, NestJS and coding agents</p>
     </div>
   `,
   styles: `

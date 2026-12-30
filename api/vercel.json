@@ -10,7 +10,7 @@
     { "source": "/api/profile", "destination": "/api/profile.json" },
     { "source": "/api/projects", "destination": "/api/projects.json" },
     {
-      "source": "/api/projects/:slug(tapwave|dovolena|cookie-clicker|modrusa|pocmarano|agedate)",
+      "source": "/api/projects/:slug(pocmarano|modrusa|dovolena|tapwave|agedate)",
       "destination": "/api/projects/:slug.json"
     },
     { "source": "/api/(.*)", "destination": "/api" },

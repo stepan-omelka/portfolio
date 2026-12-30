@@ -38,7 +38,7 @@ export interface SkillGroup {
 }
 
 /**
- * A product I worked on at FlowUp. Client products and their code belong to the clients, so never
+ * Something I worked on at FlowUp. Client products and their code belong to the clients, so never
  * name the product or the client here - not in `title`, nor in the text.
  */
 export interface ClientProject {
@@ -46,7 +46,7 @@ export interface ClientProject {
   title: string;
   /** When I worked on it, e.g. "2025" or "2025 - 2026". */
   period: string;
-  /** My part of the stack, e.g. "Frontend" or "Full stack". */
+  /** My part of the stack, e.g. "Frontend" or "Agentic development". */
   role: string;
   /** What the product is, in one or two sentences. */
   summary: string;
@@ -75,67 +75,70 @@ export interface Profile {
 
 export const profile: Profile = {
   name: "Štěpán Omelka",
-  role: "Full Stack Developer",
+  role: "Junior Software Engineer",
   location: "Brno, Czech Republic",
   intro:
-    "I build web applications end to end - Angular on the frontend, Spring Boot or Node.js on the backend.",
+    "I add features to web apps in TypeScript and Angular, and I work with coding agents. Now I'm learning backend.",
   about: [
-    "I am a web application developer. Since 2023 I have been working part-time (contractor agreement) at FlowUp, a software house in Brno, building client applications in TypeScript - Angular frontend before agentic development, full stack with agents. I am used to working in sprints - estimation, implementation, standups, PR reviews, retrospectives.",
-    "Agentic development is my everyday workflow. My goal is to be someone you can rely on, who solves problems and can design, defend and stand behind his own solutions.",
-    "I hold a Bachelor’s degree from FI MUNI.",
+    "I'm a recent graduate of the Faculty of Informatics, Masaryk University, with a Bachelor's degree in Programming and Application Development. I'm looking for a full-time junior role with room to grow into full stack.",
+    "From 2023 to 2026 I worked part-time at FlowUp, a software house in Brno, adding features to client apps in TypeScript and Angular as part of a team. We worked in sprints with estimation, standups, retrospectives and PR reviews, given and received.",
+    "I work with coding agents and I'm open about it: they wrote my own projects on this site. Now I'm learning backend: Java, Spring Boot and SQL.",
   ],
   skills: [
     {
-      label: "Frontend",
-      items: ["Angular", "TypeScript", "SvelteKit", "Signals & RxJS", "HTML & SCSS"],
+      label: "Main stack",
+      items: ["TypeScript", "Angular", "RxJS", "HTML", "CSS/SCSS"],
     },
     {
-      label: "Backend",
-      items: ["Spring Boot", "Java", "Node.js", "PostgreSQL", "Docker"],
+      label: "Agentic development",
+      items: ["Claude Code", "MCP servers", "Reviewing AI-generated code"],
     },
     {
-      label: "Workflow",
-      items: ["Claude Code", "MCP, skills & hooks", "Working in sprints", "Vitest"],
+      label: "Backend (learning)",
+      items: ["Java", "Spring Boot", "SQL"],
+    },
+    {
+      label: "Tools",
+      items: ["Git", "GitHub"],
     },
   ],
   clientWork: [
     {
+      title: "Online learning platform",
+      period: "2025 - 2026",
+      role: "Frontend / Full stack",
+      summary: "A platform with courses, memberships and live webinars.",
+      contribution:
+        "Delivered the admin section and the webinar dashboard, and built the library of purchased courses and the marketplace item detail. Fixed a rounding bug that made the prices in the order summary not add up. Merged 85 pull requests in total.",
+      tags: ["Angular", "TypeScript"],
+    },
+    {
+      title: "Code comment policy",
+      period: "2026",
+      role: "Docs",
+      summary: "FlowUp's rules for when a code comment or a doc earns its place.",
+      contribution:
+        "Wrote the policy, with good and bad examples, for developers and coding agents alike.",
+      tags: ["Coding agents"],
+    },
+    {
       title: "Weather forecast editor",
       period: "2026",
-      role: "Frontend",
+      role: "Agentic development",
       summary:
         "A web app where meteorologists review and fill in the forecasts a weather company publishes.",
       contribution:
-        "Set up the SvelteKit frontend from scratch - GraphQL codegen with Apollo Client, Tailwind CSS with DaisyUI, Storybook, translations and CI - and built most of the app on it: the forecast overview, an editable metrics grid, a detail page with a map preview, CSV export and end-to-end tests.",
-      tags: ["SvelteKit", "Svelte 5", "TypeScript", "GraphQL", "Tailwind CSS"],
+        "Worked in a fully agentic workflow: a senior developer set the plan, coding agents wrote the code and I tested the results step by step. In one feature I noticed that the avatar's initials relied on a dot in the user's email address, so they would break for other addresses. The team switched to a general avatar.",
+      tags: ["SvelteKit", "TypeScript", "Coding agents"],
     },
     {
-      title: "Online learning platform",
-      period: "2025 - 2026",
-      role: "Full stack",
-      summary:
-        "An online learning platform with courses, course packs, memberships and live webinars, paid for through Stripe.",
-      contribution:
-        "Built features end to end, from the GraphQL API and the PostgreSQL queries to the Angular screens: the course marketplace with filters and category carousels, the webinar calendar and registration, membership pages, the order and payment steps, personalized recommendations, transactional emails and the user administration where admins invite users and grant memberships and course access.",
-      tags: [
-        "Angular",
-        "TypeScript",
-        "Node.js",
-        "GraphQL",
-        "PostgreSQL",
-        "Stripe",
-        "Firebase Auth",
-      ],
-    },
-    {
-      title: "Environmental impact assessment for buildings",
+      title: "Carbon calculator for buildings",
       period: "2025",
       role: "Frontend",
       summary:
         "A platform for assessing the environmental impact of construction projects over their whole life cycle.",
-      contribution:
-        "Built Angular screens across the app: the life-cycle global warming potential graph, the building summary on the final analysis page, the project archive, an XML import form, improvements to how users move through a project's parts, and the home page's new design.",
-      tags: ["Angular", "TypeScript", "Nx"],
+      contribution: "Added ECharts graphs, an XML import form and a project archive.",
+      tags: ["Angular", "TypeScript", "ECharts"],
     },
     {
       title: "Construction price catalogue",
@@ -144,28 +147,16 @@ export const profile: Profile = {
       summary:
         "An online catalogue of construction work and material prices that cost estimators search and browse.",
       contribution:
-        "Added a price archive dialog, highlighting of the searched text in the results, filters kept in the URL so a search can be shared or bookmarked, and unit tests.",
-      tags: ["Angular", "TypeScript", "Nx"],
+        "Added a price archive, highlighting of the searched text in the results, and filters kept in the URL so a search can be shared.",
+      tags: ["Angular", "TypeScript"],
     },
     {
-      title: "Factory location tracking portal",
+      title: "Factory vehicle map",
       period: "2023 - 2024",
       role: "Frontend",
-      summary:
-        "A portal that shows where vehicles move around a factory, both live and back in time.",
-      contribution:
-        "Set up the Angular app's routing and sign-in flow, built the filters, and built the factory map's live view.",
-      tags: ["Angular", "TypeScript", "RxJS", "Ant Design"],
-    },
-    {
-      title: "Project template",
-      period: "2026",
-      role: "Docs",
-      summary:
-        "FlowUp's own starting point for new full-stack web apps: an Nx monorepo with Angular, GraphQL and PostgreSQL.",
-      contribution:
-        "Wrote the policy for when a code comment or a doc earns its place.",
-      tags: ["TypeScript", "Nx"],
+      summary: "A portal that shows where vehicles move around a factory.",
+      contribution: "Built the login and an ECharts map of live vehicle positions.",
+      tags: ["Angular", "TypeScript", "ECharts"],
     },
   ],
   email: "stepomelka@gmail.com",
@@ -195,105 +186,77 @@ export const profile: Profile = {
  */
 const featuredProjects: Project[] = [
   {
-    slug: "tapwave",
-    title: "Tapwave",
-    summary:
-      "Browser rhythm music game with a leaderboard. It is a web “soft copy” of the game osu! - the future plan is to build my own maps for songs I composed myself - for now it has placeholder generated maps.",
+    slug: "pocmarano",
+    title: "počmáráno",
+    summary: "Portfolio website for an illustrator, who adds new work herself through a CMS.",
     description: [
-      "Hit circles as their approach ring closes, follow sliders and spin spinners across eight maps generated from each song's rhythm. The music is either synthesised live in the browser or openly licensed.",
-      "Frontend: Angular 22 (zoneless, signals) around a game engine in plain TypeScript: a game loop driven by the Web Audio clock, Canvas 2D rendering, procedurally synthesised tracks and an autoplay demo.",
-      "Backend: Spring Boot 4.1 with PostgreSQL and Flyway. The client never sends a score, only what happened to each object; the server recomputes the result and rejects plays that are too fast, outside the timing windows or too consistent to be human. Maps are generated on startup from each song's measured beat grid and onsets.",
-      "The scoring rules are implemented in both TypeScript and Java and kept in agreement by golden test cases that both test suites run (57 backend tests with Testcontainers, 17 frontend tests with Vitest). Built with Claude Code; the README lists where the AI went wrong and how each mistake was caught.",
-      "One Docker image serves the game, its audio and the API on Render's free tier, with the database on Neon. The first visit after a quiet spell takes a minute or two while the server starts.",
+      "Portfolio website of illustrator Tereza Cablíková (počmáráno): a gallery of illustrations, an about page, cooperation inquiries and contacts, in Czech and English.",
+      "The artist manages her artworks and page texts herself in a CMS (Sanity). She doesn't have to contact a developer every time she wants to add something, which saves time for both of us.",
+      "I handled the communication, development and operations on my own, and built the site with coding agents.",
     ],
     year: 2026,
-    role: "Full stack developer",
-    frontend: "Angular",
-    backend: "Spring Boot",
-    tags: ["Angular", "Spring Boot", "PostgreSQL", "Canvas 2D", "Web Audio"],
-    links: [
-      { label: "Play it", url: "https://tapwave.onrender.com" },
-      { label: "Source code", url: "https://github.com/stepan-omelka/tapwave" },
-    ],
-    status: "live",
-  },
-  {
-    slug: "dovolena",
-    title: "Dovolená",
-    summary:
-      "Trip planner for two - a route from a mapy.com link, day stages, bookings, a shared budget and a packing list - that Claude can use too, through its own MCP connector.",
-    description: [
-      "A private trip planner for two people, in Czech and made for phones. Each trip is a project that switches on only the parts it needs: the route, day-by-day stages, bookings, notes, tasks, a shared budget, a packing list and links.",
-      "Paste a mapy.com link and the app decodes the route's points from it, following short links only on mapy.com's own hosts; notes on each point survive pasting a changed route. An optional GPX export adds the exact line on a Leaflet map, the distance to each stop and an elevation profile. Stages split the route into days with distance, walking time and climb, and the budget takes expenses in CZK, SEK and EUR and works out who owes whom.",
-      "Spring Boot 4 on Java 21, rendered on the server with Thymeleaf and no frontend build. Plain JDBC with Flyway migrations on PostgreSQL, and every query that changes a row is scoped to its trip. Forms work as ordinary posts; a small script sends them in the background and swaps in the updated page, and a service worker keeps the last pages you saw readable offline.",
-      "The app is also a remote MCP server, so Claude can read a trip and add tasks, notes, places, stages, bookings, expenses and packing items straight from a chat - 15 tools behind an OAuth 2.1 sign-in with PKCE, where only Claude's own callback addresses can register a client.",
-      "Tested with JUnit 5 and Testcontainers. One Docker image runs on Render's free tier, with the database on Neon. Built with Claude Code. The app and its source code are private, so there is no public link.",
-    ],
-    year: 2026,
-    role: "Full stack developer",
-    frontend: "Thymeleaf",
-    backend: "Spring Boot",
-    tags: ["Spring Boot", "Java", "Thymeleaf", "PostgreSQL", "MCP"],
-    links: [],
-    status: "live",
-  },
-  {
-    slug: "cookie-clicker",
-    title: "Cookie Clicker",
-    summary:
-      "The app served to get a basic understanding of how Spring Boot works - How does data travel from the browser to the database and back? - REST API, Tomcat, backend layers, Hibernate, Docker, PostgreSQL.",
-    description: [
-      "Click the cookie and buy upgrades that give more cookies per click or per second. Progress is stored in PostgreSQL, and the server validates every purchase.",
-      "Frontend: Angular 22, zoneless and built on signals. Clicks show up immediately and are sent in batches once per second through a single request queue, so pending clicks always reach the server before a purchase. Clicks still unsent when the tab closes go out with sendBeacon.",
-      "Backend: Spring Boot 4 with Spring Data JPA and Flyway. Passive income is computed from the time since the last update, so nothing runs in the background. Retried click batches are counted only once, clicks are rate limited, and writes lock the game row so parallel requests can't lose updates. Errors are returned as Problem Details (RFC 9457).",
-      "Tested with JUnit 5, MockMvc, Testcontainers and Vitest. One Docker image serves both the game and the API, hosted on Render with the database on Neon.",
-    ],
-    year: 2026,
-    role: "Full stack developer",
-    frontend: "Angular",
-    backend: "Spring Boot",
-    tags: ["Angular", "Spring Boot", "Java", "PostgreSQL", "Docker"],
-    links: [
-      { label: "Play it", url: "https://cookie-clicker-he2s.onrender.com" },
-      { label: "Source code", url: "https://github.com/stepan-omelka/cookie-clicker" },
-    ],
+    role: "Client work - solo communication, development and operations",
+    frontend: "React (Next.js)",
+    backend: "Next.js + Sanity CMS",
+    tags: ["Client work", "Next.js", "Sanity"],
+    links: [{ label: "Live site", url: "https://pocmarano.com" }],
     status: "live",
   },
   {
     slug: "modrusa",
     title: "CM Modruša",
     summary:
-      "Website for a cimbalom band from South Moravia, with a booking inquiry form that emails the band.",
+      "Website for a cimbalom band from South Moravia, with a booking form that emails the band.",
     description: [
-      "The official website of Cimbálová muzika Modruša, a young cimbalom band from Moravský Žižkov that plays folk music at public events, parties, corporate events and weddings. It introduces the band and its members, shows their Instagram, and lets visitors send booking inquiries.",
-      "Built with the Next.js App Router, React and Tailwind CSS. Pages are prerendered at build time; the only server-side code is a server action that validates the inquiry with Zod and emails it to the band through Resend.",
-      "Folders form layers that may only import from the layers below them, enforced by ESLint. Server actions are injected into components, so the contact form can be tested with a fake action. Tested with Jest and Testing Library, hosted on Vercel.",
+      "The official website of Cimbálová muzika Modruša, a young cimbalom band from Moravský Žižkov that plays folk music at public events, parties, corporate events and weddings. It introduces the band and its members and lets visitors send booking inquiries.",
+      "An inquiry from the form goes to Resend, an email service, which delivers it to the band's inbox.",
+      "I handled the communication, development and operations on my own, and built the site with coding agents.",
     ],
     year: 2026,
     role: "Client work - solo communication, development and operations",
     frontend: "React (Next.js)",
-    backend: "Next.js server actions",
-    tags: ["Next.js", "React", "TypeScript", "Tailwind CSS", "Resend"],
+    backend: "Next.js + Resend",
+    tags: ["Client work", "Next.js", "Resend"],
     links: [{ label: "Live site", url: "https://modrusa.cz" }],
     status: "live",
   },
   {
-    slug: "pocmarano",
-    title: "počmáráno",
+    slug: "dovolena",
+    title: "Holiday planner",
     summary:
-      "Bilingual portfolio website for an illustrator, with content managed in an embedded Sanity Studio.",
+      "Trip web app with routes, bookings and a budget, which Claude can edit too, through MCP.",
     description: [
-      "Portfolio website of illustrator Tereza Cablíková (počmáráno): a gallery of illustrations, an about page, cooperation inquiries and contacts, in Czech and English.",
-      "The artist manages artworks and page texts in a Sanity Studio embedded in the site at /admin. The site reads the content with GROQ queries and TypeScript types generated from the Sanity schema.",
-      "Built with the Next.js App Router, React Server Components and Tailwind CSS. Pages under /cs and /en are prerendered and regenerated at most every 8 hours (ISR), so content edits show up without a redeploy. The contact form is a server action that emails submissions through Resend.",
-      "Tested with Vitest and Playwright end-to-end tests, hosted on Vercel.",
+      "A trip planner in Czech, made for phones. Each trip switches on only the parts it needs: a route from a mapy.com link, stages for each day, bookings, notes, tasks, a shared budget and a packing list.",
+      "The app is also an MCP server, an API made for AI agents. After signing in, Claude can read a trip and add bookings, places or expenses straight from a chat.",
+      "Built with coding agents. The app is behind a sign-in and its source code is private, so there is no public link.",
     ],
     year: 2026,
-    role: "Client work - solo communication, development and operations",
-    frontend: "React (Next.js)",
-    backend: "Next.js + Sanity CMS",
-    tags: ["Next.js", "React", "Sanity", "Tailwind CSS", "Playwright"],
-    links: [{ label: "Live site", url: "https://pocmarano.com" }],
+    role: "Personal project, built with coding agents",
+    frontend: "Thymeleaf",
+    backend: "Spring Boot",
+    tags: ["MCP", "Spring Boot", "PostgreSQL"],
+    links: [],
+    status: "live",
+  },
+  {
+    slug: "tapwave",
+    title: "Tapwave",
+    summary:
+      "Browser rhythm game inspired by osu!, entirely vibe coded. I'd like to add maps for songs I composed myself.",
+    description: [
+      "Hit circles as their approach ring closes, follow sliders and spin spinners to the rhythm of the song. The game has a leaderboard and, for now, generated placeholder maps. The plan is to build my own maps for songs I composed myself.",
+      "The game is entirely vibe coded: the idea is mine, the code was written by Claude Code.",
+      "It runs on a free server, so the first visit after a quiet spell takes a minute or two while the server starts.",
+    ],
+    year: 2026,
+    role: "Personal project, vibe coded",
+    frontend: "Angular",
+    backend: "Spring Boot",
+    tags: ["Vibe coded", "Angular", "Spring Boot"],
+    links: [
+      { label: "Play it", url: "https://tapwave.onrender.com" },
+      { label: "Source code", url: "https://github.com/stepan-omelka/tapwave" },
+    ],
     status: "live",
   },
   {
@@ -302,16 +265,14 @@ const featuredProjects: Project[] = [
     summary:
       "Meme app - a dating-range calculator (half your age plus seven) that turns your result into an image for your story.",
     description: [
-      "Enter your age and Agedate shows your socially acceptable dating range by the half-your-age-plus-seven rule, then turns it into a 1080×1920 image to post on an Instagram or Facebook story.",
-      "Frontend: Angular 22, zoneless and built on signals. The age field is validated with Signal Forms, and the result is a single computed signal. The story image is preloaded with httpResource as soon as a range is on screen, because browsers only open the share sheet straight from a click; where there is no share sheet, the image is downloaded instead.",
-      "Backend: a NestJS 12 API draws the image with Satori and resvg in the Inter font. Only 107 ages have a range, so the build draws them all and the CDN serves them as static files; an invalid age reaches the NestJS function and gets Problem Details (RFC 9457). The rule is one TypeScript module that both the Angular app and the API import, so the numbers on screen and in the image always agree.",
-      "Tested with Vitest on both sides, with lint, tests and the build checked in GitHub Actions. On Vercel the Angular build and the prerendered images are static files and the NestJS app runs as one function, all on the same origin. The repo has an AGENTS.md and a README per project, written so a coding agent can pick the work up. It began as a frontend-only Angular app on Firebase and was rebuilt as a full stack app.",
+      "Enter your age and Agedate shows your socially acceptable dating range by the half-your-age-plus-seven rule, then turns it into an image to post on an Instagram or Facebook story.",
+      "It began as a small Angular app. Coding agents then rebuilt it with a NestJS backend that draws the image.",
     ],
     year: 2026,
-    role: "Full stack developer",
+    role: "Personal project, built with coding agents",
     frontend: "Angular",
     backend: "NestJS",
-    tags: ["Angular", "NestJS", "TypeScript", "Signal Forms", "Vercel"],
+    tags: ["Angular", "NestJS", "TypeScript"],
     links: [
       { label: "Try it", url: "https://agedate.vercel.app" },
       { label: "Source code", url: "https://github.com/stepan-omelka/agedateinterval" },

@@ -3,8 +3,8 @@
 **Live:** <https://stepan-omelka-portfolio.vercel.app>
 
 Štěpán Omelka's personal portfolio - a minimal black-and-white site with a dark mode. It presents
-him as a full stack developer (Angular on the frontend, Spring Boot or Node.js on the backend),
-shows his projects and lets visitors send him a message.
+him as a junior software engineer (TypeScript and Angular), shows his work at FlowUp and his own
+projects, and lets visitors send him a message.
 
 | Project                  | What                                                                               |
 | :----------------------- | :--------------------------------------------------------------------------------- |

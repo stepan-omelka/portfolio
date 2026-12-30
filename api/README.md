@@ -68,7 +68,7 @@ files. Vercel serves those next to the API - see [_Architecture_](../ARCHITECTUR
 
 The profile and every project are in [`src/lib/portfolio.ts`](./src/lib/portfolio.ts):
 
-- `profile` - name, role, intro, the About paragraphs, the Frontend/Backend skill columns, email,
+- `profile` - name, role, intro, the About paragraphs, the skill columns, email,
   phone (`null` hides it) and links.
 - `featuredProjects` - the real projects, in the order they appear. A project's `slug` is its URL
   (`/projects/<slug>`). A project whose repository is private links only to its live site. A new
