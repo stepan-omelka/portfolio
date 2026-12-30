@@ -16,6 +16,7 @@ import { ContactForm } from './contact-form';
 @Component({
   selector: 'app-home',
   imports: [RouterLink, ProjectCard, ContactForm],
+  host: { class: 'container' },
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

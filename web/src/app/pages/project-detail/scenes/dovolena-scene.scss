@@ -1,0 +1,174 @@
+@use 'layout';
+
+@import '@fontsource/fraunces/latin-700.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+
+$pine: #1d3a34;
+$sun: #e9a23b;
+
+:host {
+  @include layout.scene;
+
+  --intro-title: 700 clamp(2.5rem, 6.5vw, 4.25rem) / 1.05 Fraunces, Georgia, serif;
+  --intro-title-spacing: -0.01em;
+  --intro-title-fill: linear-gradient(#f6f2e8, #f6f2e8);
+  --intro-lead: #d9e6df;
+
+  overflow: hidden;
+  background: linear-gradient(180deg, $pine, #2c5247);
+  color: #f6f2e8;
+  font-family: Inter, system-ui, sans-serif;
+}
+
+.layout {
+  @include layout.split;
+}
+
+.hint {
+  margin-top: 1.5rem;
+  font-size: 0.9375rem;
+  color: #d9e6df;
+}
+
+.trip {
+  position: relative;
+}
+
+.map {
+  position: relative;
+  aspect-ratio: 6 / 5;
+}
+
+svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.contours {
+  stroke: #9fc5b8;
+  stroke-opacity: 0.3;
+  stroke-width: 1.5;
+}
+
+.route {
+  stroke: $sun;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 1 13;
+}
+
+// The dots of the route appear as this line, wider than they are, uncovers them.
+.reveal {
+  stroke: #ffffff;
+  stroke-width: 22;
+  stroke-dasharray: 1;
+  animation: uncover 1.8s ease-out;
+}
+
+@keyframes uncover {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: inherit;
+  cursor: pointer;
+  transform: translate(-50%, -50%);
+
+  &::before {
+    content: '';
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 0.25rem solid $pine;
+    border-radius: 50%;
+    background: #ffffff;
+    transition:
+      background-color 0.15s ease,
+      box-shadow 0.15s ease;
+  }
+
+  &[aria-pressed='true']::before {
+    border-color: #ffffff;
+    background: $sun;
+    box-shadow: 0 0 0 0.3rem rgb(233 162 59 / 0.3);
+  }
+
+  &:hover span {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
+  &:focus-visible {
+    outline-color: $sun;
+  }
+
+  span {
+    position: absolute;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+}
+
+.right span {
+  left: 2.35rem;
+}
+
+.left span {
+  right: 2.35rem;
+}
+
+.above span {
+  bottom: 2.35rem;
+}
+
+.below span {
+  top: 2.35rem;
+}
+
+.card {
+  min-height: 7rem;
+  padding: 1rem 1.15rem;
+  border-radius: 14px;
+  background: #fffdf8;
+  color: #17211e;
+  box-shadow: 0 12px 30px -10px rgb(0 0 0 / 0.5);
+
+  @media (min-width: 40rem) {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: min(17.5rem, 56%);
+    min-height: 0;
+  }
+
+  h2 {
+    font:
+      700 1.3rem/1.2 Fraunces,
+      Georgia,
+      serif;
+    letter-spacing: normal;
+  }
+
+  p {
+    margin-top: 0.35rem;
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: #55605b;
+  }
+}

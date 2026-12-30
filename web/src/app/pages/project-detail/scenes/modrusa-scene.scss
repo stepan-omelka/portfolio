@@ -1,0 +1,79 @@
+@use 'layout';
+
+@import '@fontsource/marcellus/latin-400.css';
+@import '@fontsource/marcellus/latin-ext-400.css';
+@import '@fontsource/montserrat/latin-500.css';
+@import '@fontsource/montserrat/latin-600.css';
+
+:host {
+  @include layout.scene;
+
+  --intro-title: 400 clamp(2.75rem, 11.5vw, 4.5rem) / 1.1 Marcellus, Georgia, serif;
+  --intro-title-margin: 0 auto;
+  --intro-title-spacing: 0.04em;
+  --intro-title-case: uppercase;
+  --intro-title-fill: linear-gradient(#093ca0, #093ca0);
+  --intro-lead: #07296c;
+  --intro-lead-margin: 1.25rem auto 0;
+  --intro-align: center;
+  --intro-primary-fill: #093ca0;
+  --intro-primary: #ffffff;
+
+  display: grid;
+  overflow: hidden;
+  background: #ffffff;
+  font-family: Montserrat, ui-sans-serif, system-ui, sans-serif;
+  font-weight: 500;
+}
+
+.card {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-content: center;
+  padding: 1.5rem var(--gutter) 2.5rem;
+  text-align: center;
+}
+
+.logo {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: auto;
+  height: 88%;
+  transform: translate(-42%, -50%);
+}
+
+.band {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 55.99rem) {
+  :host {
+    padding-bottom: 0;
+  }
+}
+
+@media (min-width: 56rem) {
+  :host {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    padding-block: 0;
+  }
+
+  .card {
+    padding-block: 5rem 3rem;
+  }
+
+  .logo {
+    height: 78%;
+  }
+
+  .band {
+    height: clamp(26rem, 38vw, 36rem);
+    object-fit: cover;
+    object-position: 50% 60%;
+  }
+}
