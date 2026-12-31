@@ -1,11 +1,14 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { z } from "zod";
 import { projects } from "./lib/portfolio.js";
 
-const { rewrites } = z
-  .object({ rewrites: z.array(z.object({ source: z.string(), destination: z.string() })) })
+const { crons, rewrites } = z
+  .object({
+    crons: z.array(z.object({ path: z.string(), schedule: z.string() })),
+    rewrites: z.array(z.object({ source: z.string(), destination: z.string() })),
+  })
   .parse(JSON.parse(readFileSync(path.join(import.meta.dirname, "../vercel.json"), "utf8")));
 
 const sources = rewrites.map(({ source }) => source);
@@ -45,5 +48,13 @@ describe("vercel.json", () => {
     ]);
     expect(toPage).toBe(toFunction + 1);
     expect(toPage).toBe(sources.length - 1);
+  });
+
+  it("runs each cron job at most once a day, on a path that has its own function", () => {
+    for (const { path: cronPath, schedule } of crons) {
+      // The Hobby plan refuses to deploy a more frequent schedule.
+      expect(schedule).toMatch(/^\d+ \d+ /);
+      expect(existsSync(path.join(import.meta.dirname, `..${cronPath}.js`))).toBe(true);
+    }
   });
 });
