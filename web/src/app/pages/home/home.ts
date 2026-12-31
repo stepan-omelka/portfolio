@@ -8,14 +8,14 @@ import {
   Injector,
   isDevMode,
 } from '@angular/core';
-import { ActivatedRoute, RouterLink } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { PortfolioContent } from '../../core/portfolio-content';
 import { ProjectCard } from '../../shared/project-card';
 import { ContactForm } from './contact-form';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, ProjectCard, ContactForm],
+  imports: [ProjectCard, ContactForm],
   host: { class: 'container' },
   templateUrl: './home.html',
   styleUrl: './home.scss',

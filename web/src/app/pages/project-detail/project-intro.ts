@@ -30,8 +30,8 @@ import { Project } from '../../core/models';
       width: fit-content;
       margin: var(--intro-title-margin, 0);
       padding-bottom: 0.08em;
-      font: var(--intro-title, 700 clamp(2rem, 6vw, 3.25rem) / 1.15 var(--font-sans));
-      letter-spacing: var(--intro-title-spacing, -0.035em);
+      font: var(--intro-title, 700 clamp(2.25rem, 6vw, 3.25rem) / 1.15 var(--font));
+      letter-spacing: var(--intro-title-spacing, normal);
       text-transform: var(--intro-title-case, none);
       background: var(--intro-title-fill, linear-gradient(var(--fg), var(--fg)));
       background-clip: text;
@@ -84,8 +84,8 @@ import { Project } from '../../core/models';
 
     li:first-child a {
       border-color: transparent;
-      background: var(--intro-primary-fill, var(--accent));
-      color: var(--intro-primary, var(--on-accent));
+      background: var(--intro-primary-fill, var(--fg));
+      color: var(--intro-primary, var(--bg));
     }
   `,
 })

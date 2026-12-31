@@ -43,8 +43,11 @@ export interface Profile {
   role: string;
   location: string;
   intro: string;
+  availability: string;
   about: string[];
   skills: SkillGroup[];
+  employer: string;
+  clientWorkIntro: string;
   clientWork: ClientProject[];
   email: string;
   phone: string | null;

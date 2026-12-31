@@ -25,25 +25,33 @@ describe('ProjectCard', () => {
   function render(overrides: Partial<Project> = {}) {
     const fixture = TestBed.createComponent(ProjectCard);
     fixture.componentRef.setInput('project', { ...project, ...overrides });
-    fixture.componentRef.setInput('index', 0);
     fixture.detectChanges();
     return fixture.nativeElement as HTMLElement;
   }
 
-  it('renders a placeholder slot', () => {
+  it('links to the project and says that it is not there yet', () => {
     const el = render();
 
-    expect(el.classList).toContain('placeholder');
-    expect(el.textContent).toContain('01');
     expect(el.textContent).toContain('Coming soon');
     expect(el.querySelector('a')?.getAttribute('href')).toBe('/projects/project-01');
-    expect(el.querySelectorAll('.tags li').length).toBe(2);
+    expect(el.querySelectorAll('.tags-inline li').length).toBe(2);
   });
 
-  it('renders a live project without the placeholder style', () => {
-    const el = render({ status: 'live' });
+  it('takes the look of a project that has one', () => {
+    const el = render({ slug: 'dovolena', status: 'live' });
 
-    expect(el.classList).not.toContain('placeholder');
-    expect(el.textContent).toContain('Live');
+    expect(el.dataset['world']).toBe('dovolena');
+    expect(el.querySelector('app-project-art svg')).not.toBeNull();
+    expect(el.textContent).not.toContain('Live');
+  });
+
+  it('names the project in every link', () => {
+    const el = render({ links: [{ label: 'Live site', url: 'https://example.com' }] });
+
+    const names = [...el.querySelectorAll('.link-row a')].map((link) => link.textContent?.trim());
+    expect(names).toEqual([
+      'About the project: Project One',
+      'Live site: Project One (opens in a new tab)',
+    ]);
   });
 });

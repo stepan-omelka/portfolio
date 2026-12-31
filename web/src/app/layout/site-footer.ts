@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { PortfolioContent } from '../core/portfolio-content';
 
 @Component({
@@ -14,7 +14,6 @@ import { PortfolioContent } from '../core/portfolio-content';
     :host {
       display: block;
       border-top: 1px solid var(--border);
-      background: linear-gradient(to bottom, transparent, var(--surface));
     }
 
     .bar {
@@ -23,7 +22,6 @@ import { PortfolioContent } from '../core/portfolio-content';
       justify-content: space-between;
       gap: 0.5rem 2rem;
       padding-block: 2rem;
-      font-size: 0.875rem;
       color: var(--muted);
     }
   `,
@@ -31,5 +29,5 @@ import { PortfolioContent } from '../core/portfolio-content';
 export class SiteFooter {
   private readonly content = inject(PortfolioContent);
   protected readonly year = new Date().getFullYear();
-  protected readonly name = computed(() => this.content.profile()?.name ?? 'Portfolio');
+  protected readonly name = this.content.name;
 }

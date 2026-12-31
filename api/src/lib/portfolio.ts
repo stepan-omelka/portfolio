@@ -61,11 +61,17 @@ export interface Profile {
   location: string;
   /** Short line shown in the hero section. */
   intro: string;
+  /** What I did last and what I'm looking for; shown under the intro. */
+  availability: string;
   /** Paragraphs shown in the About section. */
   about: string[];
-  /** Shown as columns under the About text. */
+  /** Shown under the About text, each group as a comma-separated line. */
   skills: SkillGroup[];
-  /** Shown in the Professional work section in this order; an empty list hides the section. */
+  /** Where the client work was done, e.g. "FlowUp, part-time from 2023 to 2026". */
+  employer: string;
+  /** Opens the Experience section, above the client work. */
+  clientWorkIntro: string;
+  /** Shown in the Experience section in this order; an empty list hides the section. */
   clientWork: ClientProject[];
   email: string;
   /** Shown under the email in the Contact section, e.g. "+420 123 456 789"; `null` hides it. */
@@ -79,10 +85,12 @@ export const profile: Profile = {
   location: "Brno, Czech Republic",
   intro:
     "I add features to web apps in TypeScript and Angular, and I work with coding agents. Now I'm learning backend.",
+  availability:
+    "I worked part-time at FlowUp from 2023 to 2026 and I'm looking for a full-time junior role with room to grow into full stack.",
   about: [
-    "I'm a recent graduate of the Faculty of Informatics, Masaryk University, with a Bachelor's degree in Programming and Application Development. I'm looking for a full-time junior role with room to grow into full stack.",
-    "From 2023 to 2026 I worked part-time at FlowUp, a software house in Brno, adding features to client apps in TypeScript and Angular as part of a team. We worked in sprints with estimation, standups, retrospectives and PR reviews, given and received.",
+    "I'm a recent graduate of the Faculty of Informatics, Masaryk University, with a Bachelor's degree in Programming and Application Development.",
     "I work with coding agents and I'm open about it: they wrote my own projects on this site. Now I'm learning backend: Java, Spring Boot and SQL.",
+    "Outside of work it's mostly music. I play the clarinet in Modruša, the cimbalom band whose website is above, and I compose songs of my own. The rest is the gym and chess.",
   ],
   skills: [
     {
@@ -91,7 +99,7 @@ export const profile: Profile = {
     },
     {
       label: "Agentic development",
-      items: ["Claude Code", "MCP servers", "Reviewing AI-generated code"],
+      items: ["Claude Code", "MCP servers", "reviewing AI-generated code"],
     },
     {
       label: "Backend (learning)",
@@ -102,6 +110,9 @@ export const profile: Profile = {
       items: ["Git", "GitHub"],
     },
   ],
+  employer: "FlowUp, a software house in Brno, part-time from 2023 to 2026",
+  clientWorkIntro:
+    "I added features to client apps in TypeScript and Angular as part of a team. We worked in sprints with estimation, standups, retrospectives and PR reviews, given and received. The client products belong to the clients, so they stay unnamed here, without links or source.",
   clientWork: [
     {
       title: "Online learning platform",
@@ -206,7 +217,7 @@ const featuredProjects: Project[] = [
     slug: "modrusa",
     title: "CM Modruša",
     summary:
-      "Website for a cimbalom band from South Moravia, with a booking form that emails the band.",
+      "Website for a cimbalom band from South Moravia, with a booking form that emails the band. I play the clarinet in the band.",
     description: [
       "The official website of Cimbálová muzika Modruša, a young cimbalom band from Moravský Žižkov that plays folk music at public events, parties, corporate events and weddings. It introduces the band and its members and lets visitors send booking inquiries.",
       "An inquiry from the form goes to Resend, an email service, which delivers it to the band's inbox.",

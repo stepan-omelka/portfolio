@@ -1,7 +1,7 @@
 # Web
 
 Everything the visitor sees - an [Angular 22](https://angular.dev) single-page app, zoneless and
-built on signals. It renders the home page (hero, professional work, projects, about,
+built on signals. It renders the home page (introduction, projects, experience, about,
 contact) and a detail page per project, and reads all of its content from the
 [`api`](../api/README.md) over HTTP.
 
@@ -17,24 +17,26 @@ contact) and a detail page per project, and reads all of its content from the
   [_Architecture_](../ARCHITECTURE.md).
 - **[`models.ts`](./src/app/core/models.ts) is a hand-made copy of the API's types.** Change it
   together with `api/src/lib/`; nothing checks that they agree.
-- **Routes** ([`app.routes.ts`](./src/app/app.routes.ts)): `/`, `/projects/:slug` and a
-  not-found page, all lazy-loaded. The `:slug` param arrives as a component input. The header's
-  section links (`/#work`, `/#about`, `/#contact`) rely on the router's anchor scrolling, offset by
-  the sticky header's height.
+- **Routes** ([`app.routes.ts`](./src/app/app.routes.ts)): `/`, `/projects/:slug` and a not-found
+  page, all lazy-loaded. The `:slug` param arrives as a component input. The header's section links
+  (`/#projects`, `/#experience`, `/#about`, `/#contact`) rely on the router's anchor scrolling,
+  offset by the sticky header's height.
 - **The contact form** posts JSON to `POST /api/contact` and maps the API's error codes to
   messages. Its length limits repeat the API's validation in `api/src/lib/contact.ts`, and its
   hidden `website` field is a honeypot that people must never see or fill in.
 
 ## 🎨 Styling
 
-- **Arctic Frost** - the theme of that name from the
-  [Theme Factory skill](../.claude/skills/theme-factory/themes/arctic-frost.md): ice blue, steel
-  blue, silver and crisp white, set in DejaVu Sans (self-hosted through `@fontsource/dejavu-sans`,
-  registered in `angular.json`). Colours, fonts, spacing and radii are CSS custom properties in
-  [`styles.scss`](./src/styles.scss) (`--bg`, `--fg`, `--muted`, `--accent`, `--accent-text`,
-  `--ice`, `--danger`, …), with a light and a dark set. Components use only these, so both themes
-  stay correct. Use `--accent-text`, not `--accent`, for text: `--accent` is a fill colour and
-  lacks contrast as text in the dark theme.
+- **The site is plain so that the projects stand out**: ink on paper in one typeface, Atkinson
+  Hyperlegible Next (self-hosted through `@fontsource-variable/atkinson-hyperlegible-next`,
+  registered in `angular.json`), with no accent colour. Colours, fonts, spacing and radii are CSS
+  custom properties in [`styles.scss`](./src/styles.scss) (`--bg`, `--fg`, `--muted`, `--border`,
+  `--danger`, …), with a light and a dark set. Components use only these, so both themes stay
+  correct. Colour belongs to what depicts a project.
+- **A project's card is a plate over a caption.** The plate has the project's colours, lettering
+  and picture ([`project-card.scss`](./src/app/shared/project-card.scss),
+  [`project-art.ts`](./src/app/shared/project-art.ts)); the caption looks like the rest of the
+  site. A project without a plate of its own gets a plain one.
 - **The theme follows the OS** until the visitor uses the toggle; the choice is saved in
   `localStorage`. [`ThemeService`](./src/app/core/theme.ts) applies it, and an inline script in
   [`index.html`](./src/index.html) applies the same logic before Angular boots, so the page never

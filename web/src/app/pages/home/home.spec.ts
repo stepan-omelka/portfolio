@@ -10,8 +10,11 @@ const profile: Profile = {
   role: 'Developer',
   location: 'Brno',
   intro: '',
+  availability: '',
   about: [],
   skills: [],
+  employer: '',
+  clientWorkIntro: '',
   clientWork: [],
   email: 'test@example.com',
   phone: '+420 123 456 789',
@@ -51,7 +54,32 @@ describe('Home contact section', () => {
   });
 });
 
-describe('Home professional work section', () => {
+describe('Home introduction', () => {
+  it('says what I am looking for and links to the ways to reach me', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
+    });
+    const fixture = TestBed.createComponent(Home);
+    const http = TestBed.inject(HttpTestingController);
+    TestBed.tick();
+    http.expectOne('/api/profile').flush({
+      ...profile,
+      availability: 'Looking for a role.',
+      links: [{ label: 'GitHub', url: 'https://github.com/test' }],
+    });
+    http.expectOne('/api/projects').flush([]);
+    await fixture.whenStable();
+
+    const hero = fixture.nativeElement.querySelector('.hero') as HTMLElement;
+    expect(hero.textContent).toContain('Looking for a role.');
+    expect([...hero.querySelectorAll('a')].map((link) => link.getAttribute('href'))).toEqual([
+      'mailto:test@example.com',
+      'https://github.com/test',
+    ]);
+  });
+});
+
+describe('Home experience section', () => {
   const forecastEditor: ClientProject = {
     title: 'Weather forecast editor',
     period: '2026',
@@ -80,22 +108,28 @@ describe('Home professional work section', () => {
   it('lists each client project with its title, period, role and tags', async () => {
     const page = await render({ ...profile, clientWork: [forecastEditor] });
 
-    const section = page.querySelector('[aria-labelledby="professional-title"]');
-    expect(section?.querySelector('h2')?.textContent).toBe('Professional work');
+    const section = page.querySelector('[aria-labelledby="experience-title"]');
+    expect(section?.querySelector('h2')?.textContent).toBe('Experience');
     const item = section?.querySelector('li.client-project');
     expect(item?.querySelector('h3')?.textContent).toBe('Weather forecast editor');
     expect(item?.textContent).toContain('2026');
     expect(item?.textContent).toContain('Frontend');
-    expect([...(item?.querySelectorAll('.tags li') ?? [])].map((li) => li.textContent)).toEqual([
-      'SvelteKit',
-      'GraphQL',
-    ]);
+    expect(
+      [...(item?.querySelectorAll('.tags-inline li') ?? [])].map((li) => li.textContent),
+    ).toEqual(['SvelteKit', 'GraphQL']);
+  });
+
+  it('comes after the projects', async () => {
+    const page = await render({ ...profile, clientWork: [forecastEditor] });
+
+    const headings = [...page.querySelectorAll('h2')].map((h2) => h2.textContent);
+    expect(headings).toEqual(['Projects', 'Experience', 'About', 'Contact']);
   });
 
   it('hides the section when there is no client work', async () => {
     const page = await render(profile);
 
-    expect(page.querySelector('[aria-labelledby="professional-title"]')).toBeNull();
-    expect(page.querySelector('#work #projects')).not.toBeNull();
+    expect(page.querySelector('[aria-labelledby="experience-title"]')).toBeNull();
+    expect(page.querySelector('#projects')).not.toBeNull();
   });
 });
