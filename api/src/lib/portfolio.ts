@@ -88,8 +88,10 @@ export const profile: Profile = {
   availability:
     "I worked part-time at FlowUp from 2023 to 2026 and I'm looking for a full-time junior role with room to grow into full stack.",
   about: [
-    "I'm a recent graduate of the Faculty of Informatics, Masaryk University, with a Bachelor's degree in Programming and Application Development.",
-    "I work with coding agents and I'm open about it: they wrote my own projects on this site. Now I'm learning backend: Java, Spring Boot and SQL.",
+    "My own version of the rhythm game osu!, handmade in Python with pygame, was a bit rough, but it was the first project I was really proud of. Today I have a Bachelor's degree in Programming and Application Development from the Faculty of Informatics, Masaryk University.",
+    "I enjoy delivering something people use, something that saves them time or money. The holiday planner started like that: I needed one place for a trip's route, travel, packing list and notes. Friends liked it, so I extended it for more people.",
+    "I took up coding agents early and I'm good at steering them. I've tried Junie, Antigravity and Claude Code, I use MCP servers and skills, and I manage the context in my projects. I'm open about it: agents wrote my own projects on this site. Now I'm learning backend: Java, Spring Boot and SQL.",
+    "Ideally I'd work hybrid in Brno. I like seeing people on site, and days at home save me the commute. Outside of work it's the gym, chess and playing in a band.",
   ],
   skills: [
     {
