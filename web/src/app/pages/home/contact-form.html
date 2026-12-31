@@ -6,9 +6,7 @@
     <button class="button" type="button" (click)="sendAnother()">Send another message</button>
   </div>
 } @else {
-  <form [formRoot]="contactForm" class="contact-form" aria-labelledby="contact-form-title">
-    <h3 id="contact-form-title">Send a message</h3>
-
+  <form [formRoot]="contactForm" class="contact-form" aria-label="Send a message">
     @if (s.kind === 'error') {
       <p class="form-error" role="alert">
         @if (s.error === 'invalid') {

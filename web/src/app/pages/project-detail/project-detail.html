@@ -25,8 +25,8 @@
       }
     }
 
-    <div class="details sheet cells wide-narrow">
-      <div class="prose cell">
+    <div class="details container">
+      <div class="prose">
         @for (paragraph of p.description; track $index) {
           <p>{{ paragraph }}</p>
         }
@@ -39,7 +39,7 @@
         }
       </div>
 
-      <dl class="facts cells">
+      <dl class="facts">
         <div>
           <dt>Year</dt>
           <dd>{{ p.year ?? '-' }}</dd>

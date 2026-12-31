@@ -41,7 +41,6 @@ import { ThemeToggle } from './theme-toggle';
       z-index: 10;
       display: block;
       background: var(--bg);
-      border-bottom: 1px solid var(--border);
     }
 
     .bar {

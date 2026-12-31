@@ -8,6 +8,7 @@ import { ProjectDetail } from './project-detail';
 const project: Project = {
   slug: 'project-01',
   title: 'Project One',
+  tagline: 'A tagline.',
   summary: 'A summary.',
   description: ['First paragraph.'],
   year: 2026,
@@ -17,6 +18,7 @@ const project: Project = {
   tags: [],
   links: [{ label: 'Live site', url: 'https://example.com' }],
   status: 'live',
+  commits: [],
 };
 
 describe('ProjectDetail', () => {

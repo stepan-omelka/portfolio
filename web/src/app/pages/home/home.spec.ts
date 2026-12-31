@@ -8,14 +8,11 @@ import { Home } from './home';
 const profile: Profile = {
   name: 'Test Person',
   role: 'Developer',
-  location: 'Brno',
   intro: '',
-  availability: '',
-  about: [],
-  skills: [],
   employer: '',
   clientWorkIntro: '',
   clientWork: [],
+  milestones: [],
   email: 'test@example.com',
   phone: '+420 123 456 789',
   links: [],
@@ -55,7 +52,7 @@ describe('Home contact section', () => {
 });
 
 describe('Home introduction', () => {
-  it('says what I am looking for and links to the ways to reach me', async () => {
+  it('says what I am looking for', async () => {
     TestBed.configureTestingModule({
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     });
@@ -64,18 +61,13 @@ describe('Home introduction', () => {
     TestBed.tick();
     http.expectOne('/api/profile').flush({
       ...profile,
-      availability: 'Looking for a role.',
-      links: [{ label: 'GitHub', url: 'https://github.com/test' }],
+      intro: 'Looking for a role.',
     });
     http.expectOne('/api/projects').flush([]);
     await fixture.whenStable();
 
     const hero = fixture.nativeElement.querySelector('.hero') as HTMLElement;
     expect(hero.textContent).toContain('Looking for a role.');
-    expect([...hero.querySelectorAll('a')].map((link) => link.getAttribute('href'))).toEqual([
-      'mailto:test@example.com',
-      'https://github.com/test',
-    ]);
   });
 });
 
@@ -83,10 +75,8 @@ describe('Home experience section', () => {
   const forecastEditor: ClientProject = {
     title: 'Weather forecast editor',
     period: '2026',
-    role: 'Frontend',
-    summary: 'A web app where meteorologists fill in forecasts.',
-    contribution: 'Set up the SvelteKit frontend.',
-    tags: ['SvelteKit', 'GraphQL'],
+    contribution: 'Set up the frontend',
+    drawing: 'weather.svg',
   };
 
   beforeEach(() => {
@@ -105,25 +95,27 @@ describe('Home experience section', () => {
     return fixture.nativeElement as HTMLElement;
   }
 
-  it('lists each client project with its title, period, role and tags', async () => {
-    const page = await render({ ...profile, clientWork: [forecastEditor] });
+  it('lists each client project with its title, period, contribution and drawing', async () => {
+    const page = await render({ ...profile, employer: 'Acme', clientWork: [forecastEditor] });
 
     const section = page.querySelector('[aria-labelledby="experience-title"]');
-    expect(section?.querySelector('h2')?.textContent).toBe('Experience');
+    expect(section?.querySelector('h2')?.textContent).toBe('Acme');
     const item = section?.querySelector('li.client-project');
     expect(item?.querySelector('h3')?.textContent).toBe('Weather forecast editor');
-    expect(item?.textContent).toContain('2026');
-    expect(item?.textContent).toContain('Frontend');
-    expect(
-      [...(item?.querySelectorAll('.tags-inline li') ?? [])].map((li) => li.textContent),
-    ).toEqual(['SvelteKit', 'GraphQL']);
+    expect(item?.textContent).toContain('Set up the frontend, 2026');
+    expect(item?.querySelector('img')?.getAttribute('src')).toBe('/drawings/weather.svg');
   });
 
-  it('comes after the projects', async () => {
-    const page = await render({ ...profile, clientWork: [forecastEditor] });
+  it('comes after the projects and before how I started', async () => {
+    const page = await render({
+      ...profile,
+      employer: 'Acme',
+      clientWork: [forecastEditor],
+      milestones: [{ title: 'First game', drawing: 'game.svg' }],
+    });
 
     const headings = [...page.querySelectorAll('h2')].map((h2) => h2.textContent);
-    expect(headings).toEqual(['Projects', 'Experience', 'About', 'Contact']);
+    expect(headings).toEqual(['Projects', 'Acme', 'Before that', 'Contact']);
   });
 
   it('hides the section when there is no client work', async () => {

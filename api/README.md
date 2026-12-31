@@ -73,14 +73,15 @@ files. Vercel serves those next to the API - see [_Architecture_](../ARCHITECTUR
 
 The profile and every project are in [`src/lib/portfolio.ts`](./src/lib/portfolio.ts):
 
-- `profile` - name, role, intro, the About paragraphs, the skill columns, email,
-  phone (`null` hides it) and links.
-- `featuredProjects` - the real projects, in the order they appear. A project's `slug` is its URL
+- `profile` - name, role, intro, the client work, the milestones that end the graph, email, phone
+  (`null` hides it) and links.
+- `featuredProjects` - the real projects, the most recently started first. `commits` is copied
+  from the project's repository by hand, so it only grows when someone updates it. A project's `slug` is its URL
   (`/projects/<slug>`). A project whose repository is private links only to its live site. A new
   project also needs its link-preview image, `web/public/og/<slug>.jpg` (1200×630), and its slug
   in the `/api/projects/:slug(…)` rewrite in [`vercel.json`](./vercel.json).
-- `SLOT_COUNT` - the minimum number of cards. At `0` the page shows only real projects; a higher
-  value pads the grid with dashed _Coming soon_ placeholder cards.
+- `SLOT_COUNT` - the minimum number of projects. At `0` the page shows only real projects; a higher
+  value adds _Coming soon_ placeholders.
 
 A change to the shape of `Profile` or `Project` must be copied into
 [`web/src/app/core/models.ts`](../web/src/app/core/models.ts).

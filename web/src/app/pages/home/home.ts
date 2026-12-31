@@ -10,12 +10,13 @@ import {
 } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { PortfolioContent } from '../../core/portfolio-content';
-import { ProjectCard } from '../../shared/project-card';
 import { ContactForm } from './contact-form';
+import { GraphLane } from './graph-lane';
+import { ProjectBranch } from './project-branch';
 
 @Component({
   selector: 'app-home',
-  imports: [ProjectCard, ContactForm],
+  imports: [ContactForm, GraphLane, ProjectBranch],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

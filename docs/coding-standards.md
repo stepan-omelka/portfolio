@@ -24,7 +24,7 @@ relying on an API you are unsure of.
   the validators.
 - Built-in control flow (`@if`, `@for` with `track`), not structural directives.
 - Folders: `core/` (models, services, tokens), `layout/` (header, footer, theme toggle),
-  `pages/` (one folder per route, lazy-loaded), `shared/` (components used by several pages).
+  `pages/` (one folder per route, lazy-loaded).
 
 ## 🪺 NestJS (`api`)
 
@@ -71,7 +71,7 @@ of.
   `aria-describedby` at its error. Status messages use `role="status"`, errors `role="alert"`.
 - Colours come only from the CSS custom properties in
   [`styles.scss`](../web/src/styles.scss), so both themes keep their contrast. Only the project
-  cards and pages bring their own - see [_Styling_](../web/README.md#-styling).
+  branches and pages bring their own - see [_Styling_](../web/README.md#-styling).
 
 ## 💬 Comments
 

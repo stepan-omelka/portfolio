@@ -5,6 +5,7 @@ import { DovolenaScene } from './dovolena-scene';
 const project: Project = {
   slug: 'dovolena',
   title: 'Holiday planner',
+  tagline: '',
   summary: 'A trip planner.',
   description: [],
   year: 2026,
@@ -14,6 +15,7 @@ const project: Project = {
   tags: [],
   links: [],
   status: 'live',
+  commits: [],
 };
 
 describe('DovolenaScene', () => {

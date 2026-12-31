@@ -1,33 +1,107 @@
-@if (content.hasError()) {
-  <div class="container">
-    <div class="alert" role="alert">
-      <p>
-        Sorry, the content couldn't be loaded.
-        @if (isDev) {
-          <span class="muted">(Dev: is the NestJS API running? Try <code>npm run dev</code>.)</span>
-        }
-      </p>
-      <button type="button" class="button" (click)="content.reload()">Try again</button>
-    </div>
-  </div>
-}
+<div class="container graph">
+  @let p = profile();
+  <section class="row hero" aria-labelledby="hero-title">
+    <app-graph-lane lane="top" />
+    <h1 id="hero-title">{{ content.name() }}</h1>
+    @if (p) {
+      <p>{{ p.intro }}</p>
+    }
+    <p>
+      This is my history. Every small dot is a real commit. Coding agents write the code, I steer
+      and review.
+    </p>
+  </section>
 
-<div class="sheet cells">
-  <section class="hero cells wide-narrow" aria-labelledby="hero-title">
-    @let p = profile();
-    <div class="cell text">
-      <h1 id="hero-title">{{ content.name() }}</h1>
-      @if (p) {
-        <p class="role">{{ p.role }} in {{ p.location }}</p>
-        <p>{{ p.intro }}</p>
-        <p>{{ p.availability }}</p>
-      }
+  @if (content.hasError()) {
+    <div class="row">
+      <div class="alert" role="alert">
+        <p>
+          Sorry, the content couldn't be loaded.
+          @if (isDev) {
+            <span class="muted"
+              >(Dev: is the NestJS API running? Try <code>npm run dev</code>.)</span
+            >
+          }
+        </p>
+        <button type="button" class="button" (click)="content.reload()">Try again</button>
+      </div>
     </div>
-    <ul class="hero-links link-cells cells">
-      @if (p) {
+  }
+
+  <section id="projects" tabindex="-1" aria-labelledby="projects-title">
+    <h2 id="projects-title" class="visually-hidden">Projects</h2>
+    @if (projects(); as list) {
+      @for (project of list; track project.slug) {
+        <app-project-branch [project]="project" />
+      } @empty {
+        <p class="row muted">No projects yet.</p>
+      }
+    } @else if (content.isLoading()) {
+      <p class="row muted" role="status">Loading projects…</p>
+    }
+  </section>
+
+  @if (p) {
+    @if (p.clientWork.length) {
+      <section
+        id="experience"
+        class="row experience"
+        tabindex="-1"
+        aria-labelledby="experience-title"
+      >
+        <app-graph-lane lane="long-branch" />
+        <h2 id="experience-title">{{ p.employer }}</h2>
+        <p>{{ p.clientWorkIntro }}</p>
+        <ol>
+          @for (item of p.clientWork; track item.title) {
+            <li class="client-project">
+              <img
+                [src]="'/drawings/' + item.drawing"
+                width="240"
+                height="150"
+                alt=""
+                loading="lazy"
+              />
+              <div>
+                <h3>{{ item.title }}</h3>
+                <p class="muted">{{ item.contribution }}, {{ item.period }}</p>
+              </div>
+            </li>
+          }
+        </ol>
+      </section>
+    }
+
+    @if (p.milestones.length) {
+      <section id="about" tabindex="-1" aria-labelledby="about-title">
+        <h2 id="about-title" class="visually-hidden">Before that</h2>
+        @for (milestone of p.milestones; track milestone.title) {
+          <div class="row milestone">
+            <app-graph-lane [lane]="$last ? 'last' : 'main'" />
+            <img
+              [src]="'/drawings/' + milestone.drawing"
+              width="240"
+              height="150"
+              alt=""
+              loading="lazy"
+            />
+            <p>{{ milestone.title }}</p>
+          </div>
+        }
+      </section>
+    }
+
+    <section id="contact" class="row contact" tabindex="-1" aria-labelledby="contact-title">
+      <h2 id="contact-title">Contact</h2>
+      <ul class="link-row">
         <li>
-          <a [href]="'mailto:' + p.email">{{ p.email }}</a>
+          <a class="email" [href]="'mailto:' + p.email">{{ p.email }}</a>
         </li>
+        @if (phoneHref(); as href) {
+          <li>
+            <a class="phone" [href]="href">{{ p.phone }}</a>
+          </li>
+        }
         @for (link of p.links; track link.url) {
           <li>
             <a [href]="link.url" target="_blank" rel="noopener noreferrer"
@@ -35,111 +109,11 @@
             >
           </li>
         }
-      }
-    </ul>
-  </section>
-
-  <section id="projects" class="cells" tabindex="-1" aria-labelledby="projects-title">
-    <div class="section-head cells narrow-wide">
-      <h2 id="projects-title" class="cell">Projects</h2>
-      <p class="cell">
-        Built with coding agents. The first website is for a client, the second for the band I play
-        in. I handled the communication, development and operations of both on my own.
-      </p>
-    </div>
-    @if (projects(); as list) {
-      <ul class="projects cells">
-        @for (project of list; track project.slug) {
-          <li><app-project-card [project]="project" /></li>
-        } @empty {
-          <li class="cell muted">No projects yet.</li>
-        }
       </ul>
-    } @else if (content.isLoading()) {
-      <p class="cell muted" role="status">Loading projects…</p>
-    }
-  </section>
-
-  @if (p && p.clientWork.length) {
-    <section id="experience" class="cells" tabindex="-1" aria-labelledby="experience-title">
-      <div class="section-head cells narrow-wide">
-        <h2 id="experience-title" class="cell">Experience</h2>
-        <div class="cell text">
-          <p class="employer">{{ p.employer }}</p>
-          <p>{{ p.clientWorkIntro }}</p>
-        </div>
-      </div>
-      <ol class="client-work cells">
-        @for (item of p.clientWork; track item.title) {
-          <li class="client-project cells narrow-wide">
-            <div class="cell">
-              <h3>{{ item.title }}</h3>
-              <p class="muted">{{ item.role }}, {{ item.period }}</p>
-            </div>
-            <div class="cell text">
-              <p class="muted">{{ item.summary }}</p>
-              <p>{{ item.contribution }}</p>
-              @if (item.tags.length) {
-                <ul class="tags-inline muted" aria-label="Tags">
-                  @for (tag of item.tags; track $index) {
-                    <li>{{ tag }}</li>
-                  }
-                </ul>
-              }
-            </div>
-          </li>
-        }
-      </ol>
-    </section>
-  }
-
-  @if (p) {
-    <section id="about" class="cells wide-narrow" tabindex="-1" aria-labelledby="about-title">
-      <div class="cell prose">
-        <h2 id="about-title">About</h2>
-        @for (paragraph of p.about; track $index) {
-          <p>{{ paragraph }}</p>
-        }
-      </div>
-      @if (p.skills.length) {
-        <dl class="skills cells">
-          @for (group of p.skills; track group.label) {
-            <div>
-              <dt>{{ group.label }}</dt>
-              <dd>{{ group.items.join(', ') }}</dd>
-            </div>
-          }
-        </dl>
-      }
-    </section>
-
-    <section id="contact" class="cells narrow-wide" tabindex="-1" aria-labelledby="contact-title">
-      <div class="contact-details cells">
-        <div class="cell">
-          <h2 id="contact-title">Contact</h2>
-          <p class="muted">
-            Write me an email, give me a call, or send a message through the form.
-          </p>
-        </div>
-        <ul class="link-cells cells">
-          <li>
-            <a class="email" [href]="'mailto:' + p.email">{{ p.email }}</a>
-          </li>
-          @if (phoneHref(); as href) {
-            <li>
-              <a class="phone" [href]="href">{{ p.phone }}</a>
-            </li>
-          }
-          @for (link of p.links; track link.url) {
-            <li>
-              <a [href]="link.url" target="_blank" rel="noopener noreferrer"
-                >{{ link.label }}<span class="visually-hidden"> (opens in a new tab)</span></a
-              >
-            </li>
-          }
-        </ul>
-      </div>
-      <app-contact-form class="cell" [fallbackEmail]="p.email" />
+      <details>
+        <summary class="button">Send a message</summary>
+        <app-contact-form [fallbackEmail]="p.email" />
+      </details>
     </section>
   }
 </div>
