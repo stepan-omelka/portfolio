@@ -1,5 +1,5 @@
 import { provideHttpClient } from '@angular/common/http';
-import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { Component } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter, Router } from '@angular/router';
@@ -22,10 +22,15 @@ describe('SiteHeader', () => {
     });
     const fixture = TestBed.createComponent(SiteHeader);
     const router = TestBed.inject(Router);
+    TestBed.tick();
+    const http = TestBed.inject(HttpTestingController);
+    http.expectOne('/api/profile').flush(null, { status: 500, statusText: 'Server Error' });
+    http.expectOne('/api/projects').flush([]);
     const isLeftOut = async (url: string) => {
       await router.navigateByUrl(url);
       await fixture.whenStable();
-      return fixture.nativeElement.querySelector('.brand').classList.contains('here');
+      const brand = (fixture.nativeElement as HTMLElement).querySelector('.brand');
+      return brand?.classList.contains('here');
     };
 
     expect(await isLeftOut('/')).toBe(true);
