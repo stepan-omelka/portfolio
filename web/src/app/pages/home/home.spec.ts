@@ -13,6 +13,7 @@ const profile: Profile = {
   availability: '',
   about: [],
   skills: [],
+  employer: '',
   clientWorkIntro: '',
   clientWork: [],
   email: 'test@example.com',
@@ -50,6 +51,31 @@ describe('Home contact section', () => {
     const contact = await render({ ...profile, phone: null });
 
     expect(contact.querySelector('a.phone')).toBeNull();
+  });
+});
+
+describe('Home introduction', () => {
+  it('says what I am looking for and links to the ways to reach me', async () => {
+    TestBed.configureTestingModule({
+      providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
+    });
+    const fixture = TestBed.createComponent(Home);
+    const http = TestBed.inject(HttpTestingController);
+    TestBed.tick();
+    http.expectOne('/api/profile').flush({
+      ...profile,
+      availability: 'Looking for a role.',
+      links: [{ label: 'GitHub', url: 'https://github.com/test' }],
+    });
+    http.expectOne('/api/projects').flush([]);
+    await fixture.whenStable();
+
+    const hero = fixture.nativeElement.querySelector('.hero') as HTMLElement;
+    expect(hero.textContent).toContain('Looking for a role.');
+    expect([...hero.querySelectorAll('a')].map((link) => link.getAttribute('href'))).toEqual([
+      'mailto:test@example.com',
+      'https://github.com/test',
+    ]);
   });
 });
 

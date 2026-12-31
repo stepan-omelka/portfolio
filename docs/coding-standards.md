@@ -71,7 +71,7 @@ of.
   `aria-describedby` at its error. Status messages use `role="status"`, errors `role="alert"`.
 - Colours come only from the CSS custom properties in
   [`styles.scss`](../web/src/styles.scss), so both themes keep their contrast. Only the project
-  pages bring their own - see [_Styling_](../web/README.md#-styling).
+  cards and pages bring their own - see [_Styling_](../web/README.md#-styling).
 
 ## 💬 Comments
 

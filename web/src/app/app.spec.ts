@@ -37,7 +37,7 @@ describe('App', () => {
     expect(el.querySelector('.skip-link')).not.toBeNull();
   });
 
-  it('falls back to a generic name when the API fails', async () => {
+  it('keeps the name when the API fails', async () => {
     const fixture = TestBed.createComponent(App);
     const http = TestBed.inject(HttpTestingController);
     TestBed.tick();
@@ -48,6 +48,6 @@ describe('App', () => {
 
     const el = fixture.nativeElement as HTMLElement;
     expect(TestBed.inject(PortfolioContent).hasError()).toBe(true);
-    expect(el.querySelector('.brand-name')?.textContent?.trim()).toBe('Portfolio');
+    expect(el.querySelector('.brand-name')?.textContent?.trim()).toBe('Štěpán Omelka');
   });
 });

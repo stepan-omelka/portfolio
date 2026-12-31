@@ -13,7 +13,7 @@ import { Component, input } from '@angular/core';
         <img class="note" src="/scenes/modrusa-logo.webp" width="700" height="845" alt="" />
       }
       @case ('dovolena') {
-        <svg class="map" viewBox="0 0 480 230" fill="none" preserveAspectRatio="xMidYMid slice">
+        <svg class="map" viewBox="0 0 480 230" fill="none">
           <g class="contours">
             <path d="M-20 150C60 90 110 170 200 120S330 10 500 50" />
             <path d="M-20 185C80 130 130 205 230 155S370 50 500 90" />
@@ -30,7 +30,7 @@ import { Component, input } from '@angular/core';
         </svg>
       }
       @case ('tapwave') {
-        <svg class="field" viewBox="0 0 360 210" fill="none">
+        <svg class="field" viewBox="0 0 360 210" fill="none" preserveAspectRatio="xMaxYMid">
           <g style="--color: #38e8ff">
             <circle class="ring" cx="85" cy="125" r="58" />
             <circle class="hit" cx="85" cy="125" r="32" />

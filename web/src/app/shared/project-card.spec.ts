@@ -48,7 +48,7 @@ describe('ProjectCard', () => {
   it('names the project in every link', () => {
     const el = render({ links: [{ label: 'Live site', url: 'https://example.com' }] });
 
-    const names = [...el.querySelectorAll('.links a')].map((link) => link.textContent?.trim());
+    const names = [...el.querySelectorAll('.link-row a')].map((link) => link.textContent?.trim());
     expect(names).toEqual([
       'About the project: Project One',
       'Live site: Project One (opens in a new tab)',

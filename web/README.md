@@ -17,10 +17,10 @@ contact) and a detail page per project, and reads all of its content from the
   [_Architecture_](../ARCHITECTURE.md).
 - **[`models.ts`](./src/app/core/models.ts) is a hand-made copy of the API's types.** Change it
   together with `api/src/lib/`; nothing checks that they agree.
-- **Routes** ([`app.routes.ts`](./src/app/app.routes.ts)): `/`, `/projects/:slug` and a
-  not-found page, all lazy-loaded. The `:slug` param arrives as a component input. The header's
-  section links (`/#projects`, `/#experience`, `/#about`, `/#contact`) rely on the router's anchor scrolling, offset by
-  the sticky header's height.
+- **Routes** ([`app.routes.ts`](./src/app/app.routes.ts)): `/`, `/projects/:slug` and a not-found
+  page, all lazy-loaded. The `:slug` param arrives as a component input. The header's section links
+  (`/#projects`, `/#experience`, `/#about`, `/#contact`) rely on the router's anchor scrolling,
+  offset by the sticky header's height.
 - **The contact form** posts JSON to `POST /api/contact` and maps the API's error codes to
   messages. Its length limits repeat the API's validation in `api/src/lib/contact.ts`, and its
   hidden `website` field is a honeypot that people must never see or fill in.

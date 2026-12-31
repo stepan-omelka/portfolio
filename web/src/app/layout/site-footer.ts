@@ -1,4 +1,4 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { PortfolioContent } from '../core/portfolio-content';
 
 @Component({
@@ -29,5 +29,5 @@ import { PortfolioContent } from '../core/portfolio-content';
 export class SiteFooter {
   private readonly content = inject(PortfolioContent);
   protected readonly year = new Date().getFullYear();
-  protected readonly name = computed(() => this.content.profile()?.name ?? 'Portfolio');
+  protected readonly name = this.content.name;
 }

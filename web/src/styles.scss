@@ -1,5 +1,5 @@
 // The portfolio itself is plain ink on paper, so that all the color comes from the projects. Every
-// color outside the projects' own pictures comes from these variables; `--danger` is for forms only.
+// color that isn't a project's own comes from these variables; `--danger` is for forms only.
 
 @mixin light-tokens {
   --bg: #ffffff;
@@ -28,9 +28,7 @@
 :root {
   @include light-tokens;
 
-  --accent: var(--fg);
   --accent-text: var(--fg);
-  --on-accent: var(--bg);
   --ice: var(--surface);
   --font: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
   --radius: 0.5rem;
@@ -95,8 +93,8 @@ a {
 }
 
 ::selection {
-  background: var(--ice);
-  color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
 }
 
 // ---------- Layout helpers ----------
@@ -130,8 +128,8 @@ a {
   top: -100%;
   z-index: 100;
   padding: 0.5rem 1rem;
-  background: var(--accent);
-  color: var(--on-accent);
+  background: var(--fg);
+  color: var(--bg);
   border-radius: var(--radius);
 
   &:focus {
@@ -160,14 +158,14 @@ a {
     color 0.15s ease;
 
   &:hover {
-    border-color: var(--accent);
+    border-color: var(--fg);
     background: var(--surface);
   }
 
   &.primary {
-    border-color: var(--accent);
-    background: var(--accent);
-    color: var(--on-accent);
+    border-color: var(--fg);
+    background: var(--fg);
+    color: var(--bg);
     font-weight: 600;
 
     &:hover {
@@ -209,6 +207,15 @@ a {
       content: ', ';
     }
   }
+}
+
+.link-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

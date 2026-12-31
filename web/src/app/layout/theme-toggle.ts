@@ -44,7 +44,7 @@ import { ThemeService } from '../core/theme';
         background-color 0.15s ease;
 
       &:hover {
-        border-color: var(--accent);
+        border-color: var(--fg);
         background: var(--surface);
       }
     }

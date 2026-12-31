@@ -1,5 +1,5 @@
 import { ViewportScroller } from '@angular/common';
-import { Component, computed, ElementRef, inject } from '@angular/core';
+import { Component, ElementRef, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { PortfolioContent } from '../core/portfolio-content';
 import { ThemeToggle } from './theme-toggle';
@@ -20,7 +20,6 @@ import { ThemeToggle } from './theme-toggle';
           matrixParams: 'ignored',
           fragment: 'ignored',
         }"
-        [attr.aria-label]="name()"
       >
         <span class="brand-name">{{ name() }}</span>
       </a>
@@ -55,7 +54,6 @@ import { ThemeToggle } from './theme-toggle';
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.625rem;
       min-width: 0;
       min-height: 2.5rem;
       margin-right: auto;
@@ -77,7 +75,7 @@ import { ThemeToggle } from './theme-toggle';
 
     // The name and the nav don't fit on a phone screen together.
     @media (max-width: 36rem) {
-      .bar .brand {
+      .brand {
         display: none;
       }
 
@@ -109,7 +107,7 @@ import { ThemeToggle } from './theme-toggle';
 })
 export class SiteHeader {
   private readonly content = inject(PortfolioContent);
-  protected readonly name = computed(() => this.content.profile()?.name ?? 'Portfolio');
+  protected readonly name = this.content.name;
 
   constructor() {
     // The header is sticky: offset router anchor scrolling so sections don't land underneath it.

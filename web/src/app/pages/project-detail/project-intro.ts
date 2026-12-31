@@ -84,8 +84,8 @@ import { Project } from '../../core/models';
 
     li:first-child a {
       border-color: transparent;
-      background: var(--intro-primary-fill, var(--accent));
-      color: var(--intro-primary, var(--on-accent));
+      background: var(--intro-primary-fill, var(--fg));
+      color: var(--intro-primary, var(--bg));
     }
   `,
 })

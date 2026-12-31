@@ -18,7 +18,7 @@ article {
   padding: 1.25rem 1.5rem;
   overflow: hidden;
   // Keeps the dark plates apart from the dark page.
-  border: 1px solid light-dark(transparent, var(--border));
+  box-shadow: 0 0 0 1px light-dark(transparent, var(--border));
   border-radius: var(--radius);
   background: var(--surface);
 
@@ -56,15 +56,6 @@ h3 {
       inset: 0;
     }
   }
-}
-
-.links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
 }
 
 // ---------- The projects' own looks ----------
@@ -143,8 +134,11 @@ h3 {
   }
 
   app-project-art {
-    inset: 0 0 auto;
-    height: 75%;
+    inset: -1.25rem 0 auto;
+
+    @media (min-width: 48rem) {
+      top: 0;
+    }
   }
 }
 

@@ -18,6 +18,8 @@ export class PortfolioContent {
   readonly profile = computed(() =>
     this.profileResource.hasValue() ? this.profileResource.value() : undefined,
   );
+  /** The page must say whose it is even before, or without, the content. */
+  readonly name = computed(() => this.profile()?.name ?? 'Štěpán Omelka');
   readonly projects = computed(() =>
     this.projectsResource.hasValue() ? this.projectsResource.value() : undefined,
   );

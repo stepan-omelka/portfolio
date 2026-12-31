@@ -27,7 +27,7 @@ import { ProjectArt } from './project-art';
       @if (statusNote(); as note) {
         <p class="muted">{{ note }}</p>
       }
-      <ul class="links">
+      <ul class="link-row">
         <li>
           <a [routerLink]="['/projects', project().slug]"
             >About the project<span class="visually-hidden">: {{ project().title }}</span></a

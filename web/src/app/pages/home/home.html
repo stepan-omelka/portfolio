@@ -12,12 +12,12 @@
 
 <section class="hero" aria-labelledby="hero-title">
   @let p = profile();
-  <h1 id="hero-title">{{ p?.name ?? 'Portfolio' }}</h1>
+  <h1 id="hero-title">{{ content.name() }}</h1>
   @if (p) {
     <p class="role">{{ p.role }} in {{ p.location }}</p>
     <p>{{ p.intro }}</p>
     <p>{{ p.availability }}</p>
-    <ul class="links">
+    <ul class="link-row">
       <li>
         <a [href]="'mailto:' + p.email">{{ p.email }}</a>
       </li>
@@ -32,7 +32,7 @@
   }
 </section>
 
-<section id="projects" aria-labelledby="projects-title">
+<section id="projects" tabindex="-1" aria-labelledby="projects-title">
   <div class="section-head">
     <h2 id="projects-title">Projects</h2>
     <p>
@@ -54,10 +54,10 @@
 </section>
 
 @if (p && p.clientWork.length) {
-  <section id="experience" aria-labelledby="experience-title">
+  <section id="experience" tabindex="-1" aria-labelledby="experience-title">
     <div class="section-head">
       <h2 id="experience-title">Experience</h2>
-      <p class="employer">FlowUp, a software house in Brno, part-time from 2023 to 2026</p>
+      <p class="employer">{{ p.employer }}</p>
       <p>{{ p.clientWorkIntro }}</p>
     </div>
     <ol class="client-work">
@@ -84,9 +84,9 @@
   </section>
 }
 
-<section id="about" aria-labelledby="about-title">
-  <h2 id="about-title">About</h2>
-  @if (profile(); as p) {
+@if (p) {
+  <section id="about" tabindex="-1" aria-labelledby="about-title">
+    <h2 id="about-title">About</h2>
     <div class="about">
       <figure>
         <img
@@ -96,7 +96,7 @@
           loading="lazy"
           alt="Seven musicians in folk costumes on a green field, with a double bass and a cimbalom"
         />
-        <figcaption>Cimbálová muzika Modruša. I play the clarinet.</figcaption>
+        <figcaption>Cimbálová muzika Modruša</figcaption>
       </figure>
       <div class="prose">
         @for (paragraph of p.about; track $index) {
@@ -114,44 +114,25 @@
         }
       </dl>
     }
-  }
-</section>
+  </section>
 
-<section id="contact" aria-labelledby="contact-title">
-  <h2 id="contact-title">Contact</h2>
-  @if (profile(); as p) {
+  <section id="contact" tabindex="-1" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact</h2>
     <div class="contact-grid">
       <div class="contact-details">
         <p class="muted">Write me an email, give me a call, or send a message through the form.</p>
         <ul class="reach">
           <li>
-            <a class="email" [href]="'mailto:' + p.email">
-              <span class="reach-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24">
-                  <rect x="3" y="5" width="18" height="14" rx="2" />
-                  <path d="m3 7 9 6 9-6" />
-                </svg>
-              </span>
-              <span class="reach-value">{{ p.email }}</span>
-            </a>
+            <a class="email" [href]="'mailto:' + p.email">{{ p.email }}</a>
           </li>
           @if (phoneHref(); as href) {
             <li>
-              <a class="phone" [href]="href">
-                <span class="reach-icon" aria-hidden="true">
-                  <svg viewBox="0 0 24 24">
-                    <path
-                      d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"
-                    />
-                  </svg>
-                </span>
-                <span class="reach-value">{{ p.phone }}</span>
-              </a>
+              <a class="phone" [href]="href">{{ p.phone }}</a>
             </li>
           }
         </ul>
         @if (p.links.length) {
-          <ul class="links">
+          <ul class="link-row">
             @for (link of p.links; track link.url) {
               <li>
                 <a [href]="link.url" target="_blank" rel="noopener noreferrer">
@@ -164,5 +145,5 @@
       </div>
       <app-contact-form [fallbackEmail]="p.email" />
     </div>
-  }
-</section>
+  </section>
+}

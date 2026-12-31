@@ -29,18 +29,10 @@ textarea {
   background: var(--card);
   color: var(--fg);
   font: inherit;
-  transition:
-    border-color 0.15s ease,
-    box-shadow 0.15s ease;
+  transition: border-color 0.15s ease;
 
   &:hover {
-    border-color: var(--accent);
-  }
-
-  &:focus-visible {
-    outline: none;
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--ice);
+    border-color: var(--fg);
   }
 
   &[aria-invalid='true'] {

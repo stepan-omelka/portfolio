@@ -46,6 +46,7 @@ export interface Profile {
   availability: string;
   about: string[];
   skills: SkillGroup[];
+  employer: string;
   clientWorkIntro: string;
   clientWork: ClientProject[];
   email: string;

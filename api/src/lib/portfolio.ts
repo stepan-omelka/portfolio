@@ -67,6 +67,8 @@ export interface Profile {
   about: string[];
   /** Shown under the About text, each group as a comma-separated line. */
   skills: SkillGroup[];
+  /** Where the client work was done, e.g. "FlowUp, part-time from 2023 to 2026". */
+  employer: string;
   /** Opens the Experience section, above the client work. */
   clientWorkIntro: string;
   /** Shown in the Experience section in this order; an empty list hides the section. */
@@ -108,6 +110,7 @@ export const profile: Profile = {
       items: ["Git", "GitHub"],
     },
   ],
+  employer: "FlowUp, a software house in Brno, part-time from 2023 to 2026",
   clientWorkIntro:
     "I added features to client apps in TypeScript and Angular as part of a team. We worked in sprints with estimation, standups, retrospectives and PR reviews, given and received. The client products belong to the clients, so they stay unnamed here, without links or source.",
   clientWork: [
