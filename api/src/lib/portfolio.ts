@@ -1,3 +1,5 @@
+import { commits, countedOn } from "./commits.js";
+
 /**
  * Portfolio content - the single source of truth served by the API.
  *
@@ -39,10 +41,7 @@ export interface Project {
   tags: string[];
   links: Link[];
   status: ProjectStatus;
-  /**
-   * Each one is a dot on the home page, oldest day first. From the project's repository:
-   * `git log --format=%as | sort | uniq -c`
-   */
+  /** Each one is a dot on the home page, oldest day first. */
   commits: CommitDay[];
 }
 
@@ -77,6 +76,8 @@ export interface Profile {
   role: string;
   /** Opens the home page, and describes it in link previews. */
   intro: string;
+  /** The day the commits of all projects were counted, e.g. "2026-12-31". */
+  commitsCountedOn: string;
   /** Where the client work was done and when, e.g. "FlowUp, part-time, 2023 to 2026". */
   employer: string;
   /** Opens the Experience section, above the client work. */
@@ -95,6 +96,7 @@ export const profile: Profile = {
   name: "Štěpán Omelka",
   role: "Junior Software Engineer",
   intro: "Junior Software Engineer in Brno, looking for a full-time role.",
+  commitsCountedOn: countedOn,
   employer: "FlowUp, part-time, 2023 to 2026",
   clientWorkIntro: "I built web apps in TypeScript and Angular as part of a team.",
   clientWork: [
@@ -179,7 +181,7 @@ export const profile: Profile = {
  *     tags: ["Angular", "Spring Boot", "PostgreSQL"],
  *     links: [{ label: "Live site", url: "https://example.com" }],
  *     status: "live",
- *     commits: [{ date: "2026-12-31", count: 3 }],
+ *     commits: commits["my-project"],
  *   },
  */
 const featuredProjects: Project[] = [
@@ -201,12 +203,7 @@ const featuredProjects: Project[] = [
     tags: ["MCP", "Spring Boot", "PostgreSQL"],
     links: [{ label: "Live site", url: "https://dovolena.onrender.com" }],
     status: "live",
-    commits: [
-      { date: "2026-12-17", count: 9 },
-      { date: "2026-12-21", count: 1 },
-      { date: "2026-12-30", count: 4 },
-      { date: "2026-12-31", count: 5 },
-    ],
+    commits: commits.dovolena,
   },
   {
     slug: "tapwave",
@@ -229,11 +226,7 @@ const featuredProjects: Project[] = [
       { label: "Source code", url: "https://github.com/stepan-omelka/tapwave" },
     ],
     status: "live",
-    commits: [
-      { date: "2026-11-10", count: 8 },
-      { date: "2026-11-12", count: 1 },
-      { date: "2026-12-04", count: 1 },
-    ],
+    commits: commits.tapwave,
   },
   {
     slug: "pocmarano",
@@ -252,21 +245,7 @@ const featuredProjects: Project[] = [
     tags: ["Client work", "Next.js", "Sanity"],
     links: [{ label: "Live site", url: "https://pocmarano.com" }],
     status: "live",
-    commits: [
-      { date: "2026-03-08", count: 1 },
-      { date: "2026-03-09", count: 12 },
-      { date: "2026-03-14", count: 10 },
-      { date: "2026-03-16", count: 10 },
-      { date: "2026-03-17", count: 7 },
-      { date: "2026-03-18", count: 5 },
-      { date: "2026-03-23", count: 1 },
-      { date: "2026-10-13", count: 14 },
-      { date: "2026-11-10", count: 12 },
-      { date: "2026-11-11", count: 2 },
-      { date: "2026-11-12", count: 1 },
-      { date: "2026-12-04", count: 1 },
-      { date: "2026-12-05", count: 1 },
-    ],
+    commits: commits.pocmarano,
   },
   {
     slug: "modrusa",
@@ -286,14 +265,7 @@ const featuredProjects: Project[] = [
     tags: ["For my band", "Next.js", "Resend"],
     links: [{ label: "Live site", url: "https://modrusa.cz" }],
     status: "live",
-    commits: [
-      { date: "2026-01-31", count: 33 },
-      { date: "2026-02-06", count: 10 },
-      { date: "2026-02-07", count: 2 },
-      { date: "2026-03-23", count: 2 },
-      { date: "2026-11-10", count: 19 },
-      { date: "2026-12-04", count: 3 },
-    ],
+    commits: commits.modrusa,
   },
   {
     slug: "agedate",
@@ -315,13 +287,7 @@ const featuredProjects: Project[] = [
       { label: "Source code", url: "https://github.com/stepan-omelka/agedateinterval" },
     ],
     status: "live",
-    commits: [
-      { date: "2026-01-21", count: 1 },
-      { date: "2026-11-10", count: 2 },
-      { date: "2026-11-11", count: 12 },
-      { date: "2026-11-13", count: 11 },
-      { date: "2026-12-04", count: 1 },
-    ],
+    commits: commits.agedate,
   },
 ];
 
