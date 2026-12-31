@@ -38,6 +38,8 @@ contact) and a detail page per project, and reads all of its content from the
 - **A technology is a card with an animated drawing**, one component each in
   [`technologies/`](./src/app/pages/home/technologies). The base styles draw the still picture that
   visitors with reduced motion see, so it must make sense without the animation.
+  [`logos/angular.svg`](./public/logos/angular.svg) is the Angular team's logo from `ng new`,
+  licensed under [CC BY 4.0](https://angular.dev/press-kit); don't alter it.
 - **Everything else is ink on paper**, in Overpass (self-hosted through
   `@fontsource-variable/overpass`, registered in `angular.json`). Colours, fonts, spacing and radii
   are CSS custom properties in [`styles.scss`](./src/styles.scss) (`--bg`, `--fg`, `--muted`,
