@@ -84,7 +84,7 @@ export const profile: Profile = {
   role: "Junior Software Engineer",
   location: "Brno, Czech Republic",
   intro:
-    "I add features to web apps in TypeScript and Angular, and I work with coding agents. Now I'm learning backend.",
+    "I build web apps in TypeScript and Angular, and I work with coding agents. Now I'm learning backend.",
   availability:
     "I worked part-time at FlowUp from 2023 to 2026 and I'm looking for a full-time junior role with room to grow into full stack.",
   about: [
@@ -113,7 +113,7 @@ export const profile: Profile = {
   ],
   employer: "FlowUp, a software house in Brno, part-time from 2023 to 2026",
   clientWorkIntro:
-    "I added features to client apps in TypeScript and Angular as part of a team. We worked in sprints with estimation, standups, retrospectives and PR reviews, given and received. The client products belong to the clients, so they stay unnamed here, without links or source.",
+    "I built client apps in TypeScript and Angular as part of a team. We worked in sprints with estimation, standups, retrospectives and PR reviews, given and received. The client products belong to the clients, so they stay unnamed here, without links or source.",
   clientWork: [
     {
       title: "Online learning platform",
