@@ -49,6 +49,7 @@ export interface Profile {
   name: string;
   role: string;
   intro: string;
+  commitsCountedOn: string;
   employer: string;
   clientWorkIntro: string;
   clientWork: ClientProject[];

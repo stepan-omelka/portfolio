@@ -75,11 +75,14 @@ The profile and every project are in [`src/lib/portfolio.ts`](./src/lib/portfoli
 
 - `profile` - name, role, intro, the client work, the milestones that end the graph, email, phone
   (`null` hides it) and links.
-- `featuredProjects` - the real projects, the most recently started first. `commits` is copied
-  from the project's repository by hand, so it only grows when someone updates it. A project's `slug` is its URL
-  (`/projects/<slug>`). A project whose repository is private links only to its live site. A new
+- `featuredProjects` - the real projects, the most recently started first. A project's `slug`
+  is its URL (`/projects/<slug>`). A project whose repository is private links only to its live site. A new
   project also needs its link-preview image, `web/public/og/<slug>.jpg` (1200×630), and its slug
   in the `/api/projects/:slug(…)` rewrite in [`vercel.json`](./vercel.json).
+- `commits` - the dots of the graph, in the generated [`src/lib/commits.ts`](./src/lib/commits.ts).
+  They don't grow on their own: `npm run count-commits` counts every repository again and sets the
+  date the home page shows. A new project's repository goes into
+  [`scripts/count-commits.mjs`](./scripts/count-commits.mjs).
 - `SLOT_COUNT` - the minimum number of projects. At `0` the page shows only real projects; a higher
   value adds _Coming soon_ placeholders.
 
