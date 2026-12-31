@@ -34,6 +34,7 @@ export interface Project {
 export interface ClientProject {
   title: string;
   period: string;
+  technology: string | null;
   contribution: string;
   drawing: string;
 }
@@ -51,6 +52,7 @@ export interface Profile {
   intro: string;
   employer: string;
   clientWorkIntro: string;
+  clientWorkTechnologies: string[];
   clientWork: ClientProject[];
   milestones: Milestone[];
   email: string;
