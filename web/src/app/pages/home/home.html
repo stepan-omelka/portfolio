@@ -52,6 +52,11 @@
         <app-graph-lane lane="long-branch" />
         <h2 id="experience-title">{{ p.employer }}</h2>
         <p>{{ p.clientWorkIntro }}</p>
+        <ul class="tags-inline muted" aria-label="Technologies">
+          @for (technology of p.clientWorkTechnologies; track technology) {
+            <li>{{ technology }}</li>
+          }
+        </ul>
         <ol>
           @for (item of p.clientWork; track item.title) {
             <li class="client-project">
@@ -63,7 +68,12 @@
                 loading="lazy"
               />
               <div>
-                <h3>{{ item.title }}</h3>
+                <div class="title">
+                  <h3>{{ item.title }}</h3>
+                  @if (item.technology; as technology) {
+                    <p>{{ technology }}</p>
+                  }
+                </div>
                 <p class="muted">
                   {{ item.contribution }}, <span class="period">{{ item.period }}</span>
                 </p>
