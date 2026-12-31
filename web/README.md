@@ -1,7 +1,7 @@
 # Web
 
 Everything the visitor sees - an [Angular 22](https://angular.dev) single-page app, zoneless and
-built on signals. It renders the home page (introduction, projects, experience, about,
+built on signals. It renders the home page (introduction, projects, experience, how it started,
 contact) and a detail page per project, and reads all of its content from the
 [`api`](../api/README.md) over HTTP.
 
@@ -27,20 +27,19 @@ contact) and a detail page per project, and reads all of its content from the
 
 ## 🎨 Styling
 
-- **The site is plain so that the projects stand out**: ink on paper in one typeface, Atkinson
-  Hyperlegible Next (self-hosted through `@fontsource-variable/atkinson-hyperlegible-next`,
-  registered in `angular.json`), with no accent colour. Colours, fonts, spacing and radii are CSS
-  custom properties in [`styles.scss`](./src/styles.scss) (`--bg`, `--fg`, `--muted`, `--border`,
-  `--danger`, …), with a light and a dark set. Components use only these, so both themes stay
-  correct. Colour belongs to what depicts a project.
-- **A project's card is a plate over a caption.** The plate has the project's colours, lettering
-  and picture ([`project-card.scss`](./src/app/shared/project-card.scss),
-  [`project-art.ts`](./src/app/shared/project-art.ts)); the caption looks like the rest of the
-  site. A project without a plate of its own gets a plain one.
-- **The page is one ruled sheet** (`.sheet`), divided into cells on halves and thirds. `.cells`
-  draws the lines between its children, `.cell` pads one by the gutter. A section starts with a
-  thicker line in ink. The text of a project's page lies in the same sheet, in the project's
-  colours.
+- **The home page is a Git graph**, newest first. Each row draws its own piece of it with
+  [`graph-lane.ts`](./src/app/pages/home/graph-lane.ts), so rows must touch: space between them
+  goes in their padding, never in a margin. A project is a branch in its own colour with a dot for
+  every commit ([`project-branch.ts`](./src/app/pages/home/project-branch.ts)), FlowUp one long
+  branch.
+- **Pictures tell the story, words stay short.** The screens of the running apps are in
+  [`public/screens/`](./public/screens), the drawings in [`public/drawings/`](./public/drawings).
+  A client's product is only ever drawn. A project without a screen or a colour still gets a branch.
+- **Everything else is ink on paper**, in Overpass (self-hosted through
+  `@fontsource-variable/overpass`, registered in `angular.json`). Colours, fonts, spacing and radii
+  are CSS custom properties in [`styles.scss`](./src/styles.scss) (`--bg`, `--fg`, `--muted`,
+  `--border`, `--danger`, …), with a light and a dark set. Components use only these, so both
+  themes stay correct; a colour of a project has a value for each theme (`light-dark()`).
 - **The theme follows the OS** until the visitor uses the toggle; the choice is saved in
   `localStorage`. [`ThemeService`](./src/app/core/theme.ts) applies it, and an inline script in
   [`index.html`](./src/index.html) applies the same logic before Angular boots, so the page never

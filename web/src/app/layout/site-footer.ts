@@ -13,7 +13,6 @@ import { PortfolioContent } from '../core/portfolio-content';
   styles: `
     :host {
       display: block;
-      border-top: 1px solid var(--border);
     }
 
     .bar {

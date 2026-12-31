@@ -5,6 +5,7 @@ import { TapwaveScene } from './tapwave-scene';
 const project: Project = {
   slug: 'tapwave',
   title: 'Tapwave',
+  tagline: '',
   summary: 'A rhythm game.',
   description: [],
   year: 2026,
@@ -14,6 +15,7 @@ const project: Project = {
   tags: [],
   links: [],
   status: 'live',
+  commits: [],
 };
 
 const FIRST_CIRCLE_DUE = 1040;

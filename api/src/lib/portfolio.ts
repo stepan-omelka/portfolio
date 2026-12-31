@@ -13,11 +13,20 @@ export interface Link {
   url: string;
 }
 
+/** The commits of one day in a project's repository. */
+export interface CommitDay {
+  /** e.g. "2026-12-31" */
+  date: string;
+  count: number;
+}
+
 export interface Project {
   /** URL-safe identifier, used in /api/projects/[slug] and /projects/:slug. */
   slug: string;
   title: string;
-  /** Shown on the project card, as the project page's lead and in link previews. */
+  /** One short line next to the project's picture on the home page. */
+  tagline: string;
+  /** Shown as the project page's lead and in link previews. */
   summary: string;
   /** Paragraphs shown on the project detail page. */
   description: string[];
@@ -30,11 +39,11 @@ export interface Project {
   tags: string[];
   links: Link[];
   status: ProjectStatus;
-}
-
-export interface SkillGroup {
-  label: string;
-  items: string[];
+  /**
+   * Each one is a dot on the home page, oldest day first. From the project's repository:
+   * `git log --format=%as | sort | uniq -c`
+   */
+  commits: CommitDay[];
 }
 
 /**
@@ -46,35 +55,34 @@ export interface ClientProject {
   title: string;
   /** When I worked on it, e.g. "2025" or "2025 - 2026". */
   period: string;
-  /** My part of the stack, e.g. "Frontend" or "Agentic development". */
-  role: string;
-  /** What the product is, in one or two sentences. */
-  summary: string;
-  /** What I built or did on it. */
+  /** What I did on it, in a few words. */
   contribution: string;
-  tags: string[];
+  /** File name of its picture in `web/public/drawings/`: a drawing, never the client's screen. */
+  drawing: string;
+}
+
+/** A point on the graph from before the projects. */
+export interface Milestone {
+  title: string;
+  /** File name of its picture in `web/public/drawings/`. */
+  drawing: string;
 }
 
 export interface Profile {
   name: string;
   role: string;
-  location: string;
-  /** Short line shown in the hero section. */
+  /** Opens the home page, and describes it in link previews. */
   intro: string;
-  /** What I did last and what I'm looking for; shown under the intro. */
-  availability: string;
-  /** Paragraphs shown in the About section. */
-  about: string[];
-  /** Shown under the About text, each group as a comma-separated line. */
-  skills: SkillGroup[];
-  /** Where the client work was done, e.g. "FlowUp, part-time from 2023 to 2026". */
+  /** Where the client work was done and when, e.g. "FlowUp, part-time, 2023 to 2026". */
   employer: string;
   /** Opens the Experience section, above the client work. */
   clientWorkIntro: string;
   /** Shown in the Experience section in this order; an empty list hides the section. */
   clientWork: ClientProject[];
+  /** End the graph, newest first. */
+  milestones: Milestone[];
   email: string;
-  /** Shown under the email in the Contact section, e.g. "+420 123 456 789"; `null` hides it. */
+  /** Shown next to the email in the Contact section, e.g. "+420 123 456 789"; `null` hides it. */
   phone: string | null;
   links: Link[];
 }
@@ -82,94 +90,53 @@ export interface Profile {
 export const profile: Profile = {
   name: "Štěpán Omelka",
   role: "Junior Software Engineer",
-  location: "Brno, Czech Republic",
-  intro:
-    "I build web apps in TypeScript and Angular, and I work with coding agents. Now I'm learning backend.",
-  availability:
-    "I worked part-time at FlowUp from 2023 to 2026 and I'm looking for a full-time junior role with room to grow into full stack.",
-  about: [
-    "My own version of the rhythm game osu!, handmade in Python with pygame, was a bit rough, but it was the first project I was really proud of. Today I have a Bachelor's degree in Programming and Application Development from the Faculty of Informatics, Masaryk University.",
-    "I enjoy delivering something people use, something that saves them time or money. The holiday planner started like that: I needed one place for a trip's route, travel, packing list and notes. Friends liked it, so I extended it for more people.",
-    "I took up coding agents early and I'm good at steering them. I've tried Junie, Antigravity and Claude Code, I use MCP servers and skills, and I manage the context in my projects. I'm open about it: agents wrote my own projects on this site. Now I'm learning backend: Java, Spring Boot and SQL.",
-    "Ideally I'd work hybrid in Brno. I like seeing people on site, and days at home save me the commute. Outside of work it's the gym, chess and playing in a band.",
-  ],
-  skills: [
-    {
-      label: "Main stack",
-      items: ["TypeScript", "Angular", "RxJS", "HTML", "CSS/SCSS"],
-    },
-    {
-      label: "Agentic development",
-      items: ["Claude Code", "MCP servers", "reviewing AI-generated code"],
-    },
-    {
-      label: "Backend (learning)",
-      items: ["Java", "Spring Boot", "SQL"],
-    },
-    {
-      label: "Tools",
-      items: ["Git", "GitHub"],
-    },
-  ],
-  employer: "FlowUp, a software house in Brno, part-time from 2023 to 2026",
-  clientWorkIntro:
-    "I built client apps in TypeScript and Angular as part of a team. We worked in sprints with estimation, standups, retrospectives and PR reviews, given and received. The client products belong to the clients, so they stay unnamed here, without links or source.",
+  intro: "Junior Software Engineer in Brno, looking for a full-time role.",
+  employer: "FlowUp, part-time, 2023 to 2026",
+  clientWorkIntro: "I built web apps in TypeScript and Angular as part of a team.",
   clientWork: [
     {
       title: "Online learning platform",
       period: "2025 - 2026",
-      role: "Frontend / Full stack",
-      summary: "A platform with courses, memberships and live webinars.",
-      contribution:
-        "Delivered the admin section and the webinar dashboard, and built the library of purchased courses and the marketplace item detail. Fixed a rounding bug that made the prices in the order summary not add up. Merged 85 pull requests in total.",
-      tags: ["Angular", "TypeScript"],
+      contribution: "Webinar dashboard, course library, marketplace",
+      drawing: "online-learning-platform.svg",
     },
     {
       title: "Code comment policy",
       period: "2026",
-      role: "Docs",
-      summary: "FlowUp's rules for when a code comment or a doc earns its place.",
-      contribution:
-        "Wrote the policy, with good and bad examples, for developers and coding agents alike.",
-      tags: ["Coding agents"],
+      contribution: "Rules for developers and coding agents",
+      drawing: "code-comment-policy.svg",
     },
     {
       title: "Weather forecast editor",
       period: "2026",
-      role: "Agentic development",
-      summary:
-        "A web app where meteorologists review and fill in the forecasts a weather company publishes.",
-      contribution:
-        "Worked in a fully agentic workflow: a senior developer set the plan, coding agents wrote the code and I tested the results step by step. In one feature I noticed that the avatar's initials relied on a dot in the user's email address, so they would break for other addresses. The team switched to a general avatar.",
-      tags: ["SvelteKit", "TypeScript", "Coding agents"],
+      contribution: "Agents wrote the code, I tested each step",
+      drawing: "weather-forecast-editor.svg",
     },
     {
       title: "Carbon calculator for buildings",
       period: "2025",
-      role: "Frontend",
-      summary:
-        "A platform for assessing the environmental impact of construction projects over their whole life cycle.",
-      contribution: "Added ECharts graphs, an XML import form and a project archive.",
-      tags: ["Angular", "TypeScript", "ECharts"],
+      contribution: "Charts, XML import, project archive",
+      drawing: "carbon-calculator.svg",
     },
     {
       title: "Construction price catalogue",
       period: "2024",
-      role: "Frontend",
-      summary:
-        "An online catalogue of construction work and material prices that cost estimators search and browse.",
-      contribution:
-        "Added a price archive, highlighting of the searched text in the results, and filters kept in the URL so a search can be shared.",
-      tags: ["Angular", "TypeScript"],
+      contribution: "Search with highlights, filters in the URL",
+      drawing: "price-catalogue.svg",
     },
     {
       title: "Factory vehicle map",
       period: "2023 - 2024",
-      role: "Frontend",
-      summary: "A portal that shows where vehicles move around a factory.",
-      contribution: "Built the login and an ECharts map of live vehicle positions.",
-      tags: ["Angular", "TypeScript", "ECharts"],
+      contribution: "Live positions of vehicles",
+      drawing: "vehicle-map.svg",
     },
+  ],
+  milestones: [
+    {
+      title: "Bachelor's degree in programming, Masaryk University",
+      drawing: "degree.svg",
+    },
+    { title: "Where it started: my own osu! in Python", drawing: "osu-clone.svg" },
   ],
   email: "stepomelka@gmail.com",
   phone: "+420 601 326 874",
@@ -180,12 +147,13 @@ export const profile: Profile = {
 };
 
 /**
- * Your real projects, in the order they should appear. Example:
+ * Your real projects, the most recently started first, as on a Git graph. Example:
  *
  *   {
  *     slug: "my-project",
  *     title: "My Project",
- *     summary: "One sentence for the card.",
+ *     tagline: "A few words for the home page.",
+ *     summary: "One sentence for the project's page.",
  *     description: ["Paragraph one.", "Paragraph two."],
  *     year: 2026,
  *     role: "Full stack developer",
@@ -194,47 +162,14 @@ export const profile: Profile = {
  *     tags: ["Angular", "Spring Boot", "PostgreSQL"],
  *     links: [{ label: "Live site", url: "https://example.com" }],
  *     status: "live",
+ *     commits: [{ date: "2026-12-31", count: 3 }],
  *   },
  */
 const featuredProjects: Project[] = [
   {
-    slug: "pocmarano",
-    title: "počmáráno",
-    summary: "Portfolio website for an illustrator, who adds new work herself through a CMS.",
-    description: [
-      "Portfolio website of illustrator Tereza Cablíková (počmáráno): a gallery of illustrations, an about page, cooperation inquiries and contacts, in Czech and English.",
-      "The artist manages her artworks and page texts herself in a CMS (Sanity). She doesn't have to contact a developer every time she wants to add something, which saves time for both of us.",
-      "I handled the communication, development and operations on my own, and built the site with coding agents.",
-    ],
-    year: 2026,
-    role: "Client work - solo communication, development and operations",
-    frontend: "React (Next.js)",
-    backend: "Next.js + Sanity CMS",
-    tags: ["Client work", "Next.js", "Sanity"],
-    links: [{ label: "Live site", url: "https://pocmarano.com" }],
-    status: "live",
-  },
-  {
-    slug: "modrusa",
-    title: "CM Modruša",
-    summary:
-      "Website for the cimbalom band I play in, with a booking form that emails the band.",
-    description: [
-      "The official website of Cimbálová muzika Modruša, a young cimbalom band from Moravský Žižkov that plays folk music at public events, parties, corporate events and weddings. It introduces the band and its members and lets visitors send booking inquiries.",
-      "An inquiry from the form goes to Resend, an email service, which delivers it to the band's inbox.",
-      "I handled the communication, development and operations on my own, and built the site with coding agents.",
-    ],
-    year: 2026,
-    role: "Website for my band - solo communication, development and operations",
-    frontend: "React (Next.js)",
-    backend: "Next.js + Resend",
-    tags: ["For my band", "Next.js", "Resend"],
-    links: [{ label: "Live site", url: "https://modrusa.cz" }],
-    status: "live",
-  },
-  {
     slug: "dovolena",
     title: "Holiday planner",
+    tagline: "Paste a map link, get a trip. Claude can edit it too.",
     summary:
       "Trip web app with routes, bookings and a budget, which Claude can edit too, through MCP.",
     description: [
@@ -249,10 +184,17 @@ const featuredProjects: Project[] = [
     tags: ["MCP", "Spring Boot", "PostgreSQL"],
     links: [{ label: "Live site", url: "https://dovolena.onrender.com" }],
     status: "live",
+    commits: [
+      { date: "2026-12-17", count: 9 },
+      { date: "2026-12-21", count: 1 },
+      { date: "2026-12-30", count: 4 },
+      { date: "2026-12-31", count: 5 },
+    ],
   },
   {
     slug: "tapwave",
     title: "Tapwave",
+    tagline: "A rhythm game in the browser, inspired by osu!",
     summary:
       "Browser rhythm game inspired by osu!, entirely vibe coded. I'd like to add maps for songs I composed myself.",
     description: [
@@ -270,10 +212,76 @@ const featuredProjects: Project[] = [
       { label: "Source code", url: "https://github.com/stepan-omelka/tapwave" },
     ],
     status: "live",
+    commits: [
+      { date: "2026-11-10", count: 8 },
+      { date: "2026-11-12", count: 1 },
+      { date: "2026-12-04", count: 1 },
+    ],
+  },
+  {
+    slug: "pocmarano",
+    title: "počmáráno",
+    tagline: "An illustrator's website. She adds new work herself.",
+    summary: "Portfolio website for an illustrator, who adds new work herself through a CMS.",
+    description: [
+      "Portfolio website of illustrator Tereza Cablíková (počmáráno): a gallery of illustrations, an about page, cooperation inquiries and contacts, in Czech and English.",
+      "The artist manages her artworks and page texts herself in a CMS (Sanity). She doesn't have to contact a developer every time she wants to add something, which saves time for both of us.",
+      "I handled the communication, development and operations on my own, and built the site with coding agents.",
+    ],
+    year: 2026,
+    role: "Client work - solo communication, development and operations",
+    frontend: "React (Next.js)",
+    backend: "Next.js + Sanity CMS",
+    tags: ["Client work", "Next.js", "Sanity"],
+    links: [{ label: "Live site", url: "https://pocmarano.com" }],
+    status: "live",
+    commits: [
+      { date: "2026-03-08", count: 1 },
+      { date: "2026-03-09", count: 12 },
+      { date: "2026-03-14", count: 10 },
+      { date: "2026-03-16", count: 10 },
+      { date: "2026-03-17", count: 7 },
+      { date: "2026-03-18", count: 5 },
+      { date: "2026-03-23", count: 1 },
+      { date: "2026-10-13", count: 14 },
+      { date: "2026-11-10", count: 12 },
+      { date: "2026-11-11", count: 2 },
+      { date: "2026-11-12", count: 1 },
+      { date: "2026-12-04", count: 1 },
+      { date: "2026-12-05", count: 1 },
+    ],
+  },
+  {
+    slug: "modrusa",
+    title: "CM Modruša",
+    tagline: "My band's website. Bookings land in the band's inbox.",
+    summary:
+      "Website for the cimbalom band I play in, with a booking form that emails the band.",
+    description: [
+      "The official website of Cimbálová muzika Modruša, a young cimbalom band from Moravský Žižkov that plays folk music at public events, parties, corporate events and weddings. It introduces the band and its members and lets visitors send booking inquiries.",
+      "An inquiry from the form goes to Resend, an email service, which delivers it to the band's inbox.",
+      "I handled the communication, development and operations on my own, and built the site with coding agents.",
+    ],
+    year: 2026,
+    role: "Website for my band - solo communication, development and operations",
+    frontend: "React (Next.js)",
+    backend: "Next.js + Resend",
+    tags: ["For my band", "Next.js", "Resend"],
+    links: [{ label: "Live site", url: "https://modrusa.cz" }],
+    status: "live",
+    commits: [
+      { date: "2026-01-31", count: 33 },
+      { date: "2026-02-06", count: 10 },
+      { date: "2026-02-07", count: 2 },
+      { date: "2026-03-23", count: 2 },
+      { date: "2026-11-10", count: 19 },
+      { date: "2026-12-04", count: 3 },
+    ],
   },
   {
     slug: "agedate",
     title: "Agedate",
+    tagline: "Half your age plus seven, as an image for your story.",
     summary:
       "Meme app - a dating-range calculator (half your age plus seven) that turns your result into an image for your story.",
     description: [
@@ -290,11 +298,18 @@ const featuredProjects: Project[] = [
       { label: "Source code", url: "https://github.com/stepan-omelka/agedateinterval" },
     ],
     status: "live",
+    commits: [
+      { date: "2026-01-21", count: 1 },
+      { date: "2026-11-10", count: 2 },
+      { date: "2026-11-11", count: 12 },
+      { date: "2026-11-13", count: 11 },
+      { date: "2026-12-04", count: 1 },
+    ],
   },
 ];
 
 /**
- * Minimum number of cards on the page; empty ones are filled with "Coming soon" placeholders.
+ * Minimum number of projects on the page; empty ones are filled with "Coming soon" placeholders.
  * 0 shows only the real projects.
  */
 const SLOT_COUNT = 0;
@@ -312,6 +327,7 @@ function placeholderProject(index: number): Project {
   return {
     slug: `project-${n}`,
     title: `Project ${ORDINALS[index] ?? n}`,
+    tagline: `An Angular app with a ${backend} backend.`,
     summary: `Placeholder - a full stack app with an Angular frontend and a ${backend} backend.`,
     description: [
       "Placeholder - what problem does this project solve, and for whom?",
@@ -326,6 +342,7 @@ function placeholderProject(index: number): Project {
     tags,
     links: [],
     status: "placeholder",
+    commits: [],
   };
 }
 

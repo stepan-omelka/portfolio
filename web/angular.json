@@ -30,7 +30,7 @@
               }
             ],
             "styles": [
-              "node_modules/@fontsource-variable/atkinson-hyperlegible-next/wght.css",
+              "node_modules/@fontsource-variable/overpass/wght.css",
               "src/styles.scss"
             ]
           },

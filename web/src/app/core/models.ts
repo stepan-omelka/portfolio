@@ -9,9 +9,15 @@ export interface Link {
   url: string;
 }
 
+export interface CommitDay {
+  date: string;
+  count: number;
+}
+
 export interface Project {
   slug: string;
   title: string;
+  tagline: string;
   summary: string;
   description: string[];
   year: number | null;
@@ -21,34 +27,30 @@ export interface Project {
   tags: string[];
   links: Link[];
   status: ProjectStatus;
-}
-
-export interface SkillGroup {
-  label: string;
-  items: string[];
+  commits: CommitDay[];
 }
 
 /** Kept unnamed: never the product's or the client's name. */
 export interface ClientProject {
   title: string;
   period: string;
-  role: string;
-  summary: string;
   contribution: string;
-  tags: string[];
+  drawing: string;
+}
+
+export interface Milestone {
+  title: string;
+  drawing: string;
 }
 
 export interface Profile {
   name: string;
   role: string;
-  location: string;
   intro: string;
-  availability: string;
-  about: string[];
-  skills: SkillGroup[];
   employer: string;
   clientWorkIntro: string;
   clientWork: ClientProject[];
+  milestones: Milestone[];
   email: string;
   phone: string | null;
   links: Link[];

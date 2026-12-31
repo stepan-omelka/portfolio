@@ -1,5 +1,5 @@
-// The portfolio itself is plain ink on paper, so that all the color comes from the projects. Every
-// color that isn't a project's own comes from these variables; `--danger` is for forms only.
+// The site itself is ink on paper; the color comes from the branches of the graph on the home page
+// and from the projects. `--danger` is for forms only.
 
 @mixin light-tokens {
   --bg: #ffffff;
@@ -30,10 +30,10 @@
 
   --accent-text: var(--fg);
   --ice: var(--surface);
-  --font: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
-  --radius: 0;
-  --max-width: 72rem;
-  --gutter: clamp(1.25rem, 3vw, 1.75rem);
+  --font: 'Overpass Variable', system-ui, sans-serif;
+  --radius: 0.75rem;
+  --max-width: 77.5rem;
+  --gutter: clamp(1rem, 4vw, 2.5rem);
   --header-height: 4rem;
 }
 
@@ -104,80 +104,6 @@ a {
   max-width: var(--max-width);
   margin-inline: auto;
   padding-inline: var(--gutter);
-}
-
-// Lies over `.container`'s width and rules the page into cells. A cell's padding is the gutter, so
-// its text lines up with the header's.
-.sheet {
-  max-width: var(--max-width);
-  // Overlaps the footer's line where the sheet reaches it.
-  margin: 0 auto -1px;
-  border-bottom: 1px solid var(--border);
-
-  @media (min-width: 72rem) {
-    border-inline: 1px solid var(--border);
-  }
-}
-
-// Draws the lines between its children, whatever columns they are in: they are the gaps, through
-// which its background shows.
-.cells {
-  display: grid;
-  gap: 1px;
-  background: var(--border);
-
-  > * {
-    min-width: 0;
-  }
-
-  > :not(.cells) {
-    background: var(--bg);
-  }
-}
-
-.cell {
-  padding: 1.5rem var(--gutter);
-
-  @media (min-width: 48rem) {
-    padding-block: 2rem;
-  }
-}
-
-// Links as cells of their own, the whole cell clickable.
-.link-cells {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-
-  a {
-    display: flex;
-    align-items: center;
-    height: 100%;
-    min-height: 3.25rem;
-    padding: 0.5rem var(--gutter);
-
-    &:hover {
-      background: var(--surface);
-    }
-
-    &:focus-visible {
-      outline-offset: -3px;
-    }
-  }
-}
-
-// A third and two thirds, or the other way round.
-.narrow-wide,
-.wide-narrow {
-  @media (min-width: 48rem) {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
-  }
-}
-
-.wide-narrow {
-  @media (min-width: 48rem) {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-  }
 }
 
 .muted {

@@ -1,0 +1,98 @@
+<article>
+  <app-graph-lane lane="branch" />
+  <div class="dots" aria-hidden="true">
+    @for (dot of dots(); track dot.id) {
+      <i [style.top]="dot.top" [style.--column]="dot.column" [style.--line]="dot.line"></i>
+    }
+  </div>
+
+  <div class="screen">
+    @switch (project().slug) {
+      @case ('dovolena') {
+        <img src="/drawings/trip-route.svg" width="640" height="410" alt="" loading="lazy" />
+        <img
+          class="phone"
+          src="/screens/dovolena.webp"
+          width="600"
+          height="1200"
+          alt="A three-day hike in the holiday planner"
+          loading="lazy"
+        />
+      }
+      @case ('tapwave') {
+        <picture>
+          <source media="(prefers-reduced-motion: reduce)" srcset="/screens/tapwave-still.webp" />
+          <img
+            src="/screens/tapwave.webp"
+            width="720"
+            height="450"
+            alt="Tapwave being played"
+            loading="lazy"
+          />
+        </picture>
+      }
+      @case ('pocmarano') {
+        <img
+          src="/screens/pocmarano.webp"
+          width="1100"
+          height="724"
+          alt="The počmáráno gallery"
+          loading="lazy"
+        />
+      }
+      @case ('modrusa') {
+        <img
+          src="/screens/modrusa.webp"
+          width="1300"
+          height="898"
+          alt="The CM Modruša home page"
+          loading="lazy"
+        />
+      }
+      @case ('agedate') {
+        <img
+          src="/screens/agedate.webp"
+          width="800"
+          height="981"
+          alt="Agedate showing the range 19.5 to 36 for the age of 25"
+          loading="lazy"
+        />
+      }
+    }
+  </div>
+
+  <div class="text">
+    <h3>
+      <a [routerLink]="['/projects', project().slug]">{{ project().title }}</a>
+    </h3>
+    <p>{{ project().tagline }}</p>
+    @if (project().commits.length) {
+      <p class="commits">{{ dots().length }} commits</p>
+    }
+    @if (project().tags.length) {
+      <ul class="tags-inline muted" aria-label="Tags">
+        @for (tag of project().tags; track $index) {
+          <li>{{ tag }}</li>
+        }
+      </ul>
+    }
+    @if (statusNote(); as note) {
+      <p class="muted">{{ note }}</p>
+    }
+    <ul class="link-row">
+      @for (link of project().links; track link.url) {
+        <li>
+          <a [href]="link.url" target="_blank" rel="noopener noreferrer"
+            >{{ link.label
+            }}<span class="visually-hidden">: {{ project().title }} (opens in a new tab)</span></a
+          >
+        </li>
+      }
+      <li>
+        <a [routerLink]="['/projects', project().slug]"
+          >About it<span class="visually-hidden">: {{ project().title }}</span></a
+        >
+      </li>
+    </ul>
+  </div>
+</article>
