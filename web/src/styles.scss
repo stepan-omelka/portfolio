@@ -32,9 +32,16 @@
   --ice: var(--surface);
   --font: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
   --radius: 0.5rem;
-  --max-width: 72rem;
-  --gutter: clamp(1.25rem, 4vw, 2.5rem);
+  --max-width: 78rem;
+  --gutter: clamp(1.5rem, 5vw, 3rem);
   --header-height: 4rem;
+  // Between the items of a list, and between the sections of a page.
+  --space-items: clamp(3rem, 5vw, 4.5rem);
+  --space-sections: clamp(6rem, 12vw, 10.5rem);
+
+  @media (min-width: 48rem) {
+    --header-height: 4.5rem;
+  }
 }
 
 // No JS / before the theme script runs: follow the OS.
@@ -65,8 +72,12 @@ body {
   color: var(--fg);
   font-family: var(--font);
   font-size: 1.0625rem;
-  line-height: 1.5;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+
+  @media (min-width: 48rem) {
+    font-size: 1.125rem;
+  }
 }
 
 h1,
@@ -79,6 +90,7 @@ h3 {
 
 p {
   margin: 0;
+  text-wrap: pretty;
 }
 
 a {
@@ -104,6 +116,16 @@ a {
   max-width: var(--max-width);
   margin-inline: auto;
   padding-inline: var(--gutter);
+}
+
+// Names and headings on the left, what they introduce on the right.
+.columns {
+  display: grid;
+  column-gap: 2.5rem;
+
+  @media (min-width: 56rem) {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
 }
 
 .muted {
@@ -198,6 +220,7 @@ a {
 .tags-inline {
   margin: 0;
   padding: 0;
+  font-size: 1rem;
   list-style: none;
 
   li {
@@ -212,7 +235,7 @@ a {
 .link-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.25rem 1.25rem;
+  gap: 0.5rem 1.25rem;
   margin: 0;
   padding: 0;
   list-style: none;

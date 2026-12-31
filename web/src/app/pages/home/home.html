@@ -10,34 +10,36 @@
   </div>
 }
 
-<section class="hero" aria-labelledby="hero-title">
+<section class="hero columns" aria-labelledby="hero-title">
   @let p = profile();
   <h1 id="hero-title">{{ content.name() }}</h1>
   @if (p) {
-    <p class="role">{{ p.role }} in {{ p.location }}</p>
-    <p>{{ p.intro }}</p>
-    <p>{{ p.availability }}</p>
-    <ul class="link-row">
-      <li>
-        <a [href]="'mailto:' + p.email">{{ p.email }}</a>
-      </li>
-      @for (link of p.links; track link.url) {
+    <div class="lead">
+      <p class="role">{{ p.role }} in {{ p.location }}</p>
+      <p>{{ p.intro }}</p>
+      <p>{{ p.availability }}</p>
+      <ul class="link-row">
         <li>
-          <a [href]="link.url" target="_blank" rel="noopener noreferrer"
-            >{{ link.label }}<span class="visually-hidden"> (opens in a new tab)</span></a
-          >
+          <a [href]="'mailto:' + p.email">{{ p.email }}</a>
         </li>
-      }
-    </ul>
+        @for (link of p.links; track link.url) {
+          <li>
+            <a [href]="link.url" target="_blank" rel="noopener noreferrer"
+              >{{ link.label }}<span class="visually-hidden"> (opens in a new tab)</span></a
+            >
+          </li>
+        }
+      </ul>
+    </div>
   }
 </section>
 
 <section id="projects" tabindex="-1" aria-labelledby="projects-title">
-  <div class="section-head">
+  <div class="section-head columns">
     <h2 id="projects-title">Projects</h2>
-    <p>
-      Built with coding agents. Two are websites for real clients, where I handled the
-      communication, development and operations on my own.
+    <p class="lead">
+      Built with coding agents. The first website is for a client, the second for the band I play
+      in. I handled the communication, development and operations of both on my own.
     </p>
   </div>
   @if (projects(); as list) {
@@ -55,14 +57,16 @@
 
 @if (p && p.clientWork.length) {
   <section id="experience" tabindex="-1" aria-labelledby="experience-title">
-    <div class="section-head">
+    <div class="section-head columns">
       <h2 id="experience-title">Experience</h2>
-      <p class="employer">{{ p.employer }}</p>
-      <p>{{ p.clientWorkIntro }}</p>
+      <div class="lead">
+        <p class="employer">{{ p.employer }}</p>
+        <p>{{ p.clientWorkIntro }}</p>
+      </div>
     </div>
     <ol class="client-work">
       @for (item of p.clientWork; track item.title) {
-        <li class="client-project">
+        <li class="client-project columns">
           <div>
             <h3>{{ item.title }}</h3>
             <p class="muted">{{ item.role }}, {{ item.period }}</p>
@@ -86,19 +90,9 @@
 
 @if (p) {
   <section id="about" tabindex="-1" aria-labelledby="about-title">
-    <h2 id="about-title">About</h2>
-    <div class="about">
-      <figure>
-        <img
-          src="/scenes/modrusa-band.webp"
-          width="1600"
-          height="1200"
-          loading="lazy"
-          alt="Seven musicians in folk costumes on a green field, with a double bass and a cimbalom"
-        />
-        <figcaption>Cimbálová muzika Modruša</figcaption>
-      </figure>
-      <div class="prose">
+    <div class="section-head columns">
+      <h2 id="about-title">About</h2>
+      <div class="lead">
         @for (paragraph of p.about; track $index) {
           <p>{{ paragraph }}</p>
         }
@@ -107,7 +101,7 @@
     @if (p.skills.length) {
       <dl class="skills">
         @for (group of p.skills; track group.label) {
-          <div>
+          <div class="columns">
             <dt>{{ group.label }}</dt>
             <dd>{{ group.items.join(', ') }}</dd>
           </div>
@@ -116,34 +110,32 @@
     }
   </section>
 
-  <section id="contact" tabindex="-1" aria-labelledby="contact-title">
+  <section id="contact" class="columns" tabindex="-1" aria-labelledby="contact-title">
     <h2 id="contact-title">Contact</h2>
-    <div class="contact-grid">
-      <div class="contact-details">
-        <p class="muted">Write me an email, give me a call, or send a message through the form.</p>
-        <ul class="reach">
+    <div class="contact-details">
+      <p class="muted">Write me an email, give me a call, or send a message through the form.</p>
+      <ul class="reach">
+        <li>
+          <a class="email" [href]="'mailto:' + p.email">{{ p.email }}</a>
+        </li>
+        @if (phoneHref(); as href) {
           <li>
-            <a class="email" [href]="'mailto:' + p.email">{{ p.email }}</a>
+            <a class="phone" [href]="href">{{ p.phone }}</a>
           </li>
-          @if (phoneHref(); as href) {
+        }
+      </ul>
+      @if (p.links.length) {
+        <ul class="link-row">
+          @for (link of p.links; track link.url) {
             <li>
-              <a class="phone" [href]="href">{{ p.phone }}</a>
+              <a [href]="link.url" target="_blank" rel="noopener noreferrer">
+                {{ link.label }}<span class="visually-hidden"> (opens in a new tab)</span>
+              </a>
             </li>
           }
         </ul>
-        @if (p.links.length) {
-          <ul class="link-row">
-            @for (link of p.links; track link.url) {
-              <li>
-                <a [href]="link.url" target="_blank" rel="noopener noreferrer">
-                  {{ link.label }}<span class="visually-hidden"> (opens in a new tab)</span>
-                </a>
-              </li>
-            }
-          </ul>
-        }
-      </div>
-      <app-contact-form [fallbackEmail]="p.email" />
+      }
     </div>
+    <app-contact-form [fallbackEmail]="p.email" />
   </section>
 }
