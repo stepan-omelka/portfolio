@@ -34,7 +34,7 @@ describe('ProjectCard', () => {
 
     expect(el.textContent).toContain('Coming soon');
     expect(el.querySelector('a')?.getAttribute('href')).toBe('/projects/project-01');
-    expect(el.querySelectorAll('li').length).toBe(2);
+    expect(el.querySelectorAll('.tags-inline li').length).toBe(2);
   });
 
   it('takes the look of a project that has one', () => {
@@ -43,5 +43,15 @@ describe('ProjectCard', () => {
     expect(el.dataset['world']).toBe('dovolena');
     expect(el.querySelector('app-project-art svg')).not.toBeNull();
     expect(el.textContent).not.toContain('Live');
+  });
+
+  it('names the project in every link', () => {
+    const el = render({ links: [{ label: 'Live site', url: 'https://example.com' }] });
+
+    const names = [...el.querySelectorAll('.links a')].map((link) => link.textContent?.trim());
+    expect(names).toEqual([
+      'About the project: Project One',
+      'Live site: Project One (opens in a new tab)',
+    ]);
   });
 });

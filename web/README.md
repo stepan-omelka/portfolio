@@ -1,8 +1,8 @@
 # Web
 
 Everything the visitor sees - an [Angular 22](https://angular.dev) single-page app, zoneless and
-built on signals. It renders the home page (name, projects, professional work,
-about, contact) and a detail page per project, and reads all of its content from the
+built on signals. It renders the home page (introduction, projects, experience, about,
+contact) and a detail page per project, and reads all of its content from the
 [`api`](../api/README.md) over HTTP.
 
 ## ⚙️ How it's wired
@@ -19,7 +19,7 @@ about, contact) and a detail page per project, and reads all of its content from
   together with `api/src/lib/`; nothing checks that they agree.
 - **Routes** ([`app.routes.ts`](./src/app/app.routes.ts)): `/`, `/projects/:slug` and a
   not-found page, all lazy-loaded. The `:slug` param arrives as a component input. The header's
-  section links (`/#projects`, `/#work`, `/#about`, `/#contact`) rely on the router's anchor scrolling, offset by
+  section links (`/#projects`, `/#experience`, `/#about`, `/#contact`) rely on the router's anchor scrolling, offset by
   the sticky header's height.
 - **The contact form** posts JSON to `POST /api/contact` and maps the API's error codes to
   messages. Its length limits repeat the API's validation in `api/src/lib/contact.ts`, and its
@@ -27,19 +27,16 @@ about, contact) and a detail page per project, and reads all of its content from
 
 ## 🎨 Styling
 
-- **The projects bring the looks; the site around them stays quiet**: clarinet black and silver,
-  set in Yrsa (self-hosted through `@fontsource-variable/yrsa`, registered in `angular.json`).
-  Colours, fonts, spacing and radii are CSS custom properties in [`styles.scss`](./src/styles.scss)
-  (`--bg`, `--fg`, `--muted`, `--accent`, `--accent-text`, `--danger`, …), with a light and a dark
-  set. Components use only these, so both themes stay correct; only what depicts a project uses
-  the project's own colours.
-- **No two visits look quite the same.** An inline script in [`index.html`](./src/index.html) deals
-  the page one of the projects' accent colours, and
-  [`DealtName`](./src/app/pages/home/dealt-name.ts) letters the name on the home page in the
-  projects' typefaces. Check a visible change with several reloads. A new project joins in by
-  getting its colour in both and its card in
-  [`project-card.scss`](./src/app/shared/project-card.scss) and
-  [`project-art.ts`](./src/app/shared/project-art.ts); without them its card is plain.
+- **The site is plain so that the projects stand out**: ink on paper in one typeface, Atkinson
+  Hyperlegible Next (self-hosted through `@fontsource-variable/atkinson-hyperlegible-next`,
+  registered in `angular.json`), with no accent colour. Colours, fonts, spacing and radii are CSS
+  custom properties in [`styles.scss`](./src/styles.scss) (`--bg`, `--fg`, `--muted`, `--border`,
+  `--danger`, …), with a light and a dark set. Components use only these, so both themes stay
+  correct. Colour belongs to what depicts a project.
+- **A project's card is a plate over a caption.** The plate has the project's colours, lettering
+  and picture ([`project-card.scss`](./src/app/shared/project-card.scss),
+  [`project-art.ts`](./src/app/shared/project-art.ts)); the caption looks like the rest of the
+  site. A project without a plate of its own gets a plain one.
 - **The theme follows the OS** until the visitor uses the toggle; the choice is saved in
   `localStorage`. [`ThemeService`](./src/app/core/theme.ts) applies it, and an inline script in
   [`index.html`](./src/index.html) applies the same logic before Angular boots, so the page never

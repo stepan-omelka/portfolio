@@ -22,11 +22,11 @@ import { Component, input } from '@angular/core';
             <ellipse cx="350" cy="60" rx="44" ry="16" />
             <ellipse cx="105" cy="55" rx="62" ry="30" />
           </g>
-          <path class="route" d="M80 40C95 115 160 65 200 110S280 175 315 120 365 65 400 90" />
-          <circle cx="80" cy="40" r="9" />
+          <path class="route" d="M80 70C95 125 160 85 200 110S280 145 315 115 365 80 400 95" />
+          <circle cx="80" cy="70" r="9" />
           <circle cx="200" cy="110" r="9" />
-          <circle cx="315" cy="120" r="9" />
-          <circle class="here" cx="400" cy="90" r="11" />
+          <circle cx="315" cy="115" r="9" />
+          <circle class="here" cx="400" cy="95" r="11" />
         </svg>
       }
       @case ('tapwave') {

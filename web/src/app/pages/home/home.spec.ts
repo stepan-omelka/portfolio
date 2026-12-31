@@ -10,8 +10,10 @@ const profile: Profile = {
   role: 'Developer',
   location: 'Brno',
   intro: '',
+  availability: '',
   about: [],
   skills: [],
+  clientWorkIntro: '',
   clientWork: [],
   email: 'test@example.com',
   phone: '+420 123 456 789',
@@ -51,7 +53,7 @@ describe('Home contact section', () => {
   });
 });
 
-describe('Home professional work section', () => {
+describe('Home experience section', () => {
   const forecastEditor: ClientProject = {
     title: 'Weather forecast editor',
     period: '2026',
@@ -80,29 +82,28 @@ describe('Home professional work section', () => {
   it('lists each client project with its title, period, role and tags', async () => {
     const page = await render({ ...profile, clientWork: [forecastEditor] });
 
-    const section = page.querySelector('[aria-labelledby="professional-title"]');
-    expect(section?.querySelector('h2')?.textContent).toBe('Professional work');
+    const section = page.querySelector('[aria-labelledby="experience-title"]');
+    expect(section?.querySelector('h2')?.textContent).toBe('Experience');
     const item = section?.querySelector('li.client-project');
     expect(item?.querySelector('h3')?.textContent).toBe('Weather forecast editor');
     expect(item?.textContent).toContain('2026');
     expect(item?.textContent).toContain('Frontend');
-    expect([...(item?.querySelectorAll('.tags-inline li') ?? [])].map((li) => li.textContent)).toEqual([
-      'SvelteKit',
-      'GraphQL',
-    ]);
+    expect(
+      [...(item?.querySelectorAll('.tags-inline li') ?? [])].map((li) => li.textContent),
+    ).toEqual(['SvelteKit', 'GraphQL']);
   });
 
   it('comes after the projects', async () => {
     const page = await render({ ...profile, clientWork: [forecastEditor] });
 
     const headings = [...page.querySelectorAll('h2')].map((h2) => h2.textContent);
-    expect(headings).toEqual(['Projects', 'Professional work', 'About', 'Contact']);
+    expect(headings).toEqual(['Projects', 'Experience', 'About', 'Contact']);
   });
 
   it('hides the section when there is no client work', async () => {
     const page = await render(profile);
 
-    expect(page.querySelector('[aria-labelledby="professional-title"]')).toBeNull();
+    expect(page.querySelector('[aria-labelledby="experience-title"]')).toBeNull();
     expect(page.querySelector('#projects')).not.toBeNull();
   });
 });

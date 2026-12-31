@@ -30,7 +30,7 @@ import { Project } from '../../core/models';
       width: fit-content;
       margin: var(--intro-title-margin, 0);
       padding-bottom: 0.08em;
-      font: var(--intro-title, 600 clamp(2.5rem, 7vw, 4rem) / 1.1 var(--font));
+      font: var(--intro-title, 700 clamp(2.25rem, 6vw, 3.25rem) / 1.15 var(--font));
       letter-spacing: var(--intro-title-spacing, normal);
       text-transform: var(--intro-title-case, none);
       background: var(--intro-title-fill, linear-gradient(var(--fg), var(--fg)));

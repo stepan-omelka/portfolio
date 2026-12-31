@@ -1,23 +1,33 @@
 import { ViewportScroller } from '@angular/common';
 import { Component, computed, ElementRef, inject } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import { PortfolioContent } from '../core/portfolio-content';
 import { ThemeToggle } from './theme-toggle';
 
 @Component({
   selector: 'app-site-header',
-  imports: [RouterLink, ThemeToggle],
+  imports: [RouterLink, RouterLinkActive, ThemeToggle],
   host: { role: 'banner' },
   template: `
     <div class="container bar">
-      <a class="brand" routerLink="/" [attr.aria-label]="name()">
+      <a
+        class="brand"
+        routerLink="/"
+        routerLinkActive="here"
+        [routerLinkActiveOptions]="{
+          paths: 'exact',
+          queryParams: 'ignored',
+          matrixParams: 'ignored',
+          fragment: 'ignored',
+        }"
+        [attr.aria-label]="name()"
+      >
         <span class="brand-name">{{ name() }}</span>
-        <span class="brand-initials">{{ initials() }}</span>
       </a>
       <nav aria-label="Primary">
         <ul>
           <li><a routerLink="/" fragment="projects">Projects</a></li>
-          <li><a routerLink="/" fragment="work">Work</a></li>
+          <li><a routerLink="/" fragment="experience">Experience</a></li>
           <li><a routerLink="/" fragment="about">About</a></li>
           <li><a routerLink="/" fragment="contact">Contact</a></li>
         </ul>
@@ -49,9 +59,13 @@ import { ThemeToggle } from './theme-toggle';
       min-width: 0;
       min-height: 2.5rem;
       margin-right: auto;
-      font-size: 1.3125rem;
-      font-weight: 600;
+      font-weight: 700;
       text-decoration: none;
+
+      // The home page opens with the name itself.
+      &.here {
+        visibility: hidden;
+      }
     }
 
     .brand-name {
@@ -61,30 +75,28 @@ import { ThemeToggle } from './theme-toggle';
       text-overflow: ellipsis;
     }
 
-    // The name and the nav don't fit on a phone screen together: show the initials there.
-    .brand-initials {
-      display: none;
-    }
-
+    // The name and the nav don't fit on a phone screen together.
     @media (max-width: 36rem) {
-      .brand-name {
+      .bar .brand {
         display: none;
       }
 
-      .brand-initials {
-        display: block;
+      .bar {
+        justify-content: space-between;
+        gap: 0.5rem;
       }
     }
 
     ul {
       display: flex;
-      gap: clamp(0.875rem, 3vw, 1.75rem);
+      gap: clamp(0.625rem, 3.5vw, 1.75rem);
       margin: 0;
       padding: 0;
       list-style: none;
     }
 
     nav a {
+      font-size: clamp(0.875rem, 4.2vw, 1.0625rem);
       color: var(--muted);
       text-decoration: none;
       transition: color 0.15s ease;
@@ -98,12 +110,6 @@ import { ThemeToggle } from './theme-toggle';
 export class SiteHeader {
   private readonly content = inject(PortfolioContent);
   protected readonly name = computed(() => this.content.profile()?.name ?? 'Portfolio');
-  protected readonly initials = computed(() =>
-    this.name()
-      .split(' ')
-      .map((word) => word[0])
-      .join(''),
-  );
 
   constructor() {
     // The header is sticky: offset router anchor scrolling so sections don't land underneath it.

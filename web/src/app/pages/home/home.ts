@@ -12,11 +12,10 @@ import { ActivatedRoute } from '@angular/router';
 import { PortfolioContent } from '../../core/portfolio-content';
 import { ProjectCard } from '../../shared/project-card';
 import { ContactForm } from './contact-form';
-import { DealtName } from './dealt-name';
 
 @Component({
   selector: 'app-home',
-  imports: [ProjectCard, ContactForm, DealtName],
+  imports: [ProjectCard, ContactForm],
   host: { class: 'container' },
   templateUrl: './home.html',
   styleUrl: './home.scss',

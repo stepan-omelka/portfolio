@@ -30,7 +30,7 @@
               }
             ],
             "styles": [
-              "node_modules/@fontsource-variable/yrsa/wght.css",
+              "node_modules/@fontsource-variable/atkinson-hyperlegible-next/wght.css",
               "src/styles.scss"
             ]
           },

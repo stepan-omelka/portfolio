@@ -1,27 +1,26 @@
 @import '@fontsource/fraunces/latin-700.css';
-@import '@fontsource/inter/latin-500.css';
-@import '@fontsource/inter/latin-800.css';
 @import '@fontsource/inter/latin-900.css';
 @import '@fontsource/marcellus/latin-400.css';
 @import '@fontsource/marcellus/latin-ext-400.css';
-@import '@fontsource/montserrat/latin-500.css';
 
-:host {
-  display: block;
-  height: 100%;
+article {
+  display: grid;
+  gap: 0.4rem;
 }
 
-.card {
+.plate {
   position: relative;
   isolation: isolate;
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  height: 100%;
-  padding: 1.75rem;
+  align-items: end;
+  height: 9.5rem;
+  margin-bottom: 0.4rem;
+  padding: 1.25rem 1.5rem;
   overflow: hidden;
+  // Keeps the dark plates apart from the dark page.
+  border: 1px solid light-dark(transparent, var(--border));
   border-radius: var(--radius);
-  background: var(--card);
+  background: var(--surface);
 
   &:hover,
   &:focus-within {
@@ -29,169 +28,141 @@
   }
 
   &:has(a:focus-visible) {
-    outline: 3px solid var(--accent-text);
+    outline: 3px solid var(--fg);
     outline-offset: 3px;
+  }
+
+  @media (min-width: 48rem) {
+    height: 17rem;
   }
 }
 
-.text {
-  display: grid;
-  gap: 0.6rem;
+app-project-art {
+  position: absolute;
+  z-index: -1;
 }
 
 h3 {
-  font-size: 2rem;
-}
+  font-size: 1.75rem;
 
-// Makes the whole card clickable while keeping a single link in the a11y tree.
-a {
-  text-decoration: none;
-  outline: none;
+  // Makes the whole plate clickable.
+  a {
+    text-decoration: none;
+    outline: none;
 
-  &::after {
-    content: '';
-    position: absolute;
-    inset: 0;
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
   }
 }
 
-.tags-inline,
-.status {
-  color: var(--card-muted, var(--muted));
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 // ---------- The projects' own looks ----------
 
 :host([data-world='pocmarano']) {
-  --card-muted: #6b645d;
-
-  .card {
-    min-height: 21rem;
-    padding: 2.25rem;
-    border-radius: 2px;
-    background: #faf7f2;
-    font-family: 'Times New Roman', Times, serif;
-    font-size: 1.1875rem;
+  .plate {
+    background: #f3eadc;
     color: #2c2825;
   }
 
-  .text {
-    max-width: 19rem;
-    margin-block: auto;
-  }
-
   h3 {
-    font-size: clamp(2.75rem, 5vw, 4rem);
-    font-weight: 400;
+    font:
+      400 clamp(2rem, 9.5vw, 2.75rem) / 1 'Times New Roman',
+      Times,
+      serif;
     letter-spacing: -0.03em;
+
+    @media (min-width: 48rem) {
+      font-size: clamp(2.5rem, 5vw, 3.75rem);
+    }
   }
 
   app-project-art {
-    position: absolute;
-    z-index: -1;
-    right: 1rem;
-    bottom: 0.5rem;
-    width: min(50%, 19.5rem);
-  }
+    right: 0.75rem;
+    bottom: 0.25rem;
+    width: 40%;
 
-  // Too narrow for the mouse to stand next to the text.
-  @media (max-width: 43.99rem) {
-    .card {
-      padding: 1.75rem 1.75rem 17.5rem;
-    }
-
-    app-project-art {
-      width: 15.5rem;
+    @media (min-width: 48rem) {
+      width: min(50%, 15.75rem);
     }
   }
 }
 
 :host([data-world='modrusa']) {
-  --card-muted: #2c58b4;
-
-  .card {
-    justify-content: center;
-    min-height: 21rem;
-    border-radius: 0;
-    background: #ffffff;
-    font-family: Montserrat, system-ui, sans-serif;
-    font-size: 1rem;
-    font-weight: 500;
-    line-height: 1.55;
-    text-align: center;
-    color: #07296c;
+  .plate {
+    background: #093ca0;
+    color: #ffffff;
   }
 
   h3 {
     font:
-      400 clamp(2.25rem, 4vw, 3rem) / 1.1 Marcellus,
+      400 clamp(1.75rem, 9vw, 2.5rem) / 1 Marcellus,
       Georgia,
       serif;
     letter-spacing: 0.04em;
     text-transform: uppercase;
-    color: #093ca0;
+
+    @media (min-width: 48rem) {
+      font-size: clamp(2.25rem, 4.5vw, 3.25rem);
+    }
   }
 
   app-project-art {
-    position: absolute;
-    z-index: -1;
-    inset: 1.25rem 0;
-    left: 50%;
-    translate: -42%;
+    top: 1.25rem;
+    right: 1.5rem;
+    height: 42%;
+    opacity: 0.7;
+
+    @media (min-width: 48rem) {
+      height: 55%;
+    }
   }
 }
 
 :host([data-world='dovolena']) {
-  --card-muted: #b9ccc4;
-
-  .card {
-    padding-top: 12.5rem;
-    border-radius: 14px;
+  .plate {
     background: linear-gradient(180deg, #1d3a34, #2c5247);
-    font-family: Inter, system-ui, sans-serif;
-    font-size: 1rem;
-    line-height: 1.55;
     color: #f6f2e8;
   }
 
   h3 {
     font:
-      700 2rem/1.1 Fraunces,
+      700 clamp(1.5rem, 8vw, 2rem) / 1 Fraunces,
       Georgia,
       serif;
   }
 
   app-project-art {
-    position: absolute;
-    z-index: -1;
     inset: 0 0 auto;
-    height: 13rem;
+    height: 75%;
   }
 }
 
 :host([data-world='tapwave']) {
-  --card-muted: #9aa8bd;
-
-  .card {
-    padding-top: 12.5rem;
-    border-radius: 14px;
-    background: radial-gradient(28rem 18rem at 0 0, rgb(56 232 255 / 0.16), transparent), #05070f;
-    font-family: Inter, system-ui, sans-serif;
-    font-size: 1rem;
-    line-height: 1.55;
-    color: #f1f5f9;
+  .plate {
+    background: #0f162c;
   }
 
   h3 {
     font:
-      900 1.625rem/1.1 Inter,
+      900 1.625rem/1 Inter,
       system-ui,
       sans-serif;
     letter-spacing: 0.2em;
     text-transform: uppercase;
   }
 
-  a {
+  h3 a {
     background: linear-gradient(90deg, #38e8ff, #a78bfa);
     background-clip: text;
     -webkit-background-clip: text;
@@ -199,40 +170,33 @@ a {
   }
 
   app-project-art {
-    position: absolute;
-    z-index: -1;
-    inset: 0.75rem 1rem auto;
-    height: 11.5rem;
+    inset: 0.5rem 0 auto;
+    height: 68%;
   }
 }
 
 :host([data-world='agedate']) {
-  --card-muted: #ffffff;
-
-  .card {
-    padding-top: 12.5rem;
-    border-radius: 1.5rem;
+  .plate {
     background: linear-gradient(to bottom right, #db2777, #be185d);
-    font-family: Inter, system-ui, sans-serif;
-    font-size: 1rem;
-    line-height: 1.55;
     color: #ffffff;
   }
 
   h3 {
     font:
-      900 2rem/1.1 Inter,
+      900 2rem/1 Inter,
       system-ui,
       sans-serif;
     letter-spacing: -0.04em;
   }
 
   app-project-art {
-    position: absolute;
-    z-index: -1;
-    top: -6.5rem;
-    left: 50%;
-    width: 10rem;
-    translate: -50%;
+    top: -3.5rem;
+    right: min(1.5rem, 5vw);
+    width: min(32%, 7rem);
+
+    @media (min-width: 48rem) {
+      top: -4.5rem;
+      width: min(48%, 9.5rem);
+    }
   }
 }

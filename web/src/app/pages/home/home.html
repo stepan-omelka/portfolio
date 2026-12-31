@@ -12,25 +12,36 @@
 
 <section class="hero" aria-labelledby="hero-title">
   @let p = profile();
-  <h1 id="hero-title"><app-dealt-name [name]="p?.name ?? 'Portfolio'" /></h1>
+  <h1 id="hero-title">{{ p?.name ?? 'Portfolio' }}</h1>
   @if (p) {
-    <div class="lead">
-      <p class="role">{{ p.role }} in {{ p.location }}</p>
-      <p>{{ p.intro }}</p>
-    </div>
+    <p class="role">{{ p.role }} in {{ p.location }}</p>
+    <p>{{ p.intro }}</p>
+    <p>{{ p.availability }}</p>
+    <ul class="links">
+      <li>
+        <a [href]="'mailto:' + p.email">{{ p.email }}</a>
+      </li>
+      @for (link of p.links; track link.url) {
+        <li>
+          <a [href]="link.url" target="_blank" rel="noopener noreferrer"
+            >{{ link.label }}<span class="visually-hidden"> (opens in a new tab)</span></a
+          >
+        </li>
+      }
+    </ul>
   }
 </section>
 
-<section id="projects" class="projects" aria-labelledby="projects-title">
-  <div class="projects-head">
+<section id="projects" aria-labelledby="projects-title">
+  <div class="section-head">
     <h2 id="projects-title">Projects</h2>
-    <p class="muted">
+    <p>
       Built with coding agents. Two are websites for real clients, where I handled the
       communication, development and operations on my own.
     </p>
   </div>
   @if (projects(); as list) {
-    <ul class="posters">
+    <ul class="projects">
       @for (project of list; track project.slug) {
         <li><app-project-card [project]="project" /></li>
       } @empty {
@@ -42,47 +53,41 @@
   }
 </section>
 
-@let work = profile()?.clientWork ?? [];
-@if (work.length) {
-  <section id="work" class="section" aria-labelledby="professional-title">
+@if (p && p.clientWork.length) {
+  <section id="experience" aria-labelledby="experience-title">
     <div class="section-head">
-      <h2 id="professional-title">Professional work</h2>
-      <p class="muted">
-        What I worked on as part of a team at FlowUp, part-time from 2023 to 2026. The client
-        products belong to the clients, so they stay unnamed here, without links or source.
-      </p>
+      <h2 id="experience-title">Experience</h2>
+      <p class="employer">FlowUp, a software house in Brno, part-time from 2023 to 2026</p>
+      <p>{{ p.clientWorkIntro }}</p>
     </div>
     <ol class="client-work">
-      @for (item of work; track item.title) {
+      @for (item of p.clientWork; track item.title) {
         <li class="client-project">
-          <h3>{{ item.title }}</h3>
-          <p class="client-meta">{{ item.role }}, {{ item.period }}</p>
-          <p>{{ item.summary }}</p>
-          <p>{{ item.contribution }}</p>
-          @if (item.tags.length) {
-            <ul class="tags-inline muted" aria-label="Tags">
-              @for (tag of item.tags; track $index) {
-                <li>{{ tag }}</li>
-              }
-            </ul>
-          }
+          <div>
+            <h3>{{ item.title }}</h3>
+            <p class="muted">{{ item.role }}, {{ item.period }}</p>
+          </div>
+          <div class="client-text">
+            <p class="muted">{{ item.summary }}</p>
+            <p>{{ item.contribution }}</p>
+            @if (item.tags.length) {
+              <ul class="tags-inline muted" aria-label="Tags">
+                @for (tag of item.tags; track $index) {
+                  <li>{{ tag }}</li>
+                }
+              </ul>
+            }
+          </div>
         </li>
       }
     </ol>
   </section>
 }
 
-<section id="about" class="section" aria-labelledby="about-title">
-  <div class="section-head">
-    <h2 id="about-title">About</h2>
-  </div>
+<section id="about" aria-labelledby="about-title">
+  <h2 id="about-title">About</h2>
   @if (profile(); as p) {
     <div class="about">
-      <div class="prose">
-        @for (paragraph of p.about; track $index) {
-          <p>{{ paragraph }}</p>
-        }
-      </div>
       <figure>
         <img
           src="/scenes/modrusa-band.webp"
@@ -93,6 +98,11 @@
         />
         <figcaption>Cimbálová muzika Modruša. I play the clarinet.</figcaption>
       </figure>
+      <div class="prose">
+        @for (paragraph of p.about; track $index) {
+          <p>{{ paragraph }}</p>
+        }
+      </div>
     </div>
     @if (p.skills.length) {
       <dl class="skills">
@@ -107,10 +117,8 @@
   }
 </section>
 
-<section id="contact" class="section" aria-labelledby="contact-title">
-  <div class="section-head">
-    <h2 id="contact-title">Contact</h2>
-  </div>
+<section id="contact" aria-labelledby="contact-title">
+  <h2 id="contact-title">Contact</h2>
   @if (profile(); as p) {
     <div class="contact-grid">
       <div class="contact-details">
@@ -147,8 +155,7 @@
             @for (link of p.links; track link.url) {
               <li>
                 <a [href]="link.url" target="_blank" rel="noopener noreferrer">
-                  {{ link.label }} <span aria-hidden="true">↗</span>
-                  <span class="visually-hidden">(opens in a new tab)</span>
+                  {{ link.label }}<span class="visually-hidden"> (opens in a new tab)</span>
                 </a>
               </li>
             }

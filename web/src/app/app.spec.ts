@@ -22,6 +22,7 @@ describe('App', () => {
       role: 'Developer',
       location: 'Brno',
       intro: '',
+      availability: '',
       about: [],
       skills: [],
       email: 'test@example.com',

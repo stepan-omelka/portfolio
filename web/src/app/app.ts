@@ -20,7 +20,7 @@ export class App {
     const router = inject(Router);
 
     // After in-app navigation, move focus to the new content so keyboard and screen-reader
-    // users start there. Section links (/#work, ...) are left to the router's anchor scrolling.
+    // users start there. Section links (/#experience, ...) are left to the router's anchor scrolling.
     router.events
       .pipe(
         filter((event): event is NavigationEnd => event instanceof NavigationEnd),

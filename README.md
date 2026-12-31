@@ -2,7 +2,7 @@
 
 **Live:** <https://stepan-omelka-portfolio.vercel.app>
 
-Štěpán Omelka's personal portfolio - the projects come first, each in its own look. It presents
+Štěpán Omelka's personal portfolio - plain, so that the projects bring the color. It presents
 him as a junior software engineer (TypeScript and Angular), shows his projects and his work at
 FlowUp, and lets visitors send him a message.
 

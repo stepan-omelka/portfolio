@@ -1,28 +1,26 @@
-// The portfolio's own look is quiet - clarinet black and silver, set in Yrsa - so that the projects
-// can bring theirs. Every color in the app comes from these variables; `--danger` is for forms only.
+// The portfolio itself is plain ink on paper, so that all the color comes from the projects. Every
+// color outside the projects' own pictures comes from these variables; `--danger` is for forms only.
 
 @mixin light-tokens {
-  --bg: #eff0f1;
+  --bg: #ffffff;
   --card: #ffffff;
-  --fg: #1c191a;
-  --muted: #565254;
-  --border: #d3d4d7;
-  --border-strong: #8e8d92;
-  --surface: #e4e5e8;
-  --on-accent: #ffffff;
+  --fg: #161616;
+  --muted: #595959;
+  --border: #dcdcdc;
+  --border-strong: #8a8a8a;
+  --surface: #f2f2f2;
   --danger: #b91c1c;
   color-scheme: light;
 }
 
 @mixin dark-tokens {
-  --bg: #1c191a;
-  --card: #262223;
-  --fg: #f1f0f0;
-  --muted: #b8b3b5;
-  --border: #3b3638;
-  --border-strong: #7a7376;
-  --surface: #2d292a;
-  --on-accent: #1c191a;
+  --bg: #161616;
+  --card: #1f1f1f;
+  --fg: #f4f4f4;
+  --muted: #b3b3b3;
+  --border: #3a3a3a;
+  --border-strong: #808080;
+  --surface: #262626;
   --danger: #f87171;
   color-scheme: dark;
 }
@@ -30,33 +28,15 @@
 :root {
   @include light-tokens;
 
-  --accent: light-dark(#093ca0, #b5c8e8);
-  --accent-text: var(--accent);
-  --accent-hover: color-mix(in srgb, var(--accent) 85%, var(--fg));
-  --ice: color-mix(in srgb, var(--accent) 14%, var(--bg));
-  --font: 'Yrsa Variable', Georgia, serif;
-  --radius: 0.375rem;
-  --max-width: 76rem;
+  --accent: var(--fg);
+  --accent-text: var(--fg);
+  --on-accent: var(--bg);
+  --ice: var(--surface);
+  --font: 'Atkinson Hyperlegible Next Variable', system-ui, sans-serif;
+  --radius: 0.5rem;
+  --max-width: 72rem;
   --gutter: clamp(1.25rem, 4vw, 2.5rem);
   --header-height: 4rem;
-}
-
-// The script in index.html deals one of these on every visit. Each is the project's own
-// `--accent-text` from project-worlds.scss, so it has the contrast for text in both themes.
-:root[data-accent='pocmarano'] {
-  --accent: light-dark(#7f5426, #e2b98c);
-}
-
-:root[data-accent='dovolena'] {
-  --accent: light-dark(#285670, #f0b65f);
-}
-
-:root[data-accent='tapwave'] {
-  --accent: light-dark(#0b647c, #38e8ff);
-}
-
-:root[data-accent='agedate'] {
-  --accent: light-dark(#be185d, #f9a8d4);
 }
 
 // No JS / before the theme script runs: follow the OS.
@@ -86,9 +66,8 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font);
-  // Yrsa is drawn small: this is about the size of a 16px sans-serif.
-  font-size: 1.1875rem;
-  line-height: 1.45;
+  font-size: 1.0625rem;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -96,8 +75,8 @@ h1,
 h2,
 h3 {
   margin: 0;
-  line-height: 1.1;
-  font-weight: 600;
+  line-height: 1.15;
+  font-weight: 700;
 }
 
 p {
@@ -106,10 +85,11 @@ p {
 
 a {
   color: inherit;
+  text-underline-offset: 0.2em;
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent-text);
+  outline: 3px solid var(--accent-text);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -191,8 +171,8 @@ a {
     font-weight: 600;
 
     &:hover {
-      border-color: var(--accent-hover);
-      background: var(--accent-hover);
+      border-color: var(--muted);
+      background: var(--muted);
     }
   }
 }
@@ -211,7 +191,7 @@ a {
     padding: 0.15rem 0.65rem;
     border-radius: 999px;
     background: var(--ice);
-    font-size: 0.9375rem;
+    font-size: 0.875rem;
     color: var(--accent-text);
   }
 }

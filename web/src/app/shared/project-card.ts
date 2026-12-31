@@ -3,30 +3,45 @@ import { RouterLink } from '@angular/router';
 import { Project, STATUS_LABELS } from '../core/models';
 import { ProjectArt } from './project-art';
 
-/** A project as a poster in the project's own colors, lettering and pictures. */
+/** A project's plate, in its own colors, lettering and picture, over a caption in the site's. */
 @Component({
   selector: 'app-project-card',
   imports: [ProjectArt, RouterLink],
   host: { '[attr.data-world]': 'project().slug' },
   template: `
-    <article class="card">
-      <app-project-art [slug]="project().slug" />
-      <div class="text">
+    <article>
+      <div class="plate">
+        <app-project-art [slug]="project().slug" />
         <h3>
           <a [routerLink]="['/projects', project().slug]">{{ project().title }}</a>
         </h3>
-        <p>{{ project().summary }}</p>
-        @if (project().tags.length) {
-          <ul class="tags-inline" aria-label="Tags">
-            @for (tag of project().tags; track $index) {
-              <li>{{ tag }}</li>
-            }
-          </ul>
-        }
-        @if (statusNote(); as note) {
-          <p class="status">{{ note }}</p>
-        }
       </div>
+      <p>{{ project().summary }}</p>
+      @if (project().tags.length) {
+        <ul class="tags-inline muted" aria-label="Tags">
+          @for (tag of project().tags; track $index) {
+            <li>{{ tag }}</li>
+          }
+        </ul>
+      }
+      @if (statusNote(); as note) {
+        <p class="muted">{{ note }}</p>
+      }
+      <ul class="links">
+        <li>
+          <a [routerLink]="['/projects', project().slug]"
+            >About the project<span class="visually-hidden">: {{ project().title }}</span></a
+          >
+        </li>
+        @for (link of project().links; track link.url) {
+          <li>
+            <a [href]="link.url" target="_blank" rel="noopener noreferrer"
+              >{{ link.label
+              }}<span class="visually-hidden">: {{ project().title }} (opens in a new tab)</span></a
+            >
+          </li>
+        }
+      </ul>
     </article>
   `,
   styleUrl: './project-card.scss',
