@@ -35,6 +35,9 @@ contact) and a detail page per project, and reads all of its content from the
 - **Pictures tell the story, words stay short.** The screens of the running apps are in
   [`public/screens/`](./public/screens), the drawings in [`public/drawings/`](./public/drawings).
   A client's product is only ever drawn. A project without a screen or a colour still gets a branch.
+- **A technology is a card with an animated drawing**, one component each in
+  [`technologies/`](./src/app/pages/home/technologies). The base styles draw the still picture that
+  visitors with reduced motion see, so it must make sense without the animation.
 - **Everything else is ink on paper**, in Overpass (self-hosted through
   `@fontsource-variable/overpass`, registered in `angular.json`). Colours, fonts, spacing and radii
   are CSS custom properties in [`styles.scss`](./src/styles.scss) (`--bg`, `--fg`, `--muted`,

@@ -56,15 +56,18 @@ export interface ClientProject {
   title: string;
   /** When I worked on it, e.g. "2025" or "2025 - 2026". */
   period: string;
-  /**
-   * Only one that sets the project apart from `Profile.clientWorkTechnologies`, e.g. "ECharts".
-   * `null` for the rest, instead of repeating the shared ones.
-   */
-  technology: string | null;
   /** What I did on it, in a few words. */
   contribution: string;
   /** File name of its picture in `web/public/drawings/`: a drawing, never the client's screen. */
   drawing: string;
+}
+
+export interface Technology {
+  /** Its animated picture in `web/src/app/pages/home/technologies/`. */
+  slug: "python" | "typescript" | "angular" | "rxjs" | "claude-code";
+  name: string;
+  /** What I say about it; `null` leaves it to the picture. */
+  note: string | null;
 }
 
 /** A point on the graph from before the projects. */
@@ -87,10 +90,10 @@ export interface Profile {
   employer: string;
   /** Opens the Experience section, above the client work. */
   clientWorkIntro: string;
-  /** What the client work was mostly built with. */
-  clientWorkTechnologies: string[];
   /** Shown in the Experience section in this order; an empty list hides the section. */
   clientWork: ClientProject[];
+  /** Cards after the client work; the last one is as wide as the page. */
+  technologies: Technology[];
   /** End the graph, newest first. */
   milestones: Milestone[];
   email: string;
@@ -104,51 +107,55 @@ export const profile: Profile = {
   role: "Junior Software Engineer",
   intro: "Junior Software Engineer in Brno, looking for a full-time role.",
   employer: "FlowUp, part-time, 2023 to 2026",
-  clientWorkIntro: "I built web apps as part of a team.",
-  clientWorkTechnologies: ["TypeScript", "Angular", "Claude Code"],
+  clientWorkIntro: "I built web apps in TypeScript and Angular as part of a team.",
   clientWork: [
     {
       title: "Online learning platform",
       period: "2025 - 2026",
-      technology: null,
       contribution: "Webinar dashboard, course library, marketplace",
       drawing: "online-learning-platform.svg",
     },
     {
       title: "Code comment policy",
       period: "2026",
-      technology: null,
       contribution: "Rules for developers and coding agents",
       drawing: "code-comment-policy.svg",
     },
     {
       title: "Weather forecast editor",
       period: "2026",
-      technology: "SvelteKit",
       contribution: "Agents wrote the code, I tested each step",
       drawing: "weather-forecast-editor.svg",
     },
     {
       title: "Carbon calculator for buildings",
       period: "2025",
-      technology: "ECharts",
       contribution: "Charts, XML import, project archive",
       drawing: "carbon-calculator.svg",
     },
     {
       title: "Construction price catalogue",
       period: "2024",
-      technology: null,
       contribution: "Search with highlights, filters in the URL",
       drawing: "price-catalogue.svg",
     },
     {
       title: "Factory vehicle map",
       period: "2023 - 2024",
-      technology: "ECharts",
       contribution: "Live positions of vehicles",
       drawing: "vehicle-map.svg",
     },
+  ],
+  technologies: [
+    {
+      slug: "python",
+      name: "Python",
+      note: "My first language. When I need a script, I reach for it.",
+    },
+    { slug: "typescript", name: "TypeScript", note: "It works. The types disagree." },
+    { slug: "angular", name: "Angular", note: null },
+    { slug: "rxjs", name: "RxJS", note: "State management." },
+    { slug: "claude-code", name: "Claude Code", note: null },
   ],
   milestones: [
     {

@@ -13,10 +13,11 @@ import { PortfolioContent } from '../../core/portfolio-content';
 import { ContactForm } from './contact-form';
 import { GraphLane } from './graph-lane';
 import { ProjectBranch } from './project-branch';
+import { TechnologyCard } from './technologies/technology-card';
 
 @Component({
   selector: 'app-home',
-  imports: [ContactForm, GraphLane, ProjectBranch],
+  imports: [ContactForm, GraphLane, ProjectBranch, TechnologyCard],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
