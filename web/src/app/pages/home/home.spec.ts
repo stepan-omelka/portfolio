@@ -11,8 +11,8 @@ const profile: Profile = {
   intro: '',
   employer: '',
   clientWorkIntro: '',
-  clientWorkTechnologies: [],
   clientWork: [],
+  technologies: [],
   milestones: [],
   email: 'test@example.com',
   phone: '+420 123 456 789',
@@ -76,7 +76,6 @@ describe('Home experience section', () => {
   const forecastEditor: ClientProject = {
     title: 'Weather forecast editor',
     period: '2026',
-    technology: 'SvelteKit',
     contribution: 'Set up the frontend',
     drawing: 'weather.svg',
   };
@@ -104,7 +103,6 @@ describe('Home experience section', () => {
     expect(section?.querySelector('h2')?.textContent).toBe('Acme');
     const item = section?.querySelector('li.client-project');
     expect(item?.querySelector('h3')?.textContent).toBe('Weather forecast editor');
-    expect(item?.querySelector('.title p')?.textContent).toBe('SvelteKit');
     expect(item?.textContent).toContain('Set up the frontend, 2026');
     expect(item?.querySelector('img')?.getAttribute('src')).toBe('/drawings/weather.svg');
   });

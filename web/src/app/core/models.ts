@@ -34,9 +34,14 @@ export interface Project {
 export interface ClientProject {
   title: string;
   period: string;
-  technology: string | null;
   contribution: string;
   drawing: string;
+}
+
+export interface Technology {
+  slug: 'python' | 'typescript' | 'angular' | 'rxjs' | 'claude-code';
+  name: string;
+  note: string | null;
 }
 
 export interface Milestone {
@@ -52,8 +57,8 @@ export interface Profile {
   intro: string;
   employer: string;
   clientWorkIntro: string;
-  clientWorkTechnologies: string[];
   clientWork: ClientProject[];
+  technologies: Technology[];
   milestones: Milestone[];
   email: string;
   phone: string | null;

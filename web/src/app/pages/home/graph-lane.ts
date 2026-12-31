@@ -1,7 +1,10 @@
 import { Component, input } from '@angular/core';
 
-/** `top` and `last` start and end the main line; a `branch` leaves it and comes back. */
-export type Lane = 'top' | 'main' | 'last' | 'branch' | 'long-branch';
+/**
+ * `top` and `last` start and end the main line, `plain` is the line without a node; a `branch` leaves
+ * it and comes back.
+ */
+export type Lane = 'top' | 'main' | 'plain' | 'last' | 'branch' | 'long-branch';
 
 /** The lines of a Git graph next to one row of the home page, in the row's `--branch` color. */
 @Component({
