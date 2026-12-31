@@ -90,7 +90,6 @@ export const profile: Profile = {
   about: [
     "I'm a recent graduate of the Faculty of Informatics, Masaryk University, with a Bachelor's degree in Programming and Application Development.",
     "I work with coding agents and I'm open about it: they wrote my own projects on this site. Now I'm learning backend: Java, Spring Boot and SQL.",
-    "Outside of work it's mostly music. I play the clarinet in Modruša, the cimbalom band whose website is above, and I compose songs of my own. The rest is the gym and chess.",
   ],
   skills: [
     {
@@ -217,17 +216,17 @@ const featuredProjects: Project[] = [
     slug: "modrusa",
     title: "CM Modruša",
     summary:
-      "Website for a cimbalom band from South Moravia, with a booking form that emails the band. I play the clarinet in the band.",
+      "Website for the cimbalom band I play in, with a booking form that emails the band.",
     description: [
       "The official website of Cimbálová muzika Modruša, a young cimbalom band from Moravský Žižkov that plays folk music at public events, parties, corporate events and weddings. It introduces the band and its members and lets visitors send booking inquiries.",
       "An inquiry from the form goes to Resend, an email service, which delivers it to the band's inbox.",
       "I handled the communication, development and operations on my own, and built the site with coding agents.",
     ],
     year: 2026,
-    role: "Client work - solo communication, development and operations",
+    role: "Website for my band - solo communication, development and operations",
     frontend: "React (Next.js)",
     backend: "Next.js + Resend",
-    tags: ["Client work", "Next.js", "Resend"],
+    tags: ["For my band", "Next.js", "Resend"],
     links: [{ label: "Live site", url: "https://modrusa.cz" }],
     status: "live",
   },

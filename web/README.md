@@ -37,6 +37,9 @@ contact) and a detail page per project, and reads all of its content from the
   and picture ([`project-card.scss`](./src/app/shared/project-card.scss),
   [`project-art.ts`](./src/app/shared/project-art.ts)); the caption looks like the rest of the
   site. A project without a plate of its own gets a plain one.
+- **Pages are laid out in two columns** from 56rem up (`.columns`): names and headings on the left,
+  what they introduce on the right. The space between list items and between sections comes from
+  `--space-items` and `--space-sections`.
 - **The theme follows the OS** until the visitor uses the toggle; the choice is saved in
   `localStorage`. [`ThemeService`](./src/app/core/theme.ts) applies it, and an inline script in
   [`index.html`](./src/index.html) applies the same logic before Angular boots, so the page never

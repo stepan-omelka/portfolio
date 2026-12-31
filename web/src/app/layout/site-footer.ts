@@ -21,7 +21,7 @@ import { PortfolioContent } from '../core/portfolio-content';
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 0.5rem 2rem;
-      padding-block: 2rem;
+      padding-block: 3rem;
       color: var(--muted);
     }
   `,
