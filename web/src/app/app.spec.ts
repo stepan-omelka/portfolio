@@ -32,7 +32,7 @@ describe('App', () => {
     await fixture.whenStable();
 
     const el = fixture.nativeElement as HTMLElement;
-    expect(el.querySelector('.brand')?.textContent?.trim()).toBe('Test Person');
+    expect(el.querySelector('.brand-name')?.textContent?.trim()).toBe('Test Person');
     expect(el.querySelector('.skip-link')).not.toBeNull();
   });
 
@@ -47,6 +47,6 @@ describe('App', () => {
 
     const el = fixture.nativeElement as HTMLElement;
     expect(TestBed.inject(PortfolioContent).hasError()).toBe(true);
-    expect(el.querySelector('.brand')?.textContent?.trim()).toBe('Portfolio');
+    expect(el.querySelector('.brand-name')?.textContent?.trim()).toBe('Portfolio');
   });
 });

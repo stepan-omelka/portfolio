@@ -63,7 +63,7 @@ export interface Profile {
   intro: string;
   /** Paragraphs shown in the About section. */
   about: string[];
-  /** Shown as columns under the About text. */
+  /** Shown under the About text, each group as a comma-separated line. */
   skills: SkillGroup[];
   /** Shown in the Professional work section in this order; an empty list hides the section. */
   clientWork: ClientProject[];
@@ -92,7 +92,7 @@ export const profile: Profile = {
     },
     {
       label: "Agentic development",
-      items: ["Claude Code", "MCP servers", "Reviewing AI-generated code"],
+      items: ["Claude Code", "MCP servers", "reviewing AI-generated code"],
     },
     {
       label: "Backend (learning)",

@@ -15,12 +15,14 @@
 }
 
 .word {
-  display: flex;
-  align-items: baseline;
-  // The lettering differs in height; a fixed line keeps the page still when a letter changes.
   height: 1.12em;
   line-height: 1.12;
   white-space: nowrap;
+
+  // Out of the line's height, so that the baseline stays put whatever a letter changes to.
+  span {
+    line-height: 0;
+  }
 }
 
 .pocmarano {

@@ -86,16 +86,23 @@ describe('Home professional work section', () => {
     expect(item?.querySelector('h3')?.textContent).toBe('Weather forecast editor');
     expect(item?.textContent).toContain('2026');
     expect(item?.textContent).toContain('Frontend');
-    expect([...(item?.querySelectorAll('.tags li') ?? [])].map((li) => li.textContent)).toEqual([
+    expect([...(item?.querySelectorAll('.tags-inline li') ?? [])].map((li) => li.textContent)).toEqual([
       'SvelteKit',
       'GraphQL',
     ]);
+  });
+
+  it('comes after the projects', async () => {
+    const page = await render({ ...profile, clientWork: [forecastEditor] });
+
+    const headings = [...page.querySelectorAll('h2')].map((h2) => h2.textContent);
+    expect(headings).toEqual(['Projects', 'Professional work', 'About', 'Contact']);
   });
 
   it('hides the section when there is no client work', async () => {
     const page = await render(profile);
 
     expect(page.querySelector('[aria-labelledby="professional-title"]')).toBeNull();
-    expect(page.querySelector('#work #projects')).not.toBeNull();
+    expect(page.querySelector('#projects')).not.toBeNull();
   });
 });
