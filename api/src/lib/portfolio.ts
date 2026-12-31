@@ -152,7 +152,11 @@ export const profile: Profile = {
       name: "Python",
       note: "My first language. When I need a script, I reach for it.",
     },
-    { slug: "typescript", name: "TypeScript", note: "It works. The types disagree." },
+    {
+      slug: "typescript",
+      name: "TypeScript",
+      note: "The language I use most, at FlowUp and in my own projects.",
+    },
     { slug: "angular", name: "Angular", note: null },
     { slug: "rxjs", name: "RxJS", note: "State management." },
     { slug: "claude-code", name: "Claude Code", note: null },
