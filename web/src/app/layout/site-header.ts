@@ -93,6 +93,8 @@ import { ThemeToggle } from './theme-toggle';
     }
 
     nav a {
+      display: block;
+      padding-block: 0.625rem;
       font-size: clamp(0.875rem, 4.2vw, 1.0625rem);
       color: var(--muted);
       text-decoration: none;

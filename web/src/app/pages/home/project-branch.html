@@ -1,8 +1,12 @@
 <article>
   <app-graph-lane lane="branch" />
-  <div class="dots" aria-hidden="true">
-    @for (dot of dots(); track dot.id) {
-      <i [style.top]="dot.top" [style.--column]="dot.column" [style.--line]="dot.line"></i>
+  <div class="commits" aria-hidden="true">
+    @for (day of days(); track day.date) {
+      <div class="day">
+        @for (dot of day.dots; track dot) {
+          <i></i>
+        }
+      </div>
     }
   </div>
 
@@ -67,7 +71,7 @@
     </h3>
     <p>{{ project().tagline }}</p>
     @if (project().commits.length) {
-      <p class="commits">{{ dots().length }} commits</p>
+      <p class="count">{{ commitCount() }} commits</p>
     }
     @if (project().tags.length) {
       <ul class="tags-inline muted" aria-label="Tags">

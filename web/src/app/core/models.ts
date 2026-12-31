@@ -40,6 +40,8 @@ export interface ClientProject {
 
 export interface Milestone {
   title: string;
+  note: string | null;
+  credit: Link | null;
   drawing: string;
 }
 

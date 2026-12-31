@@ -64,6 +64,10 @@ export interface ClientProject {
 /** A point on the graph from before the projects. */
 export interface Milestone {
   title: string;
+  /** One more line under the title. */
+  note: string | null;
+  /** Names the author and license of a picture that isn't mine. */
+  credit: Link | null;
   /** File name of its picture in `web/public/drawings/`. */
   drawing: string;
 }
@@ -134,9 +138,22 @@ export const profile: Profile = {
   milestones: [
     {
       title: "Bachelor's degree in programming, Masaryk University",
+      note: null,
+      credit: null,
       drawing: "degree.svg",
     },
-    { title: "Where it started: my own osu! in Python", drawing: "osu-clone.svg" },
+    {
+      title: "Successful solver of KSI, an informatics seminar for high schoolers",
+      note: "That got me into the Faculty of Informatics.",
+      credit: { label: "Pictures by KSI, CC BY-NC 4.0", url: "https://ksi.fi.muni.cz" },
+      drawing: "ksi.webp",
+    },
+    {
+      title: "Where it started: my own osu! in Python",
+      note: null,
+      credit: null,
+      drawing: "osu-clone.svg",
+    },
   ],
   email: "stepomelka@gmail.com",
   phone: "+420 601 326 874",

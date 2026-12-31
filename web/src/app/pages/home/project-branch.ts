@@ -3,13 +3,6 @@ import { RouterLink } from '@angular/router';
 import { Project, STATUS_LABELS } from '../../core/models';
 import { GraphLane } from './graph-lane';
 
-/** How many commits of one day fit side by side before the next line starts. */
-const DOTS_PER_LINE = 9;
-
-/** Where the first and the last day lie on the straight part of the branch, in percent. */
-const NEWEST = 16;
-const OLDEST = 84;
-
 /** A project as a branch of the graph: a dot for every commit, the running app and its links. */
 @Component({
   selector: 'app-project-branch',
@@ -21,18 +14,15 @@ const OLDEST = 84;
 export class ProjectBranch {
   readonly project = input.required<Project>();
 
-  protected readonly dots = computed(() => {
-    const days = [...this.project().commits].reverse();
-    const step = days.length > 1 ? (OLDEST - NEWEST) / (days.length - 1) : 0;
-    return days.flatMap(({ date, count }, day) =>
-      Array.from({ length: count }, (_, i) => ({
-        id: `${date}/${i}`,
-        top: `${NEWEST + step * day}%`,
-        column: i % DOTS_PER_LINE,
-        line: Math.floor(i / DOTS_PER_LINE),
-      })),
-    );
-  });
+  /** Newest first, as the graph runs down into the past. */
+  protected readonly days = computed(() =>
+    [...this.project().commits]
+      .reverse()
+      .map(({ date, count }) => ({ date, dots: Array.from({ length: count }, (_, i) => i) })),
+  );
+  protected readonly commitCount = computed(() =>
+    this.project().commits.reduce((sum, { count }) => sum + count, 0),
+  );
 
   /** Being live is the rule, so only the exceptions say so. */
   protected readonly statusNote = computed(() => {

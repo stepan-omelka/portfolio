@@ -37,9 +37,9 @@ describe('ProjectBranch', () => {
   it('draws a dot for every commit, the newest day on top', () => {
     const el = render();
 
-    const tops = [...el.querySelectorAll<HTMLElement>('.dots i')].map((dot) => dot.style.top);
-    expect(tops).toEqual(['16%', ...Array<string>(11).fill('84%')]);
-    expect(el.querySelector('.commits')?.textContent).toBe('12 commits');
+    const days = [...el.querySelectorAll('.day')].map((day) => day.querySelectorAll('i').length);
+    expect(days).toEqual([1, 11]);
+    expect(el.querySelector('.count')?.textContent).toBe('12 commits');
   });
 
   it('says that a project is not there yet, and counts no commits', () => {
