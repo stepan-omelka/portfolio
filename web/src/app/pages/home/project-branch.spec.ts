@@ -39,14 +39,13 @@ describe('ProjectBranch', () => {
 
     const days = [...el.querySelectorAll('.day')].map((day) => day.querySelectorAll('i').length);
     expect(days).toEqual([1, 11]);
-    expect(el.querySelector('.count')?.textContent).toBe('12 commits');
   });
 
-  it('says that a project is not there yet, and counts no commits', () => {
+  it('says that a project is not there yet, and draws no dots', () => {
     const el = render({ status: 'placeholder', commits: [] });
 
     expect(el.textContent).toContain('Coming soon');
-    expect(el.textContent).not.toContain('commits');
+    expect(el.querySelector('.day')).toBeNull();
   });
 
   it('shows the screen of a project that has one', () => {

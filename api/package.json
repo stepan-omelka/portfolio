@@ -8,7 +8,6 @@
     "dev": "nest start --watch",
     "build": "nest build",
     "build:site": "npm --prefix ../web run build && node scripts/copy-web.mjs && nest build && node dist/prerender.js",
-    "count-commits": "node scripts/count-commits.mjs",
     "start": "node dist/main.js",
     "lint": "eslint",
     "test": "vitest run"

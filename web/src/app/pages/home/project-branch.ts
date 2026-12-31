@@ -20,9 +20,6 @@ export class ProjectBranch {
       .reverse()
       .map(({ date, count }) => ({ date, dots: Array.from({ length: count }, (_, i) => i) })),
   );
-  protected readonly commitCount = computed(() =>
-    this.project().commits.reduce((sum, { count }) => sum + count, 0),
-  );
 
   /** Being live is the rule, so only the exceptions say so. */
   protected readonly statusNote = computed(() => {

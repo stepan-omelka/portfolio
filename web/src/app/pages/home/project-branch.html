@@ -70,9 +70,6 @@
       <a [routerLink]="['/projects', project().slug]">{{ project().title }}</a>
     </h3>
     <p>{{ project().tagline }}</p>
-    @if (project().commits.length) {
-      <p class="count">{{ commitCount() }} commits</p>
-    }
     @if (project().tags.length) {
       <ul class="tags-inline muted" aria-label="Tags">
         @for (tag of project().tags; track $index) {
