@@ -5,12 +5,11 @@
     <h1 id="hero-title">{{ content.name() }}</h1>
     @if (p) {
       <p>{{ p.intro }}</p>
-      <p>
-        This is my history. Every small dot is a real commit, counted on
-        {{ p.commitsCountedOn | date: 'd MMMM y' }}. Coding agents write the code, I steer and
-        review.
-      </p>
     }
+    <p>
+      This is my history. Every small dot is a real commit. Coding agents write the code, I steer
+      and review.
+    </p>
   </section>
 
   @if (content.hasError()) {

@@ -9,7 +9,6 @@ const profile: Profile = {
   name: 'Test Person',
   role: 'Developer',
   intro: '',
-  commitsCountedOn: '2026-12-31',
   employer: '',
   clientWorkIntro: '',
   clientWork: [],
@@ -53,7 +52,7 @@ describe('Home contact section', () => {
 });
 
 describe('Home introduction', () => {
-  it('says what I am looking for and how old the commit counts are', async () => {
+  it('says what I am looking for', async () => {
     TestBed.configureTestingModule({
       providers: [provideRouter([]), provideHttpClient(), provideHttpClientTesting()],
     });
@@ -69,7 +68,6 @@ describe('Home introduction', () => {
 
     const hero = fixture.nativeElement.querySelector('.hero') as HTMLElement;
     expect(hero.textContent).toContain('Looking for a role.');
-    expect(hero.textContent).toContain('31 December 2026');
   });
 });
 

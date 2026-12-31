@@ -1,4 +1,4 @@
-import { DatePipe, ViewportScroller } from '@angular/common';
+import { ViewportScroller } from '@angular/common';
 import {
   afterNextRender,
   Component,
@@ -16,7 +16,7 @@ import { ProjectBranch } from './project-branch';
 
 @Component({
   selector: 'app-home',
-  imports: [ContactForm, DatePipe, GraphLane, ProjectBranch],
+  imports: [ContactForm, GraphLane, ProjectBranch],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })
