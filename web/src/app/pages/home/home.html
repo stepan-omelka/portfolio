@@ -64,7 +64,9 @@
               />
               <div>
                 <h3>{{ item.title }}</h3>
-                <p class="muted">{{ item.contribution }}, {{ item.period }}</p>
+                <p class="muted">
+                  {{ item.contribution }}, <span class="period">{{ item.period }}</span>
+                </p>
               </div>
             </li>
           }
@@ -85,7 +87,19 @@
               alt=""
               loading="lazy"
             />
-            <p>{{ milestone.title }}</p>
+            <div>
+              <h3>{{ milestone.title }}</h3>
+              @if (milestone.note; as note) {
+                <p>{{ note }}</p>
+              }
+              @if (milestone.credit; as credit) {
+                <p class="credit muted">
+                  <a [href]="credit.url" target="_blank" rel="noopener noreferrer"
+                    >{{ credit.label }}<span class="visually-hidden"> (opens in a new tab)</span></a
+                  >
+                </p>
+              }
+            </div>
           </div>
         }
       </section>

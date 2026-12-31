@@ -111,7 +111,7 @@ describe('Home experience section', () => {
       ...profile,
       employer: 'Acme',
       clientWork: [forecastEditor],
-      milestones: [{ title: 'First game', drawing: 'game.svg' }],
+      milestones: [{ title: 'First game', note: null, credit: null, drawing: 'game.svg' }],
     });
 
     const headings = [...page.querySelectorAll('h2')].map((h2) => h2.textContent);

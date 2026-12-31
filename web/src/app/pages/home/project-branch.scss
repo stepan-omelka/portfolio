@@ -20,28 +20,39 @@ article {
 
 // ---------- Commits ----------
 
-.dots {
+.commits {
+  --dot: 0.75rem;
+  --space: 0.17rem;
+  --dots-per-line: 9;
+
   position: absolute;
-  inset: 0 auto 0 0;
-  width: var(--graph-width);
+  // The straight part of the branch, with the first dot of each line on it.
+  inset-block: 15%;
+  left: calc(var(--graph-width) * 0.472 - var(--dot) / 2);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: calc((var(--dot) + var(--space)) * var(--dots-per-line));
 
-  i {
-    position: absolute;
-    left: calc(47.2% + var(--column) * 0.92rem);
-    width: 0.75rem;
-    height: 0.75rem;
-    border: 3px solid var(--branch);
-    border-radius: 50%;
-    background: var(--bg);
-    transform: translate(-50%, calc(-50% + var(--line) * 0.875rem));
-
-    @media (max-width: 53.75rem) {
-      left: calc(47.2% + var(--column) * 0.25rem);
-      width: 0.5rem;
-      height: 0.5rem;
-      border-width: 2px;
-    }
+  @media (max-width: 53.75rem) {
+    --dot: 0.4375rem;
+    --space: 0.125rem;
+    --dots-per-line: 4;
   }
+}
+
+.day {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space);
+}
+
+i {
+  width: var(--dot);
+  height: var(--dot);
+  border: calc(var(--dot) / 4) solid var(--branch);
+  border-radius: 50%;
+  background: var(--bg);
 }
 
 // ---------- The running app ----------
@@ -128,7 +139,7 @@ h3 {
   }
 }
 
-.commits {
+.count {
   font-weight: 800;
 }
 
@@ -162,6 +173,15 @@ h3 {
 
   .screen {
     background: #234740;
+  }
+
+  // The route stays clear of the phone on a narrow screen.
+  img {
+    object-position: right;
+  }
+
+  .phone {
+    object-position: top;
   }
 
   h3 {
