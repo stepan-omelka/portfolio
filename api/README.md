@@ -36,13 +36,18 @@ files. Vercel serves those next to the API - see [_Architecture_](../ARCHITECTUR
   | [`vercel.ts`](./src/vercel.ts)       | the Vercel Function        | hands Vercel the Express app under Nest, with no port |
   | [`prerender.ts`](./src/prerender.ts) | `npm run build:site`       | writes pages and content files to `public/` and exits |
 
-- **On Vercel** ([`vercel.json`](./vercel.json)) the project is a static site plus one function,
+- **On Vercel** ([`vercel.json`](./vercel.json)) the project is a static site plus a function,
   not a framework preset: Vercel's NestJS preset serves no static files. `public/` is the output
   directory, served by the CDN, and a file there always wins over a rewrite.
   [`api/index.js`](./api/index.js) is the function: Vercel makes one of every file in an `api/`
   folder, and a rewrite sends every `/api/*` request that has no file to it - the contact form,
   an unknown slug or endpoint. Any other path that isn't a file gets `index.html`, so the Angular
   router handles deep links after a refresh.
+- **A second function** ([`wake-dovolena.ts`](./src/wake-dovolena.ts)) has nothing to do with the
+  site: cron jobs in `vercel.json` call it to wake the holiday planner, which sleeps on Render at
+  night. Vercel's schedules are in UTC and the Hobby plan runs them at any time within the hour,
+  so the job at 5:00 covers 7:00-8:00 in Prague in summer and the one at 6:00 the same hour in
+  winter.
 - **The site build:** `npm run build:site` builds `web`, copies the result into `public/`
   ([`copy-web.mjs`](./scripts/copy-web.mjs)), compiles this app into `dist/` and runs
   `dist/prerender.js`. `public/` and `dist/` are git-ignored and ignored by ESLint.

@@ -6,6 +6,11 @@
   "outputDirectory": "public",
   "cleanUrls": true,
   "trailingSlash": false,
+  "functions": { "api/wake-dovolena.js": { "maxDuration": 120 } },
+  "crons": [
+    { "path": "/api/wake-dovolena", "schedule": "0 5 * * *" },
+    { "path": "/api/wake-dovolena", "schedule": "0 6 * * *" }
+  ],
   "rewrites": [
     { "source": "/api/profile", "destination": "/api/profile.json" },
     { "source": "/api/projects", "destination": "/api/projects.json" },
