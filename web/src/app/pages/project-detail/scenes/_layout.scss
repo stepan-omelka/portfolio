@@ -2,10 +2,6 @@
 @mixin scene {
   display: block;
   padding-block: 5.25rem 3.5rem;
-
-  @media (min-width: 56rem) {
-    padding-block: 7rem 5.5rem;
-  }
 }
 
 @mixin split {
@@ -19,7 +15,7 @@
 
   @media (min-width: 56rem) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 4rem;
+    gap: 3rem;
   }
 }
 

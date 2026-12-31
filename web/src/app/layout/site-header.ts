@@ -47,7 +47,7 @@ import { ThemeToggle } from './theme-toggle';
     .bar {
       display: flex;
       align-items: center;
-      gap: 2rem;
+      gap: 1rem;
       height: var(--header-height);
     }
 
@@ -87,7 +87,7 @@ import { ThemeToggle } from './theme-toggle';
 
     ul {
       display: flex;
-      gap: clamp(0.625rem, 3.5vw, 2.25rem);
+      gap: clamp(0.625rem, 3.5vw, 1.75rem);
       margin: 0;
       padding: 0;
       list-style: none;

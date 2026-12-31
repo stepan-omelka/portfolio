@@ -35,7 +35,7 @@ import { ThemeService } from '../core/theme';
       height: 2.5rem;
       padding: 0;
       border: 1px solid var(--border);
-      border-radius: 999px;
+      border-radius: var(--radius);
       background: var(--card);
       color: var(--accent-text);
       cursor: pointer;
