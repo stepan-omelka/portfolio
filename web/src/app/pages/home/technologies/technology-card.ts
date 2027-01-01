@@ -57,17 +57,6 @@ import { TypescriptScene } from './typescript-scene';
       border-radius: var(--radius);
     }
 
-    // The widest card: its color fills the row, the drawing keeps a readable size.
-    :host([data-scene='claude-code']) .scene {
-      background: #ffe08a;
-
-      > * {
-        display: block;
-        max-width: 42rem;
-        margin-inline: auto;
-      }
-    }
-
     h3 {
       margin-top: 0.875rem;
       font-size: 1.5rem;

@@ -32,7 +32,7 @@ describe('TechnologyCard', () => {
     async (slug) => {
       const { card } = await render({ slug, name: 'Name', note: null });
 
-      expect(card.querySelector('svg[role="img"]')?.getAttribute('aria-label')).toBeTruthy();
+      expect(card.querySelector('[role="img"]')?.getAttribute('aria-label')).toBeTruthy();
       expect(card.querySelector('p')).toBeNull();
     },
   );
