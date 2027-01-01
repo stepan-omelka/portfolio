@@ -44,10 +44,9 @@ files. Vercel serves those next to the API - see [_Architecture_](../ARCHITECTUR
   an unknown slug or endpoint. Any other path that isn't a file gets `index.html`, so the Angular
   router handles deep links after a refresh.
 - **A second function** ([`wake-dovolena.ts`](./src/wake-dovolena.ts)) has nothing to do with the
-  site: cron jobs in `vercel.json` call it to wake the holiday planner, which sleeps on Render at
-  night. Vercel's schedules are in UTC and the Hobby plan runs them at any time within the hour,
-  so the job at 5:00 covers 7:00-8:00 in Prague in summer and the one at 6:00 the same hour in
-  winter.
+  site: cron jobs in `vercel.json` call it four times a day, in case the holiday planner, which keeps
+  itself awake on Render, has fallen asleep. They are four jobs because the Hobby plan runs each at
+  most once a day, at any time within the hour.
 - **The site build:** `npm run build:site` builds `web`, copies the result into `public/`
   ([`copy-web.mjs`](./scripts/copy-web.mjs)), compiles this app into `dist/` and runs
   `dist/prerender.js`. `public/` and `dist/` are git-ignored and ignored by ESLint.

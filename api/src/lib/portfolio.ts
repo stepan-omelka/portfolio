@@ -241,9 +241,9 @@ const featuredProjects: Project[] = [
     summary:
       "Browser rhythm game inspired by osu!, entirely vibe coded. I'd like to add maps for songs I composed myself.",
     description: [
-      "Hit circles as their approach ring closes, follow sliders and spin spinners to the rhythm of the song. The game has a leaderboard and, for now, generated placeholder maps. The plan is to build my own maps for songs I composed myself.",
+      "Hit circles as their approach ring closes, follow sliders and spin spinners to the rhythm of the song. For now it has generated placeholder maps. The plan is to build my own maps for songs I composed myself.",
       "The game is entirely vibe coded: the idea is mine, the code was written by Claude Code.",
-      "It runs on a free server, so the first visit after a quiet spell takes a minute or two while the server starts.",
+      "The live version runs entirely in your browser and keeps your scores there. The Spring Boot server, which checks every play for a shared leaderboard, is in the source code.",
     ],
     year: 2026,
     role: "Personal project, vibe coded",
@@ -251,7 +251,7 @@ const featuredProjects: Project[] = [
     backend: "Spring Boot",
     tags: ["Vibe coded", "Angular", "Spring Boot"],
     links: [
-      { label: "Play it", url: "https://tapwave.onrender.com" },
+      { label: "Play it", url: "https://tapwave-game.onrender.com" },
       { label: "Source code", url: "https://github.com/stepan-omelka/tapwave" },
     ],
     status: "live",
