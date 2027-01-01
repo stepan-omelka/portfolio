@@ -2,9 +2,9 @@ import { Component, input } from '@angular/core';
 
 /**
  * `top` and `last` start and end the main line, `plain` is the line without a node; a `branch` leaves
- * it and comes back.
+ * it and comes back, an `open-branch` only leaves.
  */
-export type Lane = 'top' | 'main' | 'plain' | 'last' | 'branch' | 'long-branch';
+export type Lane = 'top' | 'main' | 'plain' | 'last' | 'branch' | 'open-branch';
 
 /** The lines of a Git graph next to one row of the home page, in the row's `--branch` color. */
 @Component({
@@ -23,15 +23,18 @@ export type Lane = 'top' | 'main' | 'plain' | 'last' | 'branch' | 'long-branch';
           <path class="main" d="M12.8 0V100" />
         }
       }
-      @switch (lane()) {
-        @case ('branch') {
-          <path class="branch" d="M12.8 100C12.8 92 47.2 96 47.2 86V14C47.2 4 12.8 8 12.8 0" />
-        }
-        @case ('long-branch') {
-          <path class="branch" d="M12.8 100C12.8 97 47.2 98 47.2 95V5C47.2 2 12.8 3 12.8 0" />
-        }
-      }
     </svg>
+    @if (lane() === 'branch' || lane() === 'open-branch') {
+      @if (lane() === 'branch') {
+        <svg class="bend" viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path class="branch" d="M47.2 100C47.2 29 12.8 57 12.8 0" />
+        </svg>
+      }
+      <span class="straight" [class.open]="lane() === 'open-branch'"></span>
+      <svg class="bend end" viewBox="0 0 100 100" preserveAspectRatio="none">
+        <path class="branch" d="M12.8 100C12.8 43 47.2 71 47.2 0" />
+      </svg>
+    }
     @switch (lane()) {
       @case ('top') {
         <span class="node head"></span>
@@ -71,6 +74,32 @@ export type Lane = 'top' | 'main' | 'plain' | 'last' | 'branch' | 'long-branch';
 
     .branch {
       stroke: var(--branch);
+    }
+
+    .bend {
+      position: absolute;
+      top: 0;
+      height: var(--graph-bend);
+
+      &.end {
+        top: auto;
+        bottom: -1px;
+      }
+    }
+
+    .straight {
+      position: absolute;
+      // Overlaps the bends, for the same reason.
+      inset-block: calc(var(--graph-bend) - 1px);
+      left: 47.2%;
+      width: 8px;
+      background: var(--branch);
+      transform: translateX(-50%);
+
+      &.open {
+        top: 0;
+        mask-image: linear-gradient(transparent, #000 var(--graph-bend));
+      }
     }
 
     .node {

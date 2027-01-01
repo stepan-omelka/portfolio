@@ -7,8 +7,8 @@
       <p>{{ p.intro }}</p>
     }
     <p>
-      This is my history. Every small dot is a real commit. Coding agents write the code, I steer
-      and review.
+      This is my history as a Git graph, every project on its own branch. Coding agents write the
+      code, I steer and review.
     </p>
   </section>
 
@@ -49,7 +49,7 @@
         tabindex="-1"
         aria-labelledby="experience-title"
       >
-        <app-graph-lane lane="long-branch" />
+        <app-graph-lane lane="branch" />
         <h2 id="experience-title">{{ p.employer }}</h2>
         <p>{{ p.clientWorkIntro }}</p>
         <ol>

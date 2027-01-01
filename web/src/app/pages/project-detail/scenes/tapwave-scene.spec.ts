@@ -15,7 +15,8 @@ const project: Project = {
   tags: [],
   links: [],
   status: 'live',
-  commits: [],
+  milestones: [],
+  ongoing: false,
 };
 
 const FIRST_CIRCLE_DUE = 1040;

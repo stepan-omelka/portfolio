@@ -1,14 +1,5 @@
 <article>
-  <app-graph-lane lane="branch" />
-  <div class="commits" aria-hidden="true">
-    @for (day of days(); track day.date) {
-      <div class="day">
-        @for (dot of day.dots; track dot) {
-          <i></i>
-        }
-      </div>
-    }
-  </div>
+  <app-graph-lane [lane]="project().ongoing ? 'open-branch' : 'branch'" />
 
   <div class="screen">
     @switch (project().slug) {
@@ -96,4 +87,17 @@
       </li>
     </ul>
   </div>
+
+  @if (project().milestones.length) {
+    <ol class="milestones" aria-label="Milestones, newest first">
+      @if (project().ongoing) {
+        <li><span class="muted">Now</span> Still building</li>
+      }
+      @for (milestone of project().milestones; track milestone.title) {
+        <li>
+          <span class="muted">{{ milestone.period }}</span> {{ milestone.title }}
+        </li>
+      }
+    </ol>
+  }
 </article>

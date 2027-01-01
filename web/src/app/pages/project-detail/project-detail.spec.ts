@@ -18,7 +18,8 @@ const project: Project = {
   tags: [],
   links: [{ label: 'Live site', url: 'https://example.com' }],
   status: 'live',
-  commits: [],
+  milestones: [],
+  ongoing: false,
 };
 
 describe('ProjectDetail', () => {
