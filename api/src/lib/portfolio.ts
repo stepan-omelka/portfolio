@@ -158,7 +158,11 @@ export const profile: Profile = {
     },
     { slug: "angular", name: "Angular", note: null },
     { slug: "rxjs", name: "RxJS", note: "State management." },
-    { slug: "claude-code", name: "Claude Code", note: null },
+    {
+      slug: "claude-code",
+      name: "Claude Code",
+      note: "My brief, the seven designs of this page it got me, and the one I picked.",
+    },
   ],
   milestones: [
     {

@@ -34,7 +34,8 @@ contact) and a detail page per project, and reads all of its content from the
   while I'm still building it. FlowUp is a branch too, with a dot for every client project.
 - **Pictures tell the story, words stay short.** The screens of the running apps are in
   [`public/screens/`](./public/screens), the drawings in [`public/drawings/`](./public/drawings).
-  A client's product is only ever drawn. A project without a screen or a colour still gets a branch.
+  [`public/designs/`](./public/designs) has the designs this page could have had, for the Claude
+  Code card. A client's product is only ever drawn. A project without a screen or a colour still gets a branch.
 - **A technology is a card with an animated drawing**, one component each in
   [`technologies/`](./src/app/pages/home/technologies). The base styles draw the still picture that
   visitors with reduced motion see, so it must make sense without the animation.
