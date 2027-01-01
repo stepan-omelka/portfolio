@@ -15,16 +15,22 @@
         />
       }
       @case ('tapwave') {
-        <picture>
-          <source media="(prefers-reduced-motion: reduce)" srcset="/screens/tapwave-still.webp" />
-          <img
-            src="/screens/tapwave.webp"
-            width="720"
-            height="450"
-            alt="Tapwave being played"
-            loading="lazy"
+        <video
+          poster="/screens/tapwave-still.webp"
+          width="1280"
+          height="800"
+          aria-label="Tapwave being played"
+          autoplay
+          loop
+          playsinline
+          [muted]="true"
+        >
+          <source
+            src="/screens/tapwave.mp4"
+            type="video/mp4"
+            media="(prefers-reduced-motion: no-preference)"
           />
-        </picture>
+        </video>
       }
       @case ('pocmarano') {
         <img

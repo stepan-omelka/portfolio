@@ -65,6 +65,13 @@ describe('ProjectBranch', () => {
     expect(render().querySelector('.screen img')).toBeNull();
   });
 
+  it('mutes the video, as browsers only autoplay silent ones', () => {
+    const video = render({ slug: 'tapwave' }).querySelector('video');
+
+    expect(video?.muted).toBe(true);
+    expect(video?.autoplay).toBe(true);
+  });
+
   it('names the project in every link', () => {
     const el = render({ links: [{ label: 'Live site', url: 'https://example.com' }] });
 
