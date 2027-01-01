@@ -184,7 +184,8 @@ li {
 // Wide screens are shown whole.
 :host([data-world='tapwave']),
 :host([data-world='pocmarano']),
-:host([data-world='modrusa']) {
+:host([data-world='modrusa']),
+:host([data-world='agedate']) {
   .screen {
     height: auto;
   }
@@ -263,10 +264,6 @@ li {
 
 :host([data-world='agedate']) {
   --branch: light-dark(#db2777, #ff62a9);
-
-  img {
-    object-position: 50% 38%;
-  }
 
   h3 {
     font:

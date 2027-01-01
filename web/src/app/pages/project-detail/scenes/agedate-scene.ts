@@ -14,7 +14,7 @@ import { ProjectIntro } from '../project-intro';
           src="/scenes/agedate-story.webp"
           width="720"
           height="1280"
-          alt="Story image from Agedate: my dating range, min 19.5, max 36, half your age plus seven"
+          alt="Story image from Agedate: the verdict on 34 and 20, the group chat knows"
         />
       </div>
     </div>
