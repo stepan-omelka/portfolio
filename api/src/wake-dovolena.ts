@@ -2,7 +2,7 @@ import type { ServerResponse } from "node:http";
 
 const LIVENESS = "https://dovolena.onrender.com/actuator/health/liveness";
 
-/** Wakes the holiday planner if Render's free plan has put it to sleep; it normally stays up by itself. */
+/** Wakes Hollydays, the holiday planner, if Render's free plan has put it to sleep; it normally stays up by itself. */
 export default async function wakeDovolena(_request: unknown, response: ServerResponse) {
   const status = await requestLiveness();
   response.statusCode = status === 200 ? 200 : 502;

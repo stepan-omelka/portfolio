@@ -4,7 +4,7 @@ import { DovolenaScene } from './dovolena-scene';
 
 const project: Project = {
   slug: 'dovolena',
-  title: 'Holiday planner',
+  title: 'Hollydays',
   tagline: '',
   summary: 'A trip planner.',
   description: [],
