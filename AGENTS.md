@@ -25,6 +25,7 @@
 - **`profile.email` must stay the Resend account's own address** (`stepomelka@gmail.com`). The contact form sends from Resend's shared `onboarding@resend.dev`, which only delivers to that address; a different `profile.email` makes every message fail with `send-failed`.
 - **`api/public/` is generated** - `npm run build` copies the Angular build into it. It is git-ignored; edit [`web/`](./web/README.md) instead.
 - **`api/api/index.js` must stay where it is.** Vercel's Root Directory is `api` (a dashboard setting), and Vercel only turns the files in that root's own `api/` folder into functions - hence the doubled path. Moving or renaming it takes `/api/*` offline, while the build still passes.
+- **`api/package.json` overrides `minimatch`** for `@nestjs/cli`, which pins 11.0.10 exactly, a version with denial-of-service advisories ([GHSA-p9q2-3w37-w9wr](https://github.com/advisories/GHSA-p9q2-3w37-w9wr), fixed in 11.0.25). Drop the override once the CLI pins a fixed version.
 - **Don't run Prettier over a whole folder.** Only `web/` has a Prettier config, and not every file in it matches yet, so a folder-wide run rewrites files you never touched. Format only the files you change.
 
 ## Changing the code
