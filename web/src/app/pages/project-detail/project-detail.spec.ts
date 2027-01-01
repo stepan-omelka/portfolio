@@ -49,10 +49,10 @@ describe('ProjectDetail', () => {
 
   it('opens a project that has a scene with that scene', async () => {
     const { fixture, request, el } = setup('dovolena');
-    request.flush({ ...project, slug: 'dovolena', title: 'Holiday planner', links: [] });
+    request.flush({ ...project, slug: 'dovolena', title: 'Hollydays', links: [] });
     await fixture.whenStable();
 
-    expect(el.querySelector('app-dovolena-scene h1')?.textContent?.trim()).toBe('Holiday planner');
+    expect(el.querySelector('app-dovolena-scene h1')?.textContent?.trim()).toBe('Hollydays');
     expect(el.querySelector('.facts')?.textContent).toContain('Spring Boot');
   });
 

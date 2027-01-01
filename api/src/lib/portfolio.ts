@@ -211,7 +211,7 @@ export const profile: Profile = {
 const featuredProjects: Project[] = [
   {
     slug: "dovolena",
-    title: "Holiday planner",
+    title: "Hollydays",
     tagline: "Paste a map link, get a trip. Claude can edit it too.",
     summary:
       "Trip web app with routes, bookings and a budget, which Claude can edit too, through MCP.",

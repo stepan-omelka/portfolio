@@ -7,7 +7,7 @@ const get = () => request(createServer(wakeDovolena)).get("/");
 
 afterEach(() => vi.unstubAllGlobals());
 
-describe("the backup wake-up of the holiday planner", () => {
+describe("the backup wake-up of Hollydays", () => {
   it("requests the health check that leaves the planner's database asleep", async () => {
     const fetchStub = vi.fn(async () => new Response(null, { status: 200 }));
     vi.stubGlobal("fetch", fetchStub);
