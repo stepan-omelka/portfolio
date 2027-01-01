@@ -312,12 +312,13 @@ const featuredProjects: Project[] = [
   {
     slug: "agedate",
     title: "Agedate",
-    tagline: "Half your age plus seven, as an image for your story.",
+    tagline: "Is your age gap OK? Half your age plus seven decides.",
     summary:
-      "Meme app - a dating-range calculator (half your age plus seven) that turns your result into an image for your story.",
+      "Meme app - judges an age gap by the half-your-age-plus-seven rule, makes an image for your story and has a game.",
     description: [
-      "Enter your age and Agedate shows your socially acceptable dating range by the half-your-age-plus-seven rule, then turns it into an image to post on an Instagram or Facebook story.",
-      "It began as a small Angular app. Coding agents then rebuilt it with a NestJS backend that draws the image.",
+      "Agedate knows one rule: the younger one should be at least half the older one's age plus seven. Enter your age for your range, or two ages for a verdict on the couple, then post it as an image on an Instagram or Facebook story.",
+      "There is also a game against the clock: two ages, pass or yikes?",
+      "It began as a small Angular app. Coding agents then rebuilt it with a NestJS backend that draws the image of your range.",
     ],
     year: 2026,
     role: "Personal project, built with coding agents",
@@ -330,6 +331,7 @@ const featuredProjects: Project[] = [
     ],
     status: "live",
     milestones: [
+      { period: "Jan 2027", title: "Verdicts and a game" },
       { period: "Nov 2026", title: "Rebuilt with a backend" },
       { period: "Jan 2026", title: "First version" },
     ],
