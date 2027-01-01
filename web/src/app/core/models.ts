@@ -9,9 +9,9 @@ export interface Link {
   url: string;
 }
 
-export interface CommitDay {
-  date: string;
-  count: number;
+export interface ProjectMilestone {
+  period: string;
+  title: string;
 }
 
 export interface Project {
@@ -27,7 +27,8 @@ export interface Project {
   tags: string[];
   links: Link[];
   status: ProjectStatus;
-  commits: CommitDay[];
+  milestones: ProjectMilestone[];
+  ongoing: boolean;
 }
 
 /** Kept unnamed: never the product's or the client's name. */

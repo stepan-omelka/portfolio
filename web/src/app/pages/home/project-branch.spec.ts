@@ -16,10 +16,11 @@ const project: Project = {
   tags: ['Angular', 'Angular'],
   links: [],
   status: 'live',
-  commits: [
-    { date: '2026-01-01', count: 11 },
-    { date: '2026-01-05', count: 1 },
+  milestones: [
+    { period: 'Mar 2026', title: 'New design' },
+    { period: 'Jan 2026', title: 'First version' },
   ],
+  ongoing: false,
 };
 
 describe('ProjectBranch', () => {
@@ -34,18 +35,29 @@ describe('ProjectBranch', () => {
     return fixture.nativeElement as HTMLElement;
   }
 
-  it('draws a dot for every commit, the newest day on top', () => {
+  function milestones(el: HTMLElement) {
+    return [...el.querySelectorAll('.milestones li')].map((li) => li.textContent?.trim());
+  }
+
+  it('lists the milestones on a branch that came back', () => {
     const el = render();
 
-    const days = [...el.querySelectorAll('.day')].map((day) => day.querySelectorAll('i').length);
-    expect(days).toEqual([1, 11]);
+    expect(milestones(el)).toEqual(['Mar 2026 New design', 'Jan 2026 First version']);
+    expect(el.querySelectorAll('app-graph-lane .bend').length).toBe(2);
   });
 
-  it('says that a project is not there yet, and draws no dots', () => {
-    const el = render({ status: 'placeholder', commits: [] });
+  it('leaves the branch of an ongoing project open and says so', () => {
+    const el = render({ ongoing: true });
+
+    expect(milestones(el)[0]).toBe('Now Still building');
+    expect(el.querySelectorAll('app-graph-lane .bend').length).toBe(1);
+  });
+
+  it('says that a project is not there yet, without milestones', () => {
+    const el = render({ status: 'placeholder', milestones: [] });
 
     expect(el.textContent).toContain('Coming soon');
-    expect(el.querySelector('.day')).toBeNull();
+    expect(el.querySelector('.milestones')).toBeNull();
   });
 
   it('shows the screen of a project that has one', () => {

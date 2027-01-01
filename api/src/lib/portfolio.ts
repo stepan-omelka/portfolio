@@ -13,11 +13,12 @@ export interface Link {
   url: string;
 }
 
-/** The commits of one day in a project's repository. */
-export interface CommitDay {
-  /** e.g. "2026-12-31" */
-  date: string;
-  count: number;
+/** A step worth telling in a project's history: a dot on its branch on the home page. */
+export interface ProjectMilestone {
+  /** e.g. "Mar 2026" */
+  period: string;
+  /** What was done, in two to four words. */
+  title: string;
 }
 
 export interface Project {
@@ -39,12 +40,10 @@ export interface Project {
   tags: string[];
   links: Link[];
   status: ProjectStatus;
-  /**
-   * Each one is a dot on the home page, oldest day first. A picture of the history on the day it
-   * was taken, so no text may state the number of commits. From the project's repository:
-   * `git log --format=%as | sort | uniq -c`
-   */
-  commits: CommitDay[];
+  /** Newest first, one to three. */
+  milestones: ProjectMilestone[];
+  /** I'm still building it, so its branch on the home page stays open. */
+  ongoing: boolean;
 }
 
 /**
@@ -205,7 +204,8 @@ export const profile: Profile = {
  *     tags: ["Angular", "Spring Boot", "PostgreSQL"],
  *     links: [{ label: "Live site", url: "https://example.com" }],
  *     status: "live",
- *     commits: [{ date: "2026-12-31", count: 3 }],
+ *     milestones: [{ period: "Dec 2026", title: "First version" }],
+ *     ongoing: false,
  *   },
  */
 const featuredProjects: Project[] = [
@@ -227,12 +227,12 @@ const featuredProjects: Project[] = [
     tags: ["MCP", "Spring Boot", "PostgreSQL"],
     links: [{ label: "Live site", url: "https://dovolena.onrender.com" }],
     status: "live",
-    commits: [
-      { date: "2026-12-17", count: 9 },
-      { date: "2026-12-21", count: 1 },
-      { date: "2026-12-30", count: 4 },
-      { date: "2026-12-31", count: 7 },
+    milestones: [
+      { period: "Dec 2026", title: "Accounts for friends" },
+      { period: "Dec 2026", title: "Claude can edit trips" },
+      { period: "Dec 2026", title: "First version" },
     ],
+    ongoing: true,
   },
   {
     slug: "tapwave",
@@ -255,11 +255,10 @@ const featuredProjects: Project[] = [
       { label: "Source code", url: "https://github.com/stepan-omelka/tapwave" },
     ],
     status: "live",
-    commits: [
-      { date: "2026-11-10", count: 8 },
-      { date: "2026-11-12", count: 1 },
-      { date: "2026-12-04", count: 1 },
+    milestones: [
+      { period: "Nov 2026", title: "First playable version" },
     ],
+    ongoing: false,
   },
   {
     slug: "pocmarano",
@@ -278,21 +277,12 @@ const featuredProjects: Project[] = [
     tags: ["Client work", "Next.js", "Sanity"],
     links: [{ label: "Live site", url: "https://pocmarano.com" }],
     status: "live",
-    commits: [
-      { date: "2026-03-08", count: 1 },
-      { date: "2026-03-09", count: 12 },
-      { date: "2026-03-14", count: 10 },
-      { date: "2026-03-16", count: 10 },
-      { date: "2026-03-17", count: 7 },
-      { date: "2026-03-18", count: 5 },
-      { date: "2026-03-23", count: 1 },
-      { date: "2026-10-13", count: 14 },
-      { date: "2026-11-10", count: 12 },
-      { date: "2026-11-11", count: 2 },
-      { date: "2026-11-12", count: 1 },
-      { date: "2026-12-04", count: 1 },
-      { date: "2026-12-05", count: 1 },
+    milestones: [
+      { period: "Nov 2026", title: "Full-screen artworks" },
+      { period: "Mar 2026", title: "Contact form" },
+      { period: "Mar 2026", title: "First version" },
     ],
+    ongoing: false,
   },
   {
     slug: "modrusa",
@@ -312,14 +302,12 @@ const featuredProjects: Project[] = [
     tags: ["For my band", "Next.js", "Resend"],
     links: [{ label: "Live site", url: "https://modrusa.cz" }],
     status: "live",
-    commits: [
-      { date: "2026-01-31", count: 33 },
-      { date: "2026-02-06", count: 10 },
-      { date: "2026-02-07", count: 2 },
-      { date: "2026-03-23", count: 2 },
-      { date: "2026-11-10", count: 19 },
-      { date: "2026-12-04", count: 3 },
+    milestones: [
+      { period: "Dec 2026", title: "2026 video recap" },
+      { period: "Nov 2026", title: "New design and photos" },
+      { period: "Jan 2026", title: "First version" },
     ],
+    ongoing: false,
   },
   {
     slug: "agedate",
@@ -341,13 +329,11 @@ const featuredProjects: Project[] = [
       { label: "Source code", url: "https://github.com/stepan-omelka/agedateinterval" },
     ],
     status: "live",
-    commits: [
-      { date: "2026-01-21", count: 1 },
-      { date: "2026-11-10", count: 2 },
-      { date: "2026-11-11", count: 12 },
-      { date: "2026-11-13", count: 11 },
-      { date: "2026-12-04", count: 1 },
+    milestones: [
+      { period: "Nov 2026", title: "Rebuilt with a backend" },
+      { period: "Jan 2026", title: "First version" },
     ],
+    ongoing: false,
   },
 ];
 
@@ -385,7 +371,8 @@ function placeholderProject(index: number): Project {
     tags,
     links: [],
     status: "placeholder",
-    commits: [],
+    milestones: [],
+    ongoing: false,
   };
 }
 

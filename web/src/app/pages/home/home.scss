@@ -5,6 +5,7 @@
 
 .graph {
   --graph-width: 15.625rem;
+  --graph-bend: 4rem;
 
   font-size: 1.25rem;
   line-height: 1.45;
@@ -103,7 +104,7 @@ img {
   gap: 0.5rem 2rem;
   padding-block: 0.875rem;
 
-  // The project's commit on the branch.
+  // The project's dot on the branch.
   &::before {
     content: '';
     position: absolute;

@@ -30,8 +30,8 @@ contact) and a detail page per project, and reads all of its content from the
 - **The home page is a Git graph**, newest first. Each row draws its own piece of it with
   [`graph-lane.ts`](./src/app/pages/home/graph-lane.ts), so rows must touch: space between them
   goes in their padding, never in a margin. A project is a branch in its own colour with a dot for
-  every commit ([`project-branch.ts`](./src/app/pages/home/project-branch.ts)), FlowUp one long
-  branch.
+  every milestone ([`project-branch.ts`](./src/app/pages/home/project-branch.ts)), which stays open
+  while I'm still building it. FlowUp is a branch too, with a dot for every client project.
 - **Pictures tell the story, words stay short.** The screens of the running apps are in
   [`public/screens/`](./public/screens), the drawings in [`public/drawings/`](./public/drawings).
   A client's product is only ever drawn. A project without a screen or a colour still gets a branch.
