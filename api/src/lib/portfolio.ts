@@ -91,7 +91,7 @@ export interface Profile {
   clientWorkIntro: string;
   /** Shown in the Experience section in this order; an empty list hides the section. */
   clientWork: ClientProject[];
-  /** Cards after the client work; the last one is as wide as the page. */
+  /** Cards after the client work. */
   technologies: Technology[];
   /** End the graph, newest first. */
   milestones: Milestone[];
@@ -158,11 +158,7 @@ export const profile: Profile = {
     },
     { slug: "angular", name: "Angular", note: null },
     { slug: "rxjs", name: "RxJS", note: "State management." },
-    {
-      slug: "claude-code",
-      name: "Claude Code",
-      note: "My brief, the seven designs of this page it got me, and the one I picked.",
-    },
+    { slug: "claude-code", name: "Claude Code", note: null },
   ],
   milestones: [
     {
